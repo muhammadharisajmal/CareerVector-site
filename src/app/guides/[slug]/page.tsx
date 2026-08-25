@@ -1,0 +1,264 @@
+import { notFound } from 'next/navigation';
+import Link from 'next/link';
+import { guides } from '@/data/guides';
+import {
+  getGuideBySlug,
+  getCareersForSkill,
+  getSkillBySlug,
+  getCareerBySlug
+} from '@/data/knowledgeGraph';
+import { Breadcrumb } from '@/components/common/Breadcrumb';
+import { getAbsoluteUrl } from '@/config/site';
+
+export async function generateStaticParams() {
+  return guides.map((guide) => ({
+    slug: guide.slug,
+  }));
+}
+
+interface PageProps {
+  params: { slug: string };
+}
+
+export async function generateMetadata({ params }: PageProps) {
+  const guide = getGuideBySlug(params.slug);
+  if (!guide) return { title: 'Guide Not Found' };
+  
+  const canonicalUrl = getAbsoluteUrl(`/guides/${guide.slug}`);
+
+  return {
+    title: guide.title,
+    description: guide.summary,
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      title: guide.title,
+      description: guide.summary,
+      url: canonicalUrl,
+      type: 'article',
+      publishedTime: guide.publishedAt,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: guide.title,
+      description: guide.summary,
+    }
+  };
+}
+
+export default function GuideDetailPage({ params }: PageProps) {
+  const guide = getGuideBySlug(params.slug);
+
+  if (!guide) {
+    notFound();
+  }
+
+  const relatedCareers = guide.relatedCareerSlugs
+    ? guide.relatedCareerSlugs.map((slug) => getCareerBySlug(slug)).filter(Boolean)
+    : [];
+
+  const relatedSkills = guide.relatedSkillSlugs
+    ? guide.relatedSkillSlugs.map((slug) => getSkillBySlug(slug)).filter(Boolean)
+    : [];
+
+  const authorName = typeof guide.author === 'string' ? guide.author : guide.author?.name || 'CareerVector Team';
+  const authorRole = typeof guide.author === 'object' ? guide.author?.role : 'Career Specialist';
+
+  const canonicalUrl = getAbsoluteUrl(`/guides/${guide.slug}`);
+
+  // Schema.org Article JSON-LD
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: guide.title,
+    description: guide.summary,
+    datePublished: guide.publishedAt,
+    dateModified: guide.updatedAt || guide.publishedAt,
+    author: {
+      '@type': 'Person',
+      name: authorName,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'CareerVector',
+    },
+  };
+
+  // Schema.org BreadcrumbList
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: getAbsoluteUrl('/'),
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Guides',
+        item: getAbsoluteUrl('/guides'),
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: guide.title,
+        item: canonicalUrl,
+      },
+    ],
+  };
+
+  // FAQ Schema ONLY if visible FAQs exist
+  const faqJsonLd = (guide.faqs && guide.faqs.length > 0) ? {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: guide.faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  } : null;
+
+  const breadcrumbItems = [
+    { label: 'Guides', href: '/guides' },
+    { label: guide.category, href: `/guides?category=${encodeURIComponent(guide.category)}` },
+    { label: guide.title },
+  ];
+
+  return (
+    <div className="max-w-4xl mx-auto space-y-10 py-4 px-4 sm:px-6">
+      {/* Schema.org Scripts */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      )}
+
+      {/* Breadcrumb */}
+      <Breadcrumb items={breadcrumbItems} />
+
+      {/* Editorial Article Header */}
+      <div className="space-y-6">
+        <div className="flex flex-wrap items-center space-x-3 text-xs font-bold text-slate-400">
+          <span className="px-3.5 py-1 rounded-full bg-slate-800 text-brand-300 border border-slate-700">{guide.category}</span>
+          <span>•</span>
+          <span>⏱ {guide.readTime}</span>
+          <span>•</span>
+          <span>Published {guide.publishedAt}</span>
+        </div>
+
+        <h1 className="text-3xl sm:text-5xl font-black text-white leading-tight tracking-tight">
+          {guide.title}
+        </h1>
+
+        <div className="flex items-center space-x-3 text-xs text-slate-400 pt-2 border-t border-slate-800/80">
+          <div className="w-8 h-8 rounded-full bg-brand-600/30 border border-brand-500/40 text-brand-300 flex items-center justify-center font-bold">
+            CV
+          </div>
+          <div>
+            <span className="font-bold text-white block">{authorName}</span>
+            <span className="text-[11px] text-slate-400">{authorRole}</span>
+          </div>
+        </div>
+
+        {/* Lead Summary Callout */}
+        <div className="p-6 rounded-2xl bg-slate-900 border-l-4 border-brand-500 text-slate-200 text-base sm:text-lg font-medium leading-relaxed shadow-lg">
+          &ldquo;{guide.summary}&rdquo;
+        </div>
+      </div>
+
+      {/* Table of Contents */}
+      {guide.sections.length > 2 && (
+        <div className="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-3">
+          <span className="text-xs font-extrabold text-brand-400 uppercase tracking-widest block">TABLE OF CONTENTS</span>
+          <ul className="space-y-1.5 text-xs font-medium text-slate-300">
+            {guide.sections.map((sec, idx) => (
+              <li key={idx}>
+                <a href={`#section-${idx}`} className="hover:text-brand-300 transition-colors">
+                  {idx + 1}. {sec.heading}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {/* Article Content Sections */}
+      <div className="bg-slate-900 p-8 sm:p-12 rounded-3xl border border-slate-800 shadow-xl space-y-10">
+        {guide.sections.map((sec, idx) => (
+          <article key={idx} id={`section-${idx}`} className="space-y-4 scroll-mt-20">
+            <h2 className="text-2xl font-black text-white tracking-tight pb-2 border-b border-slate-800">
+              {sec.heading}
+            </h2>
+            <p className="text-base text-slate-300 leading-relaxed font-normal whitespace-pre-line">
+              {sec.body}
+            </p>
+          </article>
+        ))}
+      </div>
+
+      {/* Related Skills */}
+      {relatedSkills.length > 0 && (
+        <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
+          <h3 className="text-sm font-bold text-white">Skills Covered in This Guide:</h3>
+          <div className="flex flex-wrap gap-2">
+            {relatedSkills.map((sk) => sk && (
+              <Link
+                key={sk.id}
+                href={`/skills/${sk.slug}`}
+                className="px-3 py-1 rounded-xl bg-slate-800 text-brand-300 hover:bg-brand-600 hover:text-white border border-slate-700 text-xs font-semibold transition-colors"
+              >
+                {sk.name} →
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Related Careers Callout */}
+      {relatedCareers.length > 0 && (
+        <div className="p-8 rounded-3xl bg-slate-900 text-white space-y-5 border border-slate-800 shadow-xl">
+          <div>
+            <span className="text-xs font-extrabold text-brand-400 uppercase tracking-widest block">
+              APPLY THIS KNOWLEDGE
+            </span>
+            <h3 className="text-xl font-bold text-white mt-1">
+              Explore Related Careers
+            </h3>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {relatedCareers.map((c) => c && (
+              <Link
+                key={c.id}
+                href={`/careers/${c.slug}`}
+                className="group p-4 rounded-2xl bg-slate-800/80 hover:bg-brand-600/90 border border-slate-700/80 transition-all duration-200 flex justify-between items-center"
+              >
+                <div>
+                  <h4 className="font-bold text-white text-sm">{c.title}</h4>
+                  <span className="text-[11px] text-slate-400 group-hover:text-blue-100">{c.averageSalary}</span>
+                </div>
+                <span className="text-brand-300 group-hover:text-white font-extrabold text-xs">Explore →</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
