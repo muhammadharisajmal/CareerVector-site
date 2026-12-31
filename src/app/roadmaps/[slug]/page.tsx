@@ -1,3 +1,4 @@
+import { Milestone, Meter } from '@/components/Progress';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { roadmaps } from '@/data/roadmaps';
@@ -18,11 +19,11 @@ export async function generateStaticParams() {
 }
 
 interface PageProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export async function generateMetadata({ params }: PageProps) {
-  const roadmap = getRoadmapBySlug(params.slug);
+  const roadmap = getRoadmapBySlug((await params).slug);
   if (!roadmap) return { title: 'Roadmap Not Found' };
 
   const canonicalUrl = getAbsoluteUrl(`/roadmaps/${roadmap.slug}`);
@@ -47,8 +48,8 @@ export async function generateMetadata({ params }: PageProps) {
   };
 }
 
-export default function RoadmapDetailPage({ params }: PageProps) {
-  const roadmap = getRoadmapBySlug(params.slug);
+export default async function RoadmapDetailPage({ params }: PageProps) {
+  const roadmap = getRoadmapBySlug((await params).slug);
 
   if (!roadmap) {
     notFound();
@@ -158,6 +159,7 @@ export default function RoadmapDetailPage({ params }: PageProps) {
         </div>
 
         {/* If stages exist */}
+        <Meter slug={roadmap.slug} count={roadmap.steps.length} />
         {roadmap.stages && roadmap.stages.length > 0 ? (
           <div className="space-y-10">
             {roadmap.stages.map((stage, idx) => (
@@ -178,7 +180,7 @@ export default function RoadmapDetailPage({ params }: PageProps) {
                         </div>
 
                         <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
-                          <h4 className="text-base font-bold text-white">{step.title}</h4>
+                          <h4 className="text-base font-bold text-white">{step.title}</h4><Milestone slug={roadmap.slug} number={step.stepNumber} />
                           <p className="text-xs text-slate-400 leading-relaxed">{step.description}</p>
 
                           {step.topics && step.topics.length > 0 && (
@@ -231,7 +233,7 @@ export default function RoadmapDetailPage({ params }: PageProps) {
                   </div>
 
                   <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
-                    <h3 className="text-lg font-bold text-white">{step.title}</h3>
+                    <h3 className="text-lg font-bold text-white">{step.title}</h3><Milestone slug={roadmap.slug} number={step.stepNumber} />
                     <p className="text-xs text-slate-400 leading-relaxed">{step.description}</p>
 
                     {stepSkills.length > 0 && (

@@ -339,6 +339,7 @@ const articleRedirects = [
 
 const nextConfig = {
   reactStrictMode: true,
+  experimental: { cpus: 3 },
   async redirects() {
     return articleRedirects;
   },

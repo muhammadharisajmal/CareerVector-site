@@ -12,6 +12,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url.replace(/\/$/, '');
 
   const staticRoutes: MetadataRoute.Sitemap = [
+    { url: baseUrl + '/quiz' },
+    { url: baseUrl + '/compare' },
     {
       url: baseUrl,
       lastModified: new Date(),

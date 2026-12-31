@@ -20,11 +20,11 @@ export async function generateStaticParams() {
 }
 
 interface PageProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export async function generateMetadata({ params }: PageProps) {
-  const skill = getSkillBySlug(params.slug);
+  const skill = getSkillBySlug((await params).slug);
   if (!skill) return { title: 'Skill Not Found' };
 
   const canonicalUrl = getAbsoluteUrl(`/skills/${skill.slug}`);
@@ -49,8 +49,8 @@ export async function generateMetadata({ params }: PageProps) {
   };
 }
 
-export default function SkillDetailPage({ params }: PageProps) {
-  const skill = getSkillBySlug(params.slug);
+export default async function SkillDetailPage({ params }: PageProps) {
+  const skill = getSkillBySlug((await params).slug);
 
   if (!skill) {
     notFound();
@@ -347,7 +347,7 @@ export default function SkillDetailPage({ params }: PageProps) {
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-slate-400">{career.category}</span>
                     <span className="text-[10px] font-extrabold px-2 py-0.5 rounded bg-emerald-950/60 border border-emerald-800/60 text-emerald-400">
-                      {career.growthRate}
+                      {career.skillSlugs.length} skills
                     </span>
                   </div>
                   <h3 className="text-lg font-bold text-white group-hover:text-brand-400 transition-colors mt-2">
@@ -358,7 +358,7 @@ export default function SkillDetailPage({ params }: PageProps) {
                   </p>
                 </div>
                 <div className="mt-4 pt-3 border-t border-slate-800 flex justify-between items-center text-xs">
-                  <span className="font-bold text-white">{career.averageSalary}</span>
+                  <span className="font-bold text-white">{career.difficulty}</span>
                   <span className="text-brand-400 font-extrabold group-hover:underline">Explore Career →</span>
                 </div>
               </Link>

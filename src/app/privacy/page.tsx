@@ -71,6 +71,7 @@ export default function PrivacyPage() {
           <h2 className="text-lg font-extrabold text-white">1. Data Collection & Analytics</h2>
           <p className="text-slate-400">
             CareerVector operates as an open discovery platform. No account creation is mandatory, and no cookie-based tracking mechanisms are employed for user profiling.
+            Saved roles and completed milestones are stored in this browser. Clear site data to remove them. Quiz answers stay in memory until you leave the quiz.
           </p>
         </div>
 

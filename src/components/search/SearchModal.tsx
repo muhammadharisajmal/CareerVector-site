@@ -6,7 +6,7 @@ import { careers } from '@/data/careers';
 import { skills } from '@/data/skills';
 import { roadmaps } from '@/data/roadmaps';
 import { guides } from '@/data/guides';
-import { articles } from '@/data/articles';
+import { articles } from '@/data/articleIndex';
 import { resources } from '@/data/resources';
 import { projects } from '@/data/projects';
 
@@ -220,7 +220,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                           <p className="text-xs text-slate-400 line-clamp-1 mt-0.5">{c.summary}</p>
                         </div>
                         <span className="text-xs font-bold text-brand-300 bg-slate-800 border border-slate-700 px-2.5 py-1 rounded-lg flex-shrink-0 ml-3">
-                          {c.averageSalary}
+                          {c.difficulty}
                         </span>
                       </Link>
                     ))}
@@ -314,7 +314,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
               {matchingArticles.length > 0 && (
                 <div>
                   <div className="text-xs font-bold uppercase tracking-wider text-slate-400 px-2 mb-2 flex items-center justify-between">
-                    <span className="flex items-center gap-1.5"><span className="text-[10px] bg-blue-600/30 text-blue-300 border border-blue-500/40 px-1.5 py-0.5 rounded font-extrabold">ARTICLE</span> In-Depth Articles</span>
+                    <span className="flex items-center gap-1.5"><span className="text-[10px] bg-blue-600/30 text-blue-300 border border-blue-500/40 px-1.5 py-0.5 rounded font-extrabold">ARTICLE</span> Career exercises</span>
                     <span className="text-[10px] bg-slate-800 text-blue-300 px-2 py-0.5 rounded-full border border-slate-700">{matchingArticles.length}</span>
                   </div>
                   <div className="space-y-1.5">

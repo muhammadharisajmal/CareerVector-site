@@ -45,7 +45,7 @@ export function Navbar() {
             </Link>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden md:flex items-center space-x-1 lg:space-x-1.5 bg-slate-900/80 p-1.5 rounded-full border border-slate-800/80">
+            <nav className="hidden xl:flex items-center space-x-1 lg:space-x-1.5 bg-slate-900/80 p-1.5 rounded-full border border-slate-800/80">
               {navLinks.map((link) => {
                 const active = isActive(link.href);
                 return (
@@ -65,7 +65,7 @@ export function Navbar() {
             </nav>
 
             {/* Actions: Search & Primary CTA */}
-            <div className="hidden lg:flex items-center space-x-3">
+            <div className="hidden xl:flex items-center space-x-3">
               <button
                 onClick={() => setSearchOpen(true)}
                 className="flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 hover:text-white transition-colors"
@@ -81,15 +81,15 @@ export function Navbar() {
               </button>
 
               <Link
-                href="/careers"
+                href="/plan"
                 className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-xs tracking-wide transition-all duration-200 shadow-glow hover:-translate-y-0.5"
               >
-                Explore Careers
+                My plan
               </Link>
             </div>
 
             {/* Mobile Menu Button */}
-            <div className="flex items-center space-x-2 md:hidden">
+            <div className="flex items-center space-x-2 xl:hidden">
               <button
                 onClick={() => setSearchOpen(true)}
                 className="p-2 rounded-lg bg-slate-900 text-slate-300 border border-slate-800"
@@ -119,7 +119,8 @@ export function Navbar() {
 
         {/* Mobile Slideout Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden bg-slate-950/95 border-b border-slate-800 px-4 pt-2 pb-6 space-y-2 animate-fade-down">
+          <div className="xl:hidden bg-slate-950/95 border-b border-slate-800 px-4 pt-2 pb-6 space-y-2 animate-fade-down">
+            <Link href="/plan" onClick={() => setMobileMenuOpen(false)} className="block p-3 text-sky-300">My plan</Link>
             {navLinks.map((link) => (
               <Link
                 key={link.href}

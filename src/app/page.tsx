@@ -1,3 +1,4 @@
+import { articles } from "@/data/articles";
 import Link from 'next/link';
 import { careers } from '@/data/careers';
 import { skills } from '@/data/skills';
@@ -29,8 +30,8 @@ export default function HomePage() {
     '@type': 'Organization',
     name: siteConfig.name,
     url: siteConfig.url,
-    logo: `${siteConfig.url}/logo.png`,
-    sameAs: [siteConfig.links.github, siteConfig.links.twitter],
+    logo: `${siteConfig.url}/icon.svg`,
+
   };
 
   const featuredCareers = careers.slice(0, 6);
@@ -45,18 +46,18 @@ export default function HomePage() {
   const featuredResources = resources.slice(0, 4);
 
   const discoveryDomains = [
-    { title: 'Technology & Software', category: 'Software Development', icon: '⚡', desc: 'Frontend, Backend, Mobile & Cloud' },
-    { title: 'Data & Analytics', category: 'Data & Analytics', icon: '📊', desc: 'Data Science, Analysis & Engineering' },
-    { title: 'Design & UX', category: 'Design & UX', icon: '🎨', desc: 'Product Design & User Experience' },
+    { title: 'Technology & Software', category: 'Software', icon: '⚡', desc: 'Web, mobile, software testing' },
+    { title: 'Data & AI', category: 'Data & AI', icon: '📊', desc: 'Analytics, machine learning and AI' },
+    { title: 'Design & UX', category: 'Design', icon: '🎨', desc: 'Product Design & User Experience' },
     { title: 'Product & Leadership', category: 'Product & Leadership', icon: '🎯', desc: 'Product Management & Agile Sprints' },
-    { title: 'Cybersecurity & Defense', category: 'Cybersecurity', icon: '🛡️', desc: 'SecOps, AppSec & Threat Defense' },
-    { title: 'Cloud & Infrastructure', category: 'Infrastructure & Cloud', icon: '☁️', desc: 'AWS, DevOps & Systems Architecture' },
+    { title: 'Cybersecurity & Defense', category: 'Security', icon: '🛡️', desc: 'SecOps, AppSec & Threat Defense' },
+    { title: 'Cloud & Infrastructure', category: 'Cloud & Infrastructure', icon: '☁️', desc: 'AWS, DevOps & Systems Architecture' },
     { title: 'Digital Marketing & SEO', category: 'Marketing & Content', icon: '📈', desc: 'Growth, Content Strategy & Technical SEO' },
-    { title: 'IT & Business Analysis', category: 'Business & Management', icon: '💼', desc: 'Requirements, IT Support & Systems' },
+    { title: 'IT & Business Analysis', category: 'IT & Business', icon: '💼', desc: 'Requirements, IT Support & Systems' },
   ];
 
   return (
-    <div className="space-y-24 py-4">
+    <div className="flex flex-col gap-16">
       {/* Schema.org WebSite & Organization Scripts */}
       <script
         type="application/ld+json"
@@ -81,38 +82,38 @@ export default function HomePage() {
               <span>CAREER DISCOVERY PLATFORM</span>
             </div>
 
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white leading-[1.08]">
-              Find the career path <br className="hidden sm:inline" />
+            <h1 className="text-4xl sm:text-6xl lg:text-6xl font-black tracking-tight text-white leading-[1.08]">
+              Find a tech career <br className="hidden sm:inline" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 via-sky-300 to-indigo-300">
-                that fits your future.
+                that fits you.
               </span>
             </h1>
 
             <p className="text-lg sm:text-xl text-slate-300 max-w-xl font-normal leading-relaxed">
-              Explore careers, discover required skills, follow structured roadmaps, and build job-ready portfolios.
+              Compare roles, find the skills you need and track your progress from your first lesson to a portfolio project.
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-4">
               <Link
-                href="/careers"
+                href="/quiz"
                 className="group inline-flex items-center justify-center space-x-2 px-7 py-4 rounded-2xl bg-brand-600 hover:bg-brand-500 text-white font-extrabold text-sm tracking-wide transition-all duration-200 transform hover:-translate-y-0.5 shadow-glow"
               >
-                <span>Explore Careers</span>
+                <span>Find my career</span>
                 <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
               </Link>
               
               <Link
-                href="/roadmaps"
+                href="/compare"
                 className="inline-flex items-center justify-center px-7 py-4 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold text-sm border border-slate-700 transition-all duration-200 transform hover:-translate-y-0.5"
               >
-                Explore Roadmaps
+                Compare careers
               </Link>
             </div>
 
             {/* REAL DYNAMIC PLATFORM STATISTICS */}
-            <div className="pt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 border-t border-slate-800 text-left">
+            <div className="pt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-4 border-t border-slate-800 text-left">
               <div>
                 <div className="text-2xl font-black text-white font-mono">{totalCareers}</div>
                 <div className="text-[11px] text-slate-400 font-medium mt-0.5">Careers</div>
@@ -126,7 +127,7 @@ export default function HomePage() {
                 <div className="text-[11px] text-slate-400 font-medium mt-0.5">Roadmaps</div>
               </div>
               <div>
-                <div className="text-2xl font-black text-white font-mono">{totalGuides}</div>
+                <div className="text-2xl font-black text-white font-mono">{totalGuides + articles.length}</div>
                 <div className="text-[11px] text-slate-400 font-medium mt-0.5">Guides & Articles</div>
               </div>
               <div>
@@ -174,7 +175,7 @@ export default function HomePage() {
                 <div className="text-xs text-slate-400 mt-1 font-medium">{cat.desc}</div>
               </div>
               <div className="text-xs font-extrabold text-brand-400 group-hover:translate-x-1 transition-transform inline-block pt-2">
-                Discover Domain →
+                Explore careers →
               </div>
             </Link>
           ))}
@@ -190,7 +191,7 @@ export default function HomePage() {
               Careers worth understanding.
             </h2>
             <p className="text-slate-400 text-base mt-2">
-              Deep dive into role expectations, salary benchmarks, and growth projections.
+              See what people do in each role and what to learn first.
             </p>
           </div>
 
@@ -242,12 +243,12 @@ export default function HomePage() {
 
               <div className="mt-8 pt-4 border-t border-slate-800 flex items-center justify-between text-xs">
                 <div>
-                  <span className="text-slate-500 font-medium block text-[10px] uppercase">Average Compensation</span>
-                  <span className="font-bold text-white text-sm">{career.averageSalary}</span>
+                  <span className="text-slate-500 font-medium block text-[10px] uppercase">Level</span>
+                  <span className="font-bold text-white text-sm">{career.difficulty}</span>
                 </div>
                 <div className="text-right">
-                  <span className="text-slate-500 font-medium block text-[10px] uppercase">Growth Rate</span>
-                  <span className="text-emerald-400 font-extrabold text-xs bg-emerald-950/60 border border-emerald-800/60 px-2 py-0.5 rounded">{career.growthRate}</span>
+                  <span className="text-slate-500 font-medium block text-[10px] uppercase">Core skills</span>
+                  <span className="text-emerald-400 font-extrabold text-xs bg-emerald-950/60 border border-emerald-800/60 px-2 py-0.5 rounded">{career.skillSlugs.length} skills</span>
                 </div>
               </div>
             </Link>
@@ -255,12 +256,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ================= SECTION 4: SKILLS MATRIX ================= */}
+      {/* ================= SECTION 4: EXPLORE SKILLS ================= */}
       <section className="space-y-8 reveal-on-scroll">
         <div className="border-b border-slate-800 pb-6">
-          <span className="text-xs font-bold text-brand-400 uppercase tracking-widest">SKILLS MATRIX</span>
+          <span className="text-xs font-bold text-brand-400 uppercase tracking-widest">EXPLORE SKILLS</span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-1">
-            Master the proficiencies driving modern roles.
+            What will you need to learn?
           </h2>
           <p className="text-slate-400 text-base mt-2">
             Explore {totalSkills} technical proficiencies, frameworks, and analytical tools.
@@ -306,7 +307,7 @@ export default function HomePage() {
 
             <div className="pt-2 text-right">
               <Link href="/skills" className="text-xs font-bold text-brand-400 hover:text-brand-300 inline-flex items-center gap-1">
-                <span>Browse technical taxonomy →</span>
+                <span>Explore technical skills →</span>
               </Link>
             </div>
           </div>
@@ -364,7 +365,7 @@ export default function HomePage() {
               Featured Project Ideas
             </h2>
             <p className="text-slate-400 text-base mt-2">
-              Overcome tutorial hell with {totalProjects}+ practical portfolio project ideas.
+              Practice with {totalProjects} portfolio projects.
             </p>
           </div>
 
@@ -399,7 +400,7 @@ export default function HomePage() {
                   ))}
                 </div>
                 <Link href={`/projects/${proj.slug}`} className="text-xs font-bold text-brand-400 hover:underline">
-                  View Specs →
+                  View project details →
                 </Link>
               </div>
             </div>
@@ -459,7 +460,7 @@ export default function HomePage() {
               Actionable guides & articles.
             </h2>
             <p className="text-slate-400 text-base mt-2">
-              {totalGuides}+ articles across career planning, comparisons, hiring, and learning strategies.
+              {totalGuides} guides and {articles.length} short exercises for choosing a path and preparing for interviews.
             </p>
           </div>
 

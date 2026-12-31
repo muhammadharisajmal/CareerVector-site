@@ -1,3 +1,5 @@
+import {domains} from '@/data/domains';
+import { SaveRole } from '@/components/Progress';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { careers } from '@/data/careers';
@@ -20,23 +22,23 @@ export async function generateStaticParams() {
 }
 
 interface PageProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export async function generateMetadata({ params }: PageProps) {
-  const career = getCareerBySlug(params.slug);
+  const career = getCareerBySlug((await params).slug);
   if (!career) return { title: 'Career Not Found' };
 
   const canonicalUrl = getAbsoluteUrl(`/careers/${career.slug}`);
   
   return {
-    title: `${career.title} — Career Path, Skills, Salary & Roadmap`,
-    description: `${career.summary} Learn required skills, salary data, progression paths, and free resources.`,
+    title: `${career.title} — Career Path, Skills, Projects & Roadmap`,
+    description: `${career.summary} Learn required skills, progression paths, and free resources.`,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${career.title} — Career Path & Salary Outlook`,
+      title: `${career.title} — Career Path & Skills`,
       description: career.summary,
       url: canonicalUrl,
       type: 'article',
@@ -49,8 +51,8 @@ export async function generateMetadata({ params }: PageProps) {
   };
 }
 
-export default function CareerDetailPage({ params }: PageProps) {
-  const career = getCareerBySlug(params.slug);
+export default async function CareerDetailPage({ params }: PageProps) {
+  const career = getCareerBySlug((await params).slug);
 
   if (!career) {
     notFound();
@@ -71,12 +73,6 @@ export default function CareerDetailPage({ params }: PageProps) {
     '@type': 'Occupation',
     name: career.title,
     description: career.summary,
-    estimatedSalary: {
-      '@type': 'MonetaryAmountDistribution',
-      name: 'base',
-      currency: 'USD',
-      median: career.averageSalary,
-    },
     occupationalCategory: career.category,
     skills: careerSkills.map((s) => s.name).join(', '),
   };
@@ -123,7 +119,7 @@ export default function CareerDetailPage({ params }: PageProps) {
 
   const breadcrumbItems = [
     { label: 'Careers', href: '/careers' },
-    { label: career.category, href: `/careers?category=${encodeURIComponent(career.category)}` },
+    { label: domains[career.slug], href: `/careers?category=${encodeURIComponent(domains[career.slug])}` },
     { label: career.title },
   ];
 
@@ -162,13 +158,13 @@ export default function CareerDetailPage({ params }: PageProps) {
             {/* Compensation & Growth Badges */}
             <div className="flex items-center space-x-3 bg-slate-950/80 px-4 py-2 rounded-2xl border border-slate-800">
               <div>
-                <span className="text-[10px] text-slate-400 uppercase font-semibold block">Avg Compensation</span>
-                <span className="text-sm font-black text-white">{career.averageSalary}</span>
+                <span className="text-[10px] text-slate-400 uppercase font-semibold block">Level</span>
+                <span className="text-sm font-black text-white">{career.difficulty}</span>
               </div>
               <div className="h-6 w-px bg-slate-800" />
               <div>
-                <span className="text-[10px] text-slate-400 uppercase font-semibold block">Market Growth</span>
-                <span className="text-xs font-bold text-emerald-400">{career.growthRate}</span>
+                <span className="text-[10px] text-slate-400 uppercase font-semibold block">Core skills</span>
+                <span className="text-xs font-bold text-emerald-400">{career.skillSlugs.length} skills</span>
               </div>
             </div>
           </div>
@@ -181,11 +177,13 @@ export default function CareerDetailPage({ params }: PageProps) {
             {career.summary}
           </p>
 
-          {career.salaryInfo && (
-            <p className="text-xs text-slate-400 font-mono">
-              Source: {career.salaryInfo.source}
-            </p>
-          )}
+          <div className="flex flex-wrap items-center gap-4">
+            <SaveRole slug={career.slug} />
+            <Link className="text-sky-300" href={`/compare?a=${career.slug}`}>Compare this role →</Link>
+          </div>
+          <p className="text-sm text-slate-300">{career.slug === 'software-developer' && 'U.S. median annual pay in May 2025 was $135,980 across experience levels. '}
+            <a className="underline text-sky-300" href={career.slug === 'software-developer' ? 'https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm' : 'https://www.bls.gov/ooh/'}>Check U.S. pay and outlook by occupation ↗</a>
+          </p>
         </div>
       </div>
 
@@ -429,7 +427,7 @@ export default function CareerDetailPage({ params }: PageProps) {
                 <h4 className="font-bold text-white group-hover:text-brand-400 text-sm">{c.title}</h4>
                 <p className="text-xs text-slate-400 mt-1 line-clamp-2">{c.summary}</p>
                 <div className="mt-3 text-[11px] font-bold text-slate-300 flex justify-between">
-                  <span>{c.averageSalary}</span>
+                  <span>{c.difficulty}</span>
                   <span className="text-brand-400 group-hover:underline">Explore →</span>
                 </div>
               </Link>

@@ -17,11 +17,11 @@ export async function generateStaticParams() {
 }
 
 interface PageProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export async function generateMetadata({ params }: PageProps) {
-  const article = getArticleBySlug(params.slug);
+  const article = getArticleBySlug((await params).slug);
   if (!article) return { title: 'Article Not Found' };
   
   const canonicalUrl = getAbsoluteUrl(`/articles/${article.slug}`);
@@ -47,8 +47,8 @@ export async function generateMetadata({ params }: PageProps) {
   };
 }
 
-export default function ArticleDetailPage({ params }: PageProps) {
-  const article = getArticleBySlug(params.slug);
+export default async function ArticleDetailPage({ params }: PageProps) {
+  const article = getArticleBySlug((await params).slug);
 
   if (!article) {
     notFound();
@@ -165,7 +165,7 @@ export default function ArticleDetailPage({ params }: PageProps) {
           <span>•</span>
           <span>⏱ {article.readTime}</span>
           <span>•</span>
-          <span>Published {article.publishedAt}</span>
+          <span>Updated {article.updatedAt || article.publishedAt}</span>
         </div>
 
         <h1 className="text-3xl sm:text-5xl font-black text-white leading-tight tracking-tight">
@@ -184,7 +184,7 @@ export default function ArticleDetailPage({ params }: PageProps) {
 
         {/* Lead Executive Summary Callout */}
         <div className="p-6 rounded-2xl bg-slate-900 border-l-4 border-blue-500 text-slate-200 text-base sm:text-lg font-medium leading-relaxed shadow-lg">
-          &ldquo;{article.summary}&rdquo;
+          {article.tags?.join(" · ")}
         </div>
       </div>
 
@@ -291,7 +291,7 @@ export default function ArticleDetailPage({ params }: PageProps) {
               >
                 <div>
                   <h4 className="font-bold text-white text-sm">{c.title}</h4>
-                  <span className="text-[11px] text-slate-400 group-hover:text-blue-100">{c.averageSalary}</span>
+                  <span className="text-[11px] text-slate-400 group-hover:text-blue-100">{c.difficulty}</span>
                 </div>
                 <span className="text-blue-300 group-hover:text-white font-extrabold text-xs">View Career →</span>
               </Link>
@@ -303,7 +303,7 @@ export default function ArticleDetailPage({ params }: PageProps) {
       {/* Related Articles */}
       {otherRelatedArticles.length > 0 && (
         <div className="p-8 rounded-3xl bg-slate-900/90 border border-slate-800 space-y-4">
-          <h3 className="text-lg font-bold text-white">Related In-Depth Articles</h3>
+          <h3 className="text-lg font-bold text-white">Related Career exercises</h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {otherRelatedArticles.map((relArt) => (
               <Link

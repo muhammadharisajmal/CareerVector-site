@@ -30,7 +30,7 @@ export const careers: Career[] = [
       "detail": "Driven by rising demand for computer software, enterprise cloud automation, and digital platform security."
     },
     "difficulty": "Intermediate",
-    "jobEnvironment": "Corporate office, hybrid tech workplace, or 100% remote remote setups.",
+    "jobEnvironment": "Corporate office, hybrid tech workplace, or 100% remote setups.",
     "remoteSuitability": "High",
     "skillSlugs": [
       "javascript",

@@ -23,11 +23,6 @@ export function Footer() {
             <p className="text-xs text-slate-400 max-w-sm leading-relaxed">
               CareerVector is the intelligent career discovery platform mapping modern tech roles, essential skills, structured roadmaps, educational guides, free resources, and project ideas.
             </p>
-            <div className="flex items-center space-x-2 pt-2">
-              <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold bg-brand-500/20 text-brand-300 border border-brand-500/30">
-                ● Production Career Platform
-              </span>
-            </div>
           </div>
 
           {/* Platform Links */}
@@ -36,6 +31,9 @@ export function Footer() {
               Platform
             </h3>
             <ul className="space-y-2 text-sm font-medium">
+              <li><Link href="/quiz">Career quiz</Link></li>
+              <li><Link href="/compare">Compare careers</Link></li>
+              <li><Link href="/plan">My plan</Link></li>
               <li>
                 <Link href="/careers" className="hover:text-brand-400 transition-colors flex items-center gap-1.5">
                   <span>Careers</span>
@@ -108,10 +106,6 @@ export function Footer() {
           </div>
         </div>
 
-        {/* AdSense Placement Container Readiness */}
-        <div className="ad-placement-slot my-6">
-          <span>[ ADVERTISEMENT PLACEMENT SLOT — SPONSORED CONTENT READY ]</span>
-        </div>
 
         {/* Bottom copyright */}
         <div className="pt-4 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-4">

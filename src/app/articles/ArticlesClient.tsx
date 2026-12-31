@@ -33,13 +33,13 @@ export function ArticlesClient({ articles }: ArticlesClientProps) {
         <div className="absolute inset-0 bg-dark-grid opacity-20 pointer-events-none" />
         <div className="relative z-10 space-y-4 max-w-3xl">
           <span className="text-xs font-extrabold text-blue-400 uppercase tracking-widest px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20">
-            LONG-FORM EDITORIAL ARTICLES
+            CAREER PRACTICE
           </span>
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white">
-            In-Depth Tech Articles
+            Career exercises
           </h1>
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
-            Comprehensive industry analyses, technology comparison breakdowns, interview prep blueprints, and strategic career insights.
+            Try a short exercise to compare jobs, build your portfolio or rehearse an interview.
           </p>
         </div>
       </div>
@@ -124,7 +124,7 @@ export function ArticlesClient({ articles }: ArticlesClientProps) {
           {/* Secondary Articles Grid */}
           {secondaryArticles.length > 0 && (
             <div className="space-y-6">
-              <h3 className="text-2xl font-extrabold text-white">All In-Depth Articles ({filteredArticles.length})</h3>
+              <h3 className="text-2xl font-extrabold text-white">All Career exercises ({filteredArticles.length})</h3>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {secondaryArticles.map((article) => (
@@ -149,7 +149,7 @@ export function ArticlesClient({ articles }: ArticlesClientProps) {
                     </div>
 
                     <div className="mt-8 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400 font-medium">
-                      <span>Published {article.publishedAt}</span>
+                      <span>Updated {article.updatedAt || article.publishedAt}</span>
                       <span className="font-bold text-blue-400 group-hover:underline">Read Article →</span>
                     </div>
                   </Link>

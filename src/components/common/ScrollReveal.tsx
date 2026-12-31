@@ -1,8 +1,10 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 
 export function ScrollRevealProvider({ children }: { children: React.ReactNode }) {
+  const path = usePathname();
   useEffect(() => {
     const observerCallback: IntersectionObserverCallback = (entries, observer) => {
       entries.forEach((entry) => {
@@ -27,7 +29,7 @@ export function ScrollRevealProvider({ children }: { children: React.ReactNode }
     return () => {
       revealElements.forEach((el) => observer.unobserve(el));
     };
-  }, []);
+  }, [path]);
 
   return <>{children}</>;
 }

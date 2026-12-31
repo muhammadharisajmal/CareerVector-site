@@ -1,5 +1,6 @@
 'use client';
 
+import { domains } from '@/data/domains';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
@@ -17,17 +18,17 @@ export function CareersClient({ careers }: CareersClientProps) {
 
   useEffect(() => {
     const cat = searchParams.get('category');
-    if (cat) setSelectedCategory(cat);
+    setSelectedCategory(cat || 'All');
   }, [searchParams]);
 
-  const categories = ['All', ...Array.from(new Set(careers.map((c) => c.category)))];
+  const categories = ['All', ...Array.from(new Set(careers.map((c) => domains[c.slug])))];
 
   const filteredCareers = careers.filter((career) => {
-    const matchesCategory = selectedCategory === 'All' || career.category === selectedCategory;
+    const matchesCategory = selectedCategory === 'All' || domains[career.slug] === selectedCategory;
     const matchesQuery =
       career.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       career.summary.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      career.category.toLowerCase().includes(searchQuery.toLowerCase());
+      domains[career.slug].toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCategory && matchesQuery;
   });
 
@@ -44,7 +45,7 @@ export function CareersClient({ careers }: CareersClientProps) {
             Tech & Business Careers
           </h1>
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
-            Discover modern roles, salary benchmarks, growth projections, and exact skill requirements needed to thrive.
+            Filter by interest or search for a role to see its skills and learning path.
           </p>
         </div>
       </div>
@@ -100,7 +101,7 @@ export function CareersClient({ careers }: CareersClientProps) {
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-extrabold px-3 py-1 rounded-full bg-slate-800 text-brand-300 border border-slate-700">
-                    {career.category}
+                    {domains[career.slug]}
                   </span>
                   <div className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center group-hover:bg-brand-600 group-hover:text-white transition-colors">
                     <svg className="w-4 h-4 group-hover:translate-x-0.5 transition-transform text-slate-300 group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -129,12 +130,12 @@ export function CareersClient({ careers }: CareersClientProps) {
 
               <div className="mt-8 pt-4 border-t border-slate-800 flex items-center justify-between text-xs">
                 <div>
-                  <span className="text-slate-500 font-medium block text-[10px] uppercase">Average Salary</span>
-                  <span className="font-bold text-white text-sm">{career.averageSalary}</span>
+                  <span className="text-slate-500 font-medium block text-[10px] uppercase">Level</span>
+                  <span className="font-bold text-white text-sm">{career.difficulty}</span>
                 </div>
                 <div className="text-right">
-                  <span className="text-slate-500 font-medium block text-[10px] uppercase">Growth</span>
-                  <span className="text-emerald-400 font-extrabold text-xs bg-emerald-950/60 border border-emerald-800/60 px-2 py-0.5 rounded">{career.growthRate}</span>
+                  <span className="text-slate-500 font-medium block text-[10px] uppercase">Core skills</span>
+                  <span className="text-emerald-400 font-extrabold text-xs bg-emerald-950/60 border border-emerald-800/60 px-2 py-0.5 rounded">{career.skillSlugs.length} skills</span>
                 </div>
               </div>
             </Link>

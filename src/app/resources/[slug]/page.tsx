@@ -17,11 +17,11 @@ export async function generateStaticParams() {
 }
 
 interface PageProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export async function generateMetadata({ params }: PageProps) {
-  const resource = getResourceBySlug(params.slug);
+  const resource = getResourceBySlug((await params).slug);
   if (!resource) return { title: 'Resource Not Found — CareerVector' };
 
   const canonicalUrl = getAbsoluteUrl(`/resources/${resource.slug}`);
@@ -46,8 +46,8 @@ export async function generateMetadata({ params }: PageProps) {
   };
 }
 
-export default function ResourceDetailPage({ params }: PageProps) {
-  const resource = getResourceBySlug(params.slug);
+export default async function ResourceDetailPage({ params }: PageProps) {
+  const resource = getResourceBySlug((await params).slug);
 
   if (!resource) {
     notFound();

@@ -17,11 +17,11 @@ export async function generateStaticParams() {
 }
 
 interface PageProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export async function generateMetadata({ params }: PageProps) {
-  const guide = getGuideBySlug(params.slug);
+  const guide = getGuideBySlug((await params).slug);
   if (!guide) return { title: 'Guide Not Found' };
   
   const canonicalUrl = getAbsoluteUrl(`/guides/${guide.slug}`);
@@ -47,8 +47,8 @@ export async function generateMetadata({ params }: PageProps) {
   };
 }
 
-export default function GuideDetailPage({ params }: PageProps) {
-  const guide = getGuideBySlug(params.slug);
+export default async function GuideDetailPage({ params }: PageProps) {
+  const guide = getGuideBySlug((await params).slug);
 
   if (!guide) {
     notFound();
@@ -251,7 +251,7 @@ export default function GuideDetailPage({ params }: PageProps) {
               >
                 <div>
                   <h4 className="font-bold text-white text-sm">{c.title}</h4>
-                  <span className="text-[11px] text-slate-400 group-hover:text-blue-100">{c.averageSalary}</span>
+                  <span className="text-[11px] text-slate-400 group-hover:text-blue-100">{c.difficulty}</span>
                 </div>
                 <span className="text-brand-300 group-hover:text-white font-extrabold text-xs">Explore →</span>
               </Link>

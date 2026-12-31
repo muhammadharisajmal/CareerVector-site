@@ -19,11 +19,11 @@ export async function generateStaticParams() {
 }
 
 interface PageProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export async function generateMetadata({ params }: PageProps) {
-  const project = getProjectBySlug(params.slug);
+  const project = getProjectBySlug((await params).slug);
   if (!project) return { title: 'Project Not Found — CareerVector' };
 
   const canonicalUrl = getAbsoluteUrl(`/projects/${project.slug}`);
@@ -48,8 +48,8 @@ export async function generateMetadata({ params }: PageProps) {
   };
 }
 
-export default function ProjectDetailPage({ params }: PageProps) {
-  const project = getProjectBySlug(params.slug);
+export default async function ProjectDetailPage({ params }: PageProps) {
+  const project = getProjectBySlug((await params).slug);
 
   if (!project) {
     notFound();
@@ -212,7 +212,7 @@ export default function ProjectDetailPage({ params }: PageProps) {
                 >
                   <div>
                     <h4 className="font-bold text-white text-sm group-hover:text-brand-300">{c.title}</h4>
-                    <span className="text-xs text-slate-400">{c.averageSalary}</span>
+                    <span className="text-xs text-slate-400">{c.difficulty}</span>
                   </div>
                   <span className="text-xs font-bold text-brand-400 group-hover:underline">Explore →</span>
                 </Link>

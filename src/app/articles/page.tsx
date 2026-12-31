@@ -4,8 +4,8 @@ import { ArticlesClient } from './ArticlesClient';
 import { getAbsoluteUrl } from '@/config/site';
 
 export const metadata: Metadata = {
-  title: 'In-Depth Tech Articles & Strategy Analysis — CareerVector',
-  description: 'Long-form editorial articles, technology comparisons, career strategies, and industry analysis.',
+  title: 'Career exercises — CareerVector',
+  description: 'Practical exercises for choosing roles, building projects and preparing for interviews.',
   alternates: {
     canonical: getAbsoluteUrl('/articles'),
   },

@@ -1070,4 +1070,220 @@ export const roadmaps: Roadmap[] = [
       }
     ]
   }
+,
+{
+  "id": "r-site-reliability-engineer",
+  "slug": "site-reliability-engineer-roadmap",
+  "targetCareerSlug": "site-reliability-engineer",
+  "title": "Site Reliability Engineer Starter Roadmap",
+  "description": "Measure and improve the reliability of a small web service.",
+  "difficulty": "Beginner",
+  "estimatedTime": "3 weeks for this starter project",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Measure availability",
+      "description": "Log response times and status codes for a local demo service. Calculate the fraction of successful requests.",
+      "skillSlugs": [
+        "system-architecture"
+      ]
+    },
+    {
+      "stepNumber": 2,
+      "title": "Set a service objective",
+      "description": "Pick a target success rate and calculate how many failures the service can tolerate in 10,000 requests.",
+      "skillSlugs": [
+        "system-architecture"
+      ]
+    },
+    {
+      "stepNumber": 3,
+      "title": "Practice recovery",
+      "description": "Stop a local dependency, restore it and write a timeline of the incident with a prevention step.",
+      "skillSlugs": [
+        "system-architecture"
+      ]
+    }
+  ]
+}
+,
+{
+  "id": "r-database-administrator",
+  "slug": "database-administrator-roadmap",
+  "targetCareerSlug": "database-administrator",
+  "title": "Database Administrator Starter Roadmap",
+  "description": "Build and recover a small library database.",
+  "difficulty": "Beginner",
+  "estimatedTime": "3 weeks for this starter project",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Design a schema",
+      "description": "Create tables for books, readers and loans. Use foreign keys to prevent invalid loans.",
+      "skillSlugs": [
+        "sql"
+      ]
+    },
+    {
+      "stepNumber": 2,
+      "title": "Measure query performance",
+      "description": "Load sample records, run a query for overdue loans and compare its query plan before and after indexing the due date.",
+      "skillSlugs": [
+        "sql"
+      ]
+    },
+    {
+      "stepNumber": 3,
+      "title": "Verify a backup",
+      "description": "Restore a backup into a separate test database. Compare row counts and outstanding loans against the original.",
+      "skillSlugs": [
+        "sql"
+      ]
+    }
+  ]
+}
+,
+{
+  "id": "r-network-engineer",
+  "slug": "network-engineer-roadmap",
+  "targetCareerSlug": "network-engineer",
+  "title": "Network Engineer Starter Roadmap",
+  "description": "Document and test a simulated campus network.",
+  "difficulty": "Beginner",
+  "estimatedTime": "3 weeks for this starter project",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Map the network",
+      "description": "Draw two classrooms and a router. Label each interface and its purpose.",
+      "skillSlugs": [
+        "system-architecture"
+      ]
+    },
+    {
+      "stepNumber": 2,
+      "title": "Plan addressing",
+      "description": "Assign each room a separate subnet in a simulator. Record host ranges, masks and gateways.",
+      "skillSlugs": [
+        "system-architecture"
+      ]
+    },
+    {
+      "stepNumber": 3,
+      "title": "Verify connectivity",
+      "description": "Test paths between simulated hosts. Correct a deliberately mistyped gateway and record the symptoms.",
+      "skillSlugs": [
+        "system-architecture"
+      ]
+    }
+  ]
+}
+,
+{
+  "id": "r-systems-analyst",
+  "slug": "systems-analyst-roadmap",
+  "targetCareerSlug": "systems-analyst",
+  "title": "Systems Analyst Starter Roadmap",
+  "description": "Translate a registration problem into a working specification.",
+  "difficulty": "Beginner",
+  "estimatedTime": "3 weeks for this starter project",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Interview a user",
+      "description": "Ask a student to describe course enrollment. Record each decision and delay.",
+      "skillSlugs": [
+        "communication"
+      ]
+    },
+    {
+      "stepNumber": 2,
+      "title": "Map information flows",
+      "description": "Draw how the course catalog, student records and timetable share data. Identify the owner of each field.",
+      "skillSlugs": [
+        "communication"
+      ]
+    },
+    {
+      "stepNumber": 3,
+      "title": "Define acceptance tests",
+      "description": "Write expected outcomes for a full class, a schedule clash and successful enrollment. Review with a student.",
+      "skillSlugs": [
+        "communication"
+      ]
+    }
+  ]
+}
+,
+{
+  "id": "r-content-strategist",
+  "slug": "content-strategist-roadmap",
+  "targetCareerSlug": "content-strategist",
+  "title": "Content Strategist Starter Roadmap",
+  "description": "Plan a month of useful content for a student society.",
+  "difficulty": "Beginner",
+  "estimatedTime": "3 weeks for this starter project",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Audit existing pages",
+      "description": "List ten posts with their audience, purpose and date. Flag overlaps and missing topics.",
+      "skillSlugs": [
+        "seo"
+      ]
+    },
+    {
+      "stepNumber": 2,
+      "title": "Plan a series",
+      "description": "Turn three recurring reader questions into briefs with a headline, evidence and a next action.",
+      "skillSlugs": [
+        "seo"
+      ]
+    },
+    {
+      "stepNumber": 3,
+      "title": "Evaluate a draft",
+      "description": "Ask two readers to find the next event in your draft. Revise the page based on where they got stuck.",
+      "skillSlugs": [
+        "seo"
+      ]
+    }
+  ]
+}
+,
+{
+  "id": "r-it-support-specialist",
+  "slug": "it-support-specialist-roadmap",
+  "targetCareerSlug": "it-support-specialist",
+  "title": "IT Support Specialist Starter Roadmap",
+  "description": "Create a small help desk knowledge base.",
+  "difficulty": "Beginner",
+  "estimatedTime": "3 weeks for this starter project",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Record a ticket",
+      "description": "Document a simulated printing issue. Include expected behavior, device details and impact.",
+      "skillSlugs": [
+        "communication"
+      ]
+    },
+    {
+      "stepNumber": 2,
+      "title": "Isolate the issue",
+      "description": "Check the selected printer, queue and connection separately. Record the outcome of each check.",
+      "skillSlugs": [
+        "communication"
+      ]
+    },
+    {
+      "stepNumber": 3,
+      "title": "Write a reusable fix",
+      "description": "Turn your findings into a short checklist with an escalation point. Ask a classmate to try it.",
+      "skillSlugs": [
+        "communication"
+      ]
+    }
+  ]
+}
 ];
