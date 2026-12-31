@@ -113,31 +113,31 @@ export default function HomePage() {
             </div>
 
             {/* REAL DYNAMIC PLATFORM STATISTICS */}
-            <div className="pt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-4 border-t border-slate-800 text-left">
-              <div>
+            <div className="home-counts pt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-4 border-t border-slate-800 text-left">
+              <Link href="/careers">
                 <div className="text-2xl font-black text-white font-mono">{totalCareers}</div>
                 <div className="text-[11px] text-slate-400 font-medium mt-0.5">Careers</div>
-              </div>
-              <div>
+              </Link>
+              <Link href="/skills">
                 <div className="text-2xl font-black text-white font-mono">{totalSkills}</div>
                 <div className="text-[11px] text-slate-400 font-medium mt-0.5">Skills</div>
-              </div>
-              <div>
+              </Link>
+              <Link href="/roadmaps">
                 <div className="text-2xl font-black text-white font-mono">{totalRoadmaps}</div>
                 <div className="text-[11px] text-slate-400 font-medium mt-0.5">Roadmaps</div>
-              </div>
-              <div>
+              </Link>
+              <Link href="/guides">
                 <div className="text-2xl font-black text-white font-mono">{totalGuides + articles.length}</div>
                 <div className="text-[11px] text-slate-400 font-medium mt-0.5">Guides & Articles</div>
-              </div>
-              <div>
+              </Link>
+              <Link href="/projects">
                 <div className="text-2xl font-black text-white font-mono">{totalProjects}</div>
                 <div className="text-[11px] text-slate-400 font-medium mt-0.5">Projects</div>
-              </div>
-              <div>
+              </Link>
+              <Link href="/resources">
                 <div className="text-2xl font-black text-white font-mono">{totalResources}</div>
                 <div className="text-[11px] text-slate-400 font-medium mt-0.5">Free Resources</div>
-              </div>
+              </Link>
             </div>
           </div>
 
@@ -460,12 +460,12 @@ export default function HomePage() {
               Learn with worked examples.
             </h2>
             <p className="text-slate-400 text-base mt-2">
-              {totalGuides} guides and {articles.length} short exercises for choosing a path and preparing for interviews.
+              {totalGuides} guides and {articles.length} practical articles for choosing a path and preparing for interviews.
             </p>
           </div>
 
           <Link href="/guides" className="text-sm font-extrabold text-brand-400 hover:text-brand-300 flex-shrink-0">
-            <span>Read all {totalGuides} guides →</span>
+            <span>All {totalGuides} guides →</span>
           </Link>
         </div>
 

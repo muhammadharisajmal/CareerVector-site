@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Guide } from '@/types';
 
@@ -14,10 +14,15 @@ export function GuidesClient({ guides }: GuidesClientProps) {
 
   const categories = ['All', ...Array.from(new Set(guides.map((g) => g.category)))];
 
+  useEffect(()=>{
+   function sync(){const filter=new URLSearchParams(location.search).get('category');setSelectedCategory(filter&&guides.some(row=>row.category===filter)?filter:'All')}
+   sync();window.addEventListener('popstate',sync);return ()=>window.removeEventListener('popstate',sync);
+  },[guides]);
   const filteredGuides = guides.filter((guide) => {
     const matchesCategory = selectedCategory === 'All' || guide.category === selectedCategory;
     const matchesQuery =
       guide.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      guide.slug.replaceAll("-", " ").includes(searchQuery.toLowerCase()) ||
       guide.summary.toLowerCase().includes(searchQuery.toLowerCase()) ||
       guide.category.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCategory && matchesQuery;
@@ -39,7 +44,7 @@ export function GuidesClient({ guides }: GuidesClientProps) {
             Practical Career & Skill Guides
           </h1>
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
-            Step-by-step blueprints, actionable learning sequences, and practical execution plans for tech careers.
+            Pick a role or skill, try a workshop and check your answer against a worked example.
           </p>
         </div>
       </div>
@@ -47,11 +52,11 @@ export function GuidesClient({ guides }: GuidesClientProps) {
       {/* Filter & Search Bar */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-900 p-4 rounded-2xl border border-slate-800 shadow-sm">
         {/* Category Pills */}
-        <div className="flex items-center space-x-1.5 overflow-x-auto pb-2 md:pb-0 scrollbar-none">
+        <div className="flex items-center flex-wrap gap-2">
           {categories.map((cat) => (
             <button
               key={cat}
-              onClick={() => setSelectedCategory(cat)}
+              aria-pressed={cat===selectedCategory} onClick={() => {setSelectedCategory(cat);window.history.pushState(null,'',location.pathname+(cat==='All'?'':'?category='+encodeURIComponent(cat)))}}
               className={`px-4 py-2 text-xs font-bold rounded-xl transition-all whitespace-nowrap ${
                 selectedCategory === cat
                   ? 'bg-brand-600 text-white shadow-glow'
@@ -64,12 +69,12 @@ export function GuidesClient({ guides }: GuidesClientProps) {
         </div>
 
         {/* Search Input */}
-        <div className="relative w-full md:w-72">
+        <div className="relative w-full md:w-72 shrink-0">
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search guides..."
+            aria-label="Search guides" placeholder="Search guides..."
             className="w-full pl-9 pr-4 py-2 text-xs font-semibold rounded-xl border border-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500 bg-slate-950 text-white placeholder-slate-500"
           />
           <svg className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -79,6 +84,10 @@ export function GuidesClient({ guides }: GuidesClientProps) {
       </div>
 
       {/* Empty State */}
+      <div className="flex gap-3 flex-wrap justify-between text-sm text-slate-300">
+        <span aria-live="polite">{filteredGuides.length} of {guides.length} guides</span>
+        {(selectedCategory!=='All'||searchQuery)&&<button type="button" className="text-sky-300 underline" onClick={()=>{setSearchQuery('');setSelectedCategory('All');window.history.pushState(null,'',location.pathname)}}>Clear filters</button>}
+      </div>
       {filteredGuides.length === 0 ? (
         <div className="text-center py-16 bg-slate-900 rounded-3xl border border-slate-800 text-slate-400">
           <p className="font-bold text-lg text-white">No guides found</p>
@@ -100,7 +109,7 @@ export function GuidesClient({ guides }: GuidesClientProps) {
                     {featuredGuide.category}
                   </span>
                   <span className="text-slate-400">• {featuredGuide.readTime}</span>
-                  <span className="text-slate-400">• Published {featuredGuide.publishedAt}</span>
+                  <span className="text-slate-400">• Updated {featuredGuide.updatedAt || featuredGuide.publishedAt}</span>
                 </div>
 
                 <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white group-hover:text-brand-300 transition-colors leading-tight">
@@ -149,7 +158,7 @@ export function GuidesClient({ guides }: GuidesClientProps) {
                     </div>
 
                     <div className="mt-8 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400 font-medium">
-                      <span>Published {guide.publishedAt}</span>
+                      <span>Updated {guide.updatedAt || guide.publishedAt}</span>
                       <span className="font-bold text-brand-400 group-hover:underline">Read Guide →</span>
                     </div>
                   </Link>

@@ -138,6 +138,8 @@ export interface GuideAuthor {
 }
 
 export interface Guide {
+  reference: string;
+  checkpoint: FAQItem;
   id: string;
   slug: string;
   title: string;
@@ -166,6 +168,8 @@ export interface ArticleSection {
 }
 
 export interface Article {
+  reference: string;
+  checkpoint: FAQItem;
   id: string;
   slug: string;
   title: string;

@@ -4,8 +4,8 @@ import { GuidesClient } from './GuidesClient';
 import { getAbsoluteUrl } from '@/config/site';
 
 export const metadata: Metadata = {
-  title: 'Practical Career & Skill Guides — CareerVector',
-  description: 'Step-by-step instructional career guides, skill blueprints, and execution plans.',
+  title: 'Practical Career & Skill Guides',
+  description: 'Explore tech careers and practice programming, data, design and project planning with worked examples and hands-on workshops.',
   alternates: {
     canonical: getAbsoluteUrl('/guides'),
   },

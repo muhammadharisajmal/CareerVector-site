@@ -1,3 +1,5 @@
+import {ReadingLinks} from '@/components/ReadingLinks';
+import {CheckAnswer,ProgressLine,Example} from '@/components/Reader';
 import {GuideAd} from '@/components/Preferences';
 import {LabVisual} from '@/components/LabVisual';
 import { notFound } from 'next/navigation';
@@ -25,7 +27,8 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps) {
   const guide = getGuideBySlug((await params).slug);
   if (!guide) return { title: 'Guide Not Found' };
-  
+
+  const image = getAbsoluteUrl(`/share/guides/${guide.slug}`);
   const canonicalUrl = getAbsoluteUrl(`/guides/${guide.slug}`);
 
   return {
@@ -35,6 +38,8 @@ export async function generateMetadata({ params }: PageProps) {
       canonical: canonicalUrl,
     },
     openGraph: {
+      images:[{url:image,width:1200,height:630,alt:guide.title}],
+      modifiedTime:guide.updatedAt,
       title: guide.title,
       description: guide.summary,
       url: canonicalUrl,
@@ -42,6 +47,7 @@ export async function generateMetadata({ params }: PageProps) {
       publishedTime: guide.publishedAt,
     },
     twitter: {
+      images:[image],
       card: 'summary_large_image',
       title: guide.title,
       description: guide.summary,
@@ -67,12 +73,16 @@ export default async function GuideDetailPage({ params }: PageProps) {
   const authorName = 'CareerVector';
   const authorRole = 'How we create lessons →';
 
+  const image = getAbsoluteUrl(`/share/guides/${guide.slug}`);
   const canonicalUrl = getAbsoluteUrl(`/guides/${guide.slug}`);
 
   // Schema.org Article JSON-LD
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
+    image:[image],
+    inLanguage:'en',
+    url:canonicalUrl,
     headline: guide.title,
     description: guide.summary,
     datePublished: guide.publishedAt,
@@ -80,6 +90,7 @@ export default async function GuideDetailPage({ params }: PageProps) {
     author: {
       '@type': 'Organization',
       name: authorName,
+      url:getAbsoluteUrl('/about'),
     },
     publisher: {
       '@type': 'Organization',
@@ -134,7 +145,7 @@ export default async function GuideDetailPage({ params }: PageProps) {
   ];
 
   return (
-    <div className="max-w-4xl mx-auto space-y-10 py-4 px-4 sm:px-6">
+    <div className="cv-reader max-w-4xl mx-auto space-y-7 py-3"><ProgressLine/>
       {/* Schema.org Scripts */}
       <script
         type="application/ld+json"
@@ -156,7 +167,7 @@ export default async function GuideDetailPage({ params }: PageProps) {
 
       {/* Editorial Article Header */}
       <div className="space-y-6">
-        <div className="flex flex-wrap items-center space-x-3 text-xs font-bold text-slate-400">
+        <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-400">
           <span className="px-3.5 py-1 rounded-full bg-slate-800 text-brand-300 border border-slate-700">{guide.category}</span>
           <span>•</span>
           <span>⏱ {guide.readTime}</span>
@@ -164,7 +175,7 @@ export default async function GuideDetailPage({ params }: PageProps) {
           <span>Updated {guide.updatedAt || guide.publishedAt}</span>
         </div>
 
-        <h1 className="text-3xl sm:text-5xl font-black text-white leading-tight tracking-tight">
+        <h1 className="text-3xl sm:text-5xl font-black text-white leading-tight tracking-tight text-balance">
           {guide.title}
         </h1>
 
@@ -180,15 +191,16 @@ export default async function GuideDetailPage({ params }: PageProps) {
 
         {/* Lead Summary Callout */}
         <div className="p-6 rounded-2xl bg-slate-900 border-l-4 border-brand-500 text-slate-200 text-base sm:text-lg font-medium leading-relaxed shadow-lg">
-          &ldquo;{guide.summary}&rdquo;
+          <span className="block text-sky-300 font-semibold text-xs tracking-widest uppercase mb-2">Question to keep in mind</span>
+          <a href="#practice" className="hover:underline">{guide.checkpoint.question} <span aria-hidden="true" className="text-sky-300">↓</span></a>
         </div>
       </div>
 
       {/* Table of Contents */}
       {guide.sections.length > 2 && (
         <div className="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-3">
-          <span className="text-xs font-extrabold text-brand-400 uppercase tracking-widest block">TABLE OF CONTENTS</span>
-          <ul className="space-y-1.5 text-xs font-medium text-slate-300">
+          <span className="text-xs font-extrabold text-brand-400 uppercase tracking-widest block">ON THIS PAGE</span>
+          <ul className="reader-index text-sm font-medium text-slate-300">
             {guide.sections.map((sec, idx) => (
               <li key={idx}>
                 <a href={`#section-${idx}`} className="hover:text-brand-300 transition-colors">
@@ -201,23 +213,25 @@ export default async function GuideDetailPage({ params }: PageProps) {
       )}
 
       {/* Article Content Sections */}
-      <div className="bg-slate-900 p-8 sm:p-12 rounded-3xl border border-slate-800 shadow-xl space-y-10">
+      <div data-reading className="reader-body bg-slate-900 p-5 sm:p-10 rounded-3xl border border-slate-800 shadow-xl space-y-10">
         {guide.sections.map((sec, idx) => (
           <article key={idx} id={`section-${idx}`} className="space-y-4 scroll-mt-20">
             <h2 className="text-2xl font-black text-white tracking-tight pb-2 border-b border-slate-800">
               {sec.heading}
             </h2>
-            {/^(Python|SQL) ·/.test(sec.heading) ? <><pre className="overflow-x-auto bg-slate-950 text-sky-200 p-4 rounded-xl text-sm leading-7"><code>{sec.body}</code></pre>{!guide.sections.slice(idx+1).some(s=>s.heading.startsWith("SQL ·"))&&<LabVisual slug={guide.slug}/>}</> : <p className="text-base text-slate-300 leading-relaxed font-normal whitespace-pre-line">{sec.body}</p>}
+            {sec.heading.includes(' example') && sec.body.includes('\n') ? <><Example text={sec.body}/>{!guide.sections.slice(idx+1).some(s=>s.heading.startsWith("SQL example"))&&<LabVisual slug={guide.slug}/>}</> : <p className="text-slate-300 whitespace-pre-line">{sec.body}</p>}
           </article>
         ))}
       </div>
 
-      {guide.sections.some(s=>/^(Python|SQL) ·/.test(s.heading)) && <GuideAd/>}
-      <div className="flex gap-5 flex-wrap text-sky-300"><Link href="/projects">Practice with a project →</Link><Link href="/roadmaps">Choose a roadmap →</Link><Link href="/contact">Suggest a correction →</Link></div>
-      {!!guide.faqs?.length&&<section className="cv-panel space-y-4"><h2 className="font-bold text-xl">Common questions</h2>{guide.faqs.map(f=><details key={f.question}><summary className="cursor-pointer text-sky-300">{f.question}</summary><p className="mt-2">{f.answer}</p></details>)}</section>}
+      {['how-to-become-a-software-developer','how-to-learn-python','how-to-learn-sql'].includes(guide.slug) && <GuideAd/>}
+
+      {!!guide.faqs?.length&&<section className="cv-panel space-y-4"><h2 className="font-bold text-xl">A closer look</h2>{guide.faqs.map(f=><details open key={f.question}><summary className="cursor-pointer text-sky-300">{f.question}</summary><p className="mt-2">{f.answer}</p></details>)}</section>}
+      <CheckAnswer key={guide.slug} item={guide.checkpoint}/>
+      <ReadingLinks item={guide} kind="guides"/>
       {relatedSkills.length > 0 && (
         <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
-          <h3 className="text-sm font-bold text-white">Skills Covered in This Guide:</h3>
+          <h3 className="text-sm font-bold text-white">Related skills</h3>
           <div className="flex flex-wrap gap-2">
             {relatedSkills.map((sk) => sk && (
               <Link

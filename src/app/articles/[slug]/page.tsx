@@ -1,3 +1,5 @@
+import {ReadingLinks} from '@/components/ReadingLinks';
+import {CheckAnswer,ProgressLine} from '@/components/Reader';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { articles } from '@/data/articles';
@@ -23,7 +25,8 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps) {
   const article = getArticleBySlug((await params).slug);
   if (!article) return { title: 'Article Not Found' };
-  
+
+  const image = getAbsoluteUrl(`/share/articles/${article.slug}`);
   const canonicalUrl = getAbsoluteUrl(`/articles/${article.slug}`);
 
   return {
@@ -33,6 +36,8 @@ export async function generateMetadata({ params }: PageProps) {
       canonical: canonicalUrl,
     },
     openGraph: {
+      images:[{url:image,width:1200,height:630,alt:article.title}],
+      modifiedTime:article.updatedAt,
       title: article.title,
       description: article.summary,
       url: canonicalUrl,
@@ -40,6 +45,7 @@ export async function generateMetadata({ params }: PageProps) {
       publishedTime: article.publishedAt,
     },
     twitter: {
+      images:[image],
       card: 'summary_large_image',
       title: article.title,
       description: article.summary,
@@ -67,12 +73,16 @@ export default async function ArticleDetailPage({ params }: PageProps) {
   const authorName = 'CareerVector';
   const authorRole = 'How we create lessons →';
 
+  const image = getAbsoluteUrl(`/share/articles/${article.slug}`);
   const canonicalUrl = getAbsoluteUrl(`/articles/${article.slug}`);
 
   // Schema.org Article JSON-LD
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
+    image:[image],
+    inLanguage:'en',
+    url:canonicalUrl,
     headline: article.title,
     description: article.summary,
     datePublished: article.publishedAt,
@@ -80,6 +90,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
     author: {
       '@type': 'Organization',
       name: authorName,
+      url:getAbsoluteUrl('/about'),
     },
     publisher: {
       '@type': 'Organization',
@@ -138,7 +149,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
   ];
 
   return (
-    <div className="max-w-4xl mx-auto space-y-10 py-4 px-4 sm:px-6">
+    <div className="cv-reader max-w-4xl mx-auto space-y-7 py-3"><ProgressLine/>
       {/* Schema.org Scripts */}
       <script
         type="application/ld+json"
@@ -160,7 +171,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
 
       {/* Editorial Article Header */}
       <div className="space-y-6">
-        <div className="flex flex-wrap items-center space-x-3 text-xs font-bold text-slate-400">
+        <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-400">
           <span className="px-3.5 py-1 rounded-full bg-brand-900/60 text-brand-300 border border-brand-700/50 uppercase tracking-wider">{article.category}</span>
           <span>•</span>
           <span>⏱ {article.readTime}</span>
@@ -168,7 +179,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
           <span>Updated {article.updatedAt || article.publishedAt}</span>
         </div>
 
-        <h1 className="text-3xl sm:text-5xl font-black text-white leading-tight tracking-tight">
+        <h1 className="text-3xl sm:text-5xl font-black text-white leading-tight tracking-tight text-balance">
           {article.title}
         </h1>
 
@@ -184,15 +195,16 @@ export default async function ArticleDetailPage({ params }: PageProps) {
 
         {/* Lead Executive Summary Callout */}
         <div className="p-6 rounded-2xl bg-slate-900 border-l-4 border-blue-500 text-slate-200 text-base sm:text-lg font-medium leading-relaxed shadow-lg">
-          {article.tags?.join(" · ")}
+          <span className="block text-sky-300 font-semibold text-xs tracking-widest uppercase mb-2">Question to keep in mind</span>
+          <a href="#practice" className="hover:underline">{article.checkpoint.question} <span aria-hidden="true" className="text-sky-300">↓</span></a>
         </div>
       </div>
 
       {/* Table of Contents */}
       {article.sections && article.sections.length > 2 && (
         <div className="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-3">
-          <span className="text-xs font-extrabold text-blue-400 uppercase tracking-widest block">ARTICLE CONTENTS</span>
-          <ul className="space-y-1.5 text-xs font-medium text-slate-300">
+          <span className="text-xs font-extrabold text-blue-400 uppercase tracking-widest block">ON THIS PAGE</span>
+          <ul className="reader-index text-sm font-medium text-slate-300">
             {article.sections.map((sec, idx) => (
               <li key={idx}>
                 <a href={`#section-${idx}`} className="hover:text-blue-300 transition-colors">
@@ -203,7 +215,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
             {article.faqs && article.faqs.length > 0 && (
               <li>
                 <a href="#section-faqs" className="hover:text-blue-300 transition-colors">
-                  {article.sections.length + 1}. Frequently Asked Questions
+                  {article.sections.length + 1}. A closer look
                 </a>
               </li>
             )}
@@ -211,8 +223,8 @@ export default async function ArticleDetailPage({ params }: PageProps) {
         </div>
       )}
 
-      <div className="flex gap-4 flex-wrap text-sky-300"><Link href="/guides">Explore study guides →</Link><Link href="/projects">Find a portfolio project →</Link>{article.slug==='sql-interview-questions-and-answers'&&<Link href="/guides/how-to-learn-sql">Run the SQL example →</Link>}</div>
-      <div className="bg-slate-900 p-8 sm:p-12 rounded-3xl border border-slate-800 shadow-xl space-y-10">
+
+      <div data-reading className="reader-body bg-slate-900 p-5 sm:p-10 rounded-3xl border border-slate-800 shadow-xl space-y-10">
         {article.sections.map((sec, idx) => (
           <article key={idx} id={`section-${idx}`} className="space-y-4 scroll-mt-20">
             <h2 className="text-2xl font-black text-white tracking-tight pb-2 border-b border-slate-800">
@@ -238,7 +250,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
         {article.faqs && article.faqs.length > 0 && (
           <div id="section-faqs" className="pt-8 border-t border-slate-800 space-y-6 scroll-mt-20">
             <h2 className="text-2xl font-black text-white tracking-tight">
-              Frequently Asked Questions
+              A closer look
             </h2>
             <div className="space-y-4">
               {article.faqs.map((faq, idx) => (
@@ -252,10 +264,11 @@ export default async function ArticleDetailPage({ params }: PageProps) {
         )}
       </div>
 
-      {/* Related Skills */}
+      <CheckAnswer key={article.slug} item={article.checkpoint}/>
+      <ReadingLinks item={article} kind="articles"/>
       {relatedSkills.length > 0 && (
         <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
-          <h3 className="text-sm font-bold text-white">Skills Analyzed in This Article:</h3>
+          <h3 className="text-sm font-bold text-white">Related skills</h3>
           <div className="flex flex-wrap gap-2">
             {relatedSkills.map((sk) => sk && (
               <Link
@@ -303,7 +316,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
       {/* Related Articles */}
       {otherRelatedArticles.length > 0 && (
         <div className="p-8 rounded-3xl bg-slate-900/90 border border-slate-800 space-y-4">
-          <h3 className="text-lg font-bold text-white">Related career exercises</h3>
+          <h3 className="text-lg font-bold text-white">Related articles</h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {otherRelatedArticles.map((relArt) => (
               <Link

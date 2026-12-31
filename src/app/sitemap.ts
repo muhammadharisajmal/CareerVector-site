@@ -96,12 +96,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const guideRoutes: MetadataRoute.Sitemap = guides.map((g) => ({
     url: `${baseUrl}/guides/${g.slug}`,
+    lastModified:g.updatedAt || g.publishedAt,
     changeFrequency: 'weekly',
     priority: 0.8,
   }));
 
   const articleRoutes: MetadataRoute.Sitemap = articles.map((a) => ({
     url: `${baseUrl}/articles/${a.slug}`,
+    lastModified:a.updatedAt || a.publishedAt,
     changeFrequency: 'weekly',
     priority: 0.8,
   }));
