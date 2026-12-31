@@ -1,3 +1,5 @@
+import {GuideAd} from '@/components/Preferences';
+import {LabVisual} from '@/components/LabVisual';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { guides } from '@/data/guides';
@@ -62,8 +64,8 @@ export default async function GuideDetailPage({ params }: PageProps) {
     ? guide.relatedSkillSlugs.map((slug) => getSkillBySlug(slug)).filter(Boolean)
     : [];
 
-  const authorName = typeof guide.author === 'string' ? guide.author : guide.author?.name || 'CareerVector Team';
-  const authorRole = typeof guide.author === 'object' ? guide.author?.role : 'Career Specialist';
+  const authorName = 'CareerVector';
+  const authorRole = 'How we create lessons →';
 
   const canonicalUrl = getAbsoluteUrl(`/guides/${guide.slug}`);
 
@@ -76,7 +78,7 @@ export default async function GuideDetailPage({ params }: PageProps) {
     datePublished: guide.publishedAt,
     dateModified: guide.updatedAt || guide.publishedAt,
     author: {
-      '@type': 'Person',
+      '@type': 'Organization',
       name: authorName,
     },
     publisher: {
@@ -159,7 +161,7 @@ export default async function GuideDetailPage({ params }: PageProps) {
           <span>•</span>
           <span>⏱ {guide.readTime}</span>
           <span>•</span>
-          <span>Published {guide.publishedAt}</span>
+          <span>Updated {guide.updatedAt || guide.publishedAt}</span>
         </div>
 
         <h1 className="text-3xl sm:text-5xl font-black text-white leading-tight tracking-tight">
@@ -172,7 +174,7 @@ export default async function GuideDetailPage({ params }: PageProps) {
           </div>
           <div>
             <span className="font-bold text-white block">{authorName}</span>
-            <span className="text-[11px] text-slate-400">{authorRole}</span>
+            <span className="text-[11px] text-slate-400"><Link href="/about" className="underline">{authorRole}</Link></span>
           </div>
         </div>
 
@@ -205,14 +207,14 @@ export default async function GuideDetailPage({ params }: PageProps) {
             <h2 className="text-2xl font-black text-white tracking-tight pb-2 border-b border-slate-800">
               {sec.heading}
             </h2>
-            <p className="text-base text-slate-300 leading-relaxed font-normal whitespace-pre-line">
-              {sec.body}
-            </p>
+            {/^(Python|SQL) ·/.test(sec.heading) ? <><pre className="overflow-x-auto bg-slate-950 text-sky-200 p-4 rounded-xl text-sm leading-7"><code>{sec.body}</code></pre>{!guide.sections.slice(idx+1).some(s=>s.heading.startsWith("SQL ·"))&&<LabVisual slug={guide.slug}/>}</> : <p className="text-base text-slate-300 leading-relaxed font-normal whitespace-pre-line">{sec.body}</p>}
           </article>
         ))}
       </div>
 
-      {/* Related Skills */}
+      {guide.sections.some(s=>/^(Python|SQL) ·/.test(s.heading)) && <GuideAd/>}
+      <div className="flex gap-5 flex-wrap text-sky-300"><Link href="/projects">Practice with a project →</Link><Link href="/roadmaps">Choose a roadmap →</Link><Link href="/contact">Suggest a correction →</Link></div>
+      {!!guide.faqs?.length&&<section className="cv-panel space-y-4"><h2 className="font-bold text-xl">Common questions</h2>{guide.faqs.map(f=><details key={f.question}><summary className="cursor-pointer text-sky-300">{f.question}</summary><p className="mt-2">{f.answer}</p></details>)}</section>}
       {relatedSkills.length > 0 && (
         <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
           <h3 className="text-sm font-bold text-white">Skills Covered in This Guide:</h3>

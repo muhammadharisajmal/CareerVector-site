@@ -1,95 +1,75 @@
-import { Metadata } from 'next';
-import { Breadcrumb } from '@/components/common/Breadcrumb';
-import { getAbsoluteUrl } from '@/config/site';
-
-export const metadata: Metadata = {
-  title: 'Privacy Policy — CareerVector Data Practices',
-  description: 'CareerVector privacy policy, analytics principles, and data protection standards.',
-  alternates: {
-    canonical: getAbsoluteUrl('/privacy'),
-  },
+import Link from "next/link";
+import { adSlot, analytics } from "@/config/publishing";
+export const metadata = {
+  title: "Privacy and cookies",
+  description:
+    "How CareerVector handles saved plans, optional measurement, advertising and feedback.",
+  alternates: { canonical: "/privacy" },
 };
-
-export default function PrivacyPage() {
-  const canonicalUrl = getAbsoluteUrl('/privacy');
-
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: 'Privacy Policy',
-    description: 'CareerVector privacy policy and data practices.',
-    url: canonicalUrl,
-  };
-
-  const breadcrumbJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: getAbsoluteUrl('/'),
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Privacy Policy',
-        item: canonicalUrl,
-      },
-    ],
-  };
-
-  const breadcrumbItems = [{ label: 'Privacy Policy' }];
-
+export default function Privacy() {
   return (
-    <div className="max-w-3xl mx-auto space-y-8 py-4 px-4 sm:px-6">
-      {/* Schema.org Scripts */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
-
-      <Breadcrumb items={breadcrumbItems} />
-      <div className="space-y-2">
-        <span className="text-xs font-extrabold text-brand-400 uppercase tracking-widest px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20">
-          LEGAL DOCUMENTATION
-        </span>
-        <h1 className="text-3xl sm:text-4xl font-black text-white">Privacy Policy</h1>
+    <div className="cv-wrap space-y-5">
+      <h1>Privacy and cookies</h1>
+      <p>Updated December 31, 2026 · CareerVector</p>
+      <div className="cv-panel">
+        Google Analytics {analytics ? "requires your opt-in" : "is off"}.
+        Advertising{" "}
+        {adSlot
+          ? "is configured for selected guides, subject to consent settings"
+          : "is off"}
+        .
       </div>
-
-      <div className="bg-slate-900 p-8 sm:p-12 rounded-3xl border border-slate-800 shadow-xl space-y-6 text-slate-300 text-sm leading-relaxed">
-        <p className="text-base text-white font-medium">
-          At CareerVector, we value your privacy. This application does not track, sell, or collect personal identifiable data.
-        </p>
-
-        <div className="space-y-3 pt-2">
-          <h2 className="text-lg font-extrabold text-white">1. Data Collection & Analytics</h2>
-          <p className="text-slate-400">
-            CareerVector operates as an open discovery platform. No account creation is mandatory, and no cookie-based tracking mechanisms are employed for user profiling.
-            Saved roles and completed milestones are stored in this browser. Clear site data to remove them. Quiz answers stay in memory until you leave the quiz.
-          </p>
-        </div>
-
-        <div className="space-y-3 border-t border-slate-800 pt-4">
-          <h2 className="text-lg font-extrabold text-white">2. External Links & Mappings</h2>
-          <p className="text-slate-400">
-            Our content provides references to technologies, frameworks, and skill guides. We are not responsible for the privacy practices of third-party domains.
-          </p>
-        </div>
-
-        <div className="space-y-3 border-t border-slate-800 pt-4">
-          <h2 className="text-lg font-extrabold text-white">3. Inquiries</h2>
-          <p className="text-slate-400">
-            If you have questions regarding this privacy policy, please reach out via our contact page.
-          </p>
-        </div>
-      </div>
+      <h2>Browsing and saved plans</h2>
+      <p>
+        You can use CareerVector without registering. Our hosting provider,{" "}
+        <a href="https://vercel.com/legal/privacy-policy">Vercel</a>, may
+        process network addresses, device and browser information, requested
+        pages and timestamps to deliver and secure the service. Provider
+        retention rules apply.
+      </p>
+      <p>
+        Bookmarks and completed steps stay in local storage in this browser
+        until you remove them or clear site data. Quiz selections stay in page
+        memory. Comparison links include the selected role names, so they may
+        appear in browser history and server logs.
+      </p>
+      <h2>Optional analytics</h2>
+      <p>
+        When enabled, Google Analytics loads only after you choose to allow
+        analytics. It may use first-party cookies and process page views,
+        identifiers and device information to show us how visitors use lessons.
+        Change your choice in the footer when analytics is available. Your
+        choice is saved locally. Clearing site data also clears saved progress.
+      </p>
+      <h2>Advertising and third parties</h2>
+      <p>
+        When advertising is active, third-party vendors including Google may use
+        cookies, web beacons, IP addresses and other identifiers to deliver and
+        measure ads. Advertising cookies may let Google and its partners
+        personalize ads using visits to this site and other websites. Where
+        applicable, use the consent provider’s privacy controls to change or
+        withdraw permission. Analytics permission is separate.
+      </p>
+      <p>
+        Read{" "}
+        <a href="https://policies.google.com/technologies/partner-sites">
+          how Google uses partner data
+        </a>
+        , manage personalization in{" "}
+        <a href="https://myadcenter.google.com/">My Ad Center</a> or visit{" "}
+        <a href="https://www.aboutads.info/choices/">
+          industry opt-out choices
+        </a>
+        .
+      </p>
+      <h2>Feedback and external sites</h2>
+      <p>
+        Opening a feedback draft passes its text to GitHub in the URL. Posting
+        makes it public. Avoid personal information. External resources follow
+        their own privacy policies. For a privacy inquiry, use the{" "}
+        <Link href="/contact">contact page</Link> to request a private channel
+        without disclosing sensitive details.
+      </p>
     </div>
   );
 }
-

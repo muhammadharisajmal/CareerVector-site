@@ -12,5 +12,5 @@ export const metadata: Metadata = {
 };
 
 export default function ArticlesPage() {
-  return <ArticlesClient articles={articles} />;
+  return <ArticlesClient articles={articles.map(a=>({...a,sections:[],faqs:[]}))} />;
 }

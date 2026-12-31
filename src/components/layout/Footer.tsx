@@ -1,3 +1,4 @@
+import { Preferences } from "@/components/Preferences";
 import Link from 'next/link';
 import { VectorIcon } from '@/components/common/VectorIcon';
 
@@ -107,6 +108,7 @@ export function Footer() {
         </div>
 
 
+        <Preferences />
         {/* Bottom copyright */}
         <div className="pt-4 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-4">
           <p>© {new Date().getFullYear()} CareerVector. All rights reserved.</p>

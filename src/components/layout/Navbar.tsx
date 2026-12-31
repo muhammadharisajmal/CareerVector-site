@@ -1,12 +1,18 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { VectorIcon } from '@/components/common/VectorIcon';
-import { SearchModal } from '@/components/search/SearchModal';
+import dynamic from 'next/dynamic';
+const SearchModal=dynamic(()=>import('@/components/search/SearchModal').then(m=>m.SearchModal),{ssr:false});
 
 export function Navbar() {
+  useEffect(()=>{
+    const shortcut=(e:KeyboardEvent)=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault(); setSearchOpen(true)}};
+    window.addEventListener('keydown',shortcut);
+    return ()=>window.removeEventListener('keydown',shortcut);
+  },[]);
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -140,7 +146,7 @@ export function Navbar() {
       </header>
 
       {/* Global Search Modal */}
-      <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
+      {searchOpen&&<SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />}
     </>
   );
 }

@@ -1,3 +1,4 @@
+import {guides} from '@/data/guides';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { skills } from '@/data/skills';
@@ -166,7 +167,7 @@ export default async function SkillDetailPage({ params }: PageProps) {
         </div>
       </div>
 
-      {/* 1. Why Learn This Skill */}
+      {guides.filter(g=>g.slug.startsWith('how-to-learn-')&&g.relatedSkillSlugs?.includes(skill.slug)).slice(0,1).map(g=><Link key={g.slug} className="cv-primary" href={'/guides/'+g.slug}>Try the {skill.name} workshop →</Link>)}
       {skill.whyItMatters && (
         <section className="p-8 rounded-3xl bg-slate-900 border border-slate-800 space-y-3">
           <h2 className="text-2xl font-extrabold text-white tracking-tight">Why Learn {skill.name}?</h2>

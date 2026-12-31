@@ -1,3 +1,4 @@
+import {checkpoints} from '@/data/checkpoints';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { projects } from '@/data/projects';
@@ -153,7 +154,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         </ul>
       </section>
 
-      {/* 2. Key Learning Outcomes */}
+      <section className="cv-panel space-y-4"><h2 className="text-2xl text-white font-bold">Test your project</h2>
+<p className="text-slate-200">{checkpoints[project.slug]}</p>
+<p className="text-slate-300">In your portfolio, include the input, the outcome you expected and what actually happened. Show one change you made after the test.</p>
+<Link className="inline-block text-sky-300" href="/articles/how-to-build-a-developer-portfolio">Write up your project →</Link></section>
       {project.learningOutcomes && project.learningOutcomes.length > 0 && (
         <section className="p-8 rounded-3xl bg-slate-900 border border-slate-800 space-y-4">
           <h2 className="text-2xl font-extrabold text-white tracking-tight">Learning Outcomes & Skills Gained</h2>

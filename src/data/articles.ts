@@ -1097,10 +1097,6 @@ export const articles: Article[] = [
       "Python",
       "Excel"
     ],
-    "author": {
-      "name": "CareerVector Transition Team",
-      "role": "Career Transition Specialists"
-    },
     "publishedAt": "2026-08-20",
     "sections": [
       {
@@ -1139,10 +1135,6 @@ export const articles: Article[] = [
       "Figma",
       "User Research"
     ],
-    "author": {
-      "name": "CareerVector Transition Team",
-      "role": "Design Career Advisors"
-    },
     "publishedAt": "2026-08-20",
     "sections": [
       {
@@ -1179,10 +1171,6 @@ export const articles: Article[] = [
       "Cloud",
       "APIs"
     ],
-    "author": {
-      "name": "CareerVector Transition Team",
-      "role": "Enterprise Account Advisors"
-    },
     "publishedAt": "2026-08-20",
     "sections": [
       {
@@ -1218,10 +1206,6 @@ export const articles: Article[] = [
       "Automation Testing",
       "JavaScript"
     ],
-    "author": {
-      "name": "CareerVector Transition Team",
-      "role": "QA Career Advisors"
-    },
     "publishedAt": "2026-08-20",
     "sections": [
       {
@@ -1257,10 +1241,6 @@ export const articles: Article[] = [
       "GTM Strategy",
       "SEO"
     ],
-    "author": {
-      "name": "CareerVector Transition Team",
-      "role": "Product Marketing Advisors"
-    },
     "publishedAt": "2026-08-20",
     "sections": [
       {
@@ -1296,10 +1276,6 @@ export const articles: Article[] = [
       "BPMN",
       "SQL"
     ],
-    "author": {
-      "name": "CareerVector Transition Team",
-      "role": "Business Systems Advisors"
-    },
     "publishedAt": "2026-08-20",
     "sections": [
       {
@@ -1335,10 +1311,6 @@ export const articles: Article[] = [
       "Figma",
       "UX/UI"
     ],
-    "author": {
-      "name": "CareerVector Transition Team",
-      "role": "Design Leads"
-    },
     "publishedAt": "2026-08-20",
     "sections": [
       {
@@ -1375,10 +1347,6 @@ export const articles: Article[] = [
       "AWS",
       "Linux"
     ],
-    "author": {
-      "name": "CareerVector Transition Team",
-      "role": "Cloud Infrastructure Leads"
-    },
     "publishedAt": "2026-08-20",
     "sections": [
       {
@@ -1416,10 +1384,6 @@ export const articles: Article[] = [
       "Kubernetes",
       "CI/CD"
     ],
-    "author": {
-      "name": "CareerVector Transition Team",
-      "role": "DevOps Leads"
-    },
     "publishedAt": "2026-08-20",
     "sections": [
       {
@@ -1457,10 +1421,6 @@ export const articles: Article[] = [
       "Python",
       "Excel"
     ],
-    "author": {
-      "name": "CareerVector Transition Team",
-      "role": "Data Science Advisors"
-    },
     "publishedAt": "2026-08-20",
     "sections": [
       {
@@ -1498,10 +1458,6 @@ export const articles: Article[] = [
       "System Design",
       "React"
     ],
-    "author": {
-      "name": "CareerVector Editorial Team",
-      "role": "Staff Frontend Architect"
-    },
     "publishedAt": "2026-08-20",
     "sections": [
       {
@@ -1538,10 +1494,6 @@ export const articles: Article[] = [
       "System Design",
       "Microservices"
     ],
-    "author": {
-      "name": "CareerVector Editorial Team",
-      "role": "Principal Systems Architect"
-    },
     "publishedAt": "2026-08-20",
     "sections": [
       {
@@ -1577,10 +1529,6 @@ export const articles: Article[] = [
       "Databases",
       "Data Analysis"
     ],
-    "author": {
-      "name": "CareerVector Editorial Team",
-      "role": "Lead Data Engineer"
-    },
     "publishedAt": "2026-08-20",
     "sections": [
       {
@@ -1616,10 +1564,6 @@ export const articles: Article[] = [
       "Python",
       "Machine Learning"
     ],
-    "author": {
-      "name": "CareerVector Editorial Team",
-      "role": "Staff Data Scientist"
-    },
     "publishedAt": "2026-08-20",
     "sections": [
       {
@@ -1656,10 +1600,6 @@ export const articles: Article[] = [
       "Kubernetes",
       "Docker"
     ],
-    "author": {
-      "name": "CareerVector Editorial Team",
-      "role": "Senior DevOps Architect"
-    },
     "publishedAt": "2026-08-20",
     "sections": [
       {
@@ -1696,10 +1636,6 @@ export const articles: Article[] = [
       "Incident Response",
       "Security"
     ],
-    "author": {
-      "name": "CareerVector Editorial Team",
-      "role": "Lead Security Analyst"
-    },
     "publishedAt": "2026-08-20",
     "sections": [
       {
@@ -1734,10 +1670,6 @@ export const articles: Article[] = [
       "AWS",
       "Infrastructure"
     ],
-    "author": {
-      "name": "CareerVector Editorial Team",
-      "role": "Principal Cloud Architect"
-    },
     "publishedAt": "2026-08-20",
     "sections": [
       {
@@ -1773,10 +1705,6 @@ export const articles: Article[] = [
       "Agile",
       "Requirements"
     ],
-    "author": {
-      "name": "CareerVector Editorial Team",
-      "role": "Lead Business Analyst"
-    },
     "publishedAt": "2026-08-20",
     "sections": [
       {
@@ -1813,10 +1741,6 @@ export const articles: Article[] = [
       "Portfolio",
       "Figma"
     ],
-    "author": {
-      "name": "CareerVector Editorial Team",
-      "role": "Design Director"
-    },
     "publishedAt": "2026-08-20",
     "sections": [
       {
@@ -1852,10 +1776,6 @@ export const articles: Article[] = [
       "API Docs",
       "Markdown"
     ],
-    "author": {
-      "name": "CareerVector Editorial Team",
-      "role": "Lead Technical Writer"
-    },
     "publishedAt": "2026-08-20",
     "sections": [
       {
@@ -1891,10 +1811,6 @@ export const articles: Article[] = [
       "Cloud",
       "Infrastructure"
     ],
-    "author": {
-      "name": "CareerVector Editorial Team",
-      "role": "Reliability Architect"
-    },
     "publishedAt": "2026-08-20",
     "sections": [
       {
@@ -1931,10 +1847,6 @@ export const articles: Article[] = [
       "SQL",
       "PostgreSQL"
     ],
-    "author": {
-      "name": "CareerVector Editorial Team",
-      "role": "Lead Data Architect"
-    },
     "publishedAt": "2026-08-20",
     "sections": [
       {
@@ -1970,10 +1882,6 @@ export const articles: Article[] = [
       "Python",
       "LLM"
     ],
-    "author": {
-      "name": "CareerVector Editorial Team",
-      "role": "AI Architect"
-    },
     "publishedAt": "2026-08-20",
     "sections": [
       {

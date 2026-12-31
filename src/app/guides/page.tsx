@@ -12,5 +12,5 @@ export const metadata: Metadata = {
 };
 
 export default function GuidesPage() {
-  return <GuidesClient guides={guides} />;
+  return <GuidesClient guides={guides.map(g=>({...g,sections:[],faqs:[]}))} />;
 }

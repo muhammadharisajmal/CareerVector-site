@@ -64,8 +64,8 @@ export default async function ArticleDetailPage({ params }: PageProps) {
 
   const otherRelatedArticles = getRelatedArticles(article, 3);
 
-  const authorName = typeof article.author === 'string' ? article.author : article.author?.name || 'CareerVector Editorial Team';
-  const authorRole = typeof article.author === 'object' ? article.author?.role : 'Senior Career Architect';
+  const authorName = 'CareerVector';
+  const authorRole = 'How we create lessons →';
 
   const canonicalUrl = getAbsoluteUrl(`/articles/${article.slug}`);
 
@@ -78,7 +78,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
     datePublished: article.publishedAt,
     dateModified: article.updatedAt || article.publishedAt,
     author: {
-      '@type': 'Person',
+      '@type': 'Organization',
       name: authorName,
     },
     publisher: {
@@ -178,7 +178,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
           </div>
           <div>
             <span className="font-bold text-white block">{authorName}</span>
-            <span className="text-[11px] text-slate-400">{authorRole}</span>
+            <span className="text-[11px] text-slate-400"><Link href="/about" className="underline">{authorRole}</Link></span>
           </div>
         </div>
 
@@ -211,7 +211,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
         </div>
       )}
 
-      {/* Article Content Sections */}
+      <div className="flex gap-4 flex-wrap text-sky-300"><Link href="/guides">Explore study guides →</Link><Link href="/projects">Find a portfolio project →</Link>{article.slug==='sql-interview-questions-and-answers'&&<Link href="/guides/how-to-learn-sql">Run the SQL example →</Link>}</div>
       <div className="bg-slate-900 p-8 sm:p-12 rounded-3xl border border-slate-800 shadow-xl space-y-10">
         {article.sections.map((sec, idx) => (
           <article key={idx} id={`section-${idx}`} className="space-y-4 scroll-mt-20">
@@ -303,7 +303,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
       {/* Related Articles */}
       {otherRelatedArticles.length > 0 && (
         <div className="p-8 rounded-3xl bg-slate-900/90 border border-slate-800 space-y-4">
-          <h3 className="text-lg font-bold text-white">Related Career exercises</h3>
+          <h3 className="text-lg font-bold text-white">Related career exercises</h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {otherRelatedArticles.map((relArt) => (
               <Link

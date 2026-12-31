@@ -150,8 +150,8 @@ export default async function RoadmapDetailPage({ params }: PageProps) {
       <div className="space-y-8">
         <div className="flex items-center justify-between border-b border-slate-800 pb-4">
           <div>
-            <h2 className="text-2xl font-extrabold text-white tracking-tight">Structured Learning Stages</h2>
-            <p className="text-xs text-slate-400 mt-1">Complete each stage sequentially to achieve job readiness</p>
+            <h2 className="text-2xl font-extrabold text-white tracking-tight">Learning milestones</h2>
+            <p className="text-xs text-slate-400 mt-1">Finish each milestone and test your skills with the final assignment.</p>
           </div>
           <span className="text-xs font-bold text-brand-300 bg-slate-900 border border-slate-800 px-3 py-1 rounded-full">
             {roadmap.steps.length} Milestones
@@ -181,7 +181,7 @@ export default async function RoadmapDetailPage({ params }: PageProps) {
 
                         <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
                           <h4 className="text-base font-bold text-white">{step.title}</h4><Milestone slug={roadmap.slug} number={step.stepNumber} />
-                          <p className="text-xs text-slate-400 leading-relaxed">{step.description}</p>
+                          <p className="text-sm text-slate-300 leading-relaxed">{step.description}</p>
 
                           {step.topics && step.topics.length > 0 && (
                             <div className="flex flex-wrap gap-1 pt-1">
@@ -234,7 +234,7 @@ export default async function RoadmapDetailPage({ params }: PageProps) {
 
                   <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
                     <h3 className="text-lg font-bold text-white">{step.title}</h3><Milestone slug={roadmap.slug} number={step.stepNumber} />
-                    <p className="text-xs text-slate-400 leading-relaxed">{step.description}</p>
+                    <p className="text-sm text-slate-300 leading-relaxed">{step.description}</p>
 
                     {stepSkills.length > 0 && (
                       <div className="pt-2 flex flex-wrap gap-2">

@@ -299,13 +299,13 @@ export const projects: ProjectIdea[] = [
   {
     id: 'proj-network-vulnerability-scanner',
     slug: 'vulnerability-network-scanner',
-    title: 'Network Port & Vulnerability Audit Script',
-    description: 'Write a Python script that audits target network ports, identifies open services, and reports security risks.',
+    title: 'Device Inventory Review',
+    description: 'Compare fictional device inventory files to flag missing records and overdue updates.',
     difficulty: 'Intermediate',
     skillsPracticed: ['python', 'cybersecurity-fundamentals'],
-    technologies: ['Python socket', 'Nmap CLI'],
-    requirements: ['Scan target IP ranges for open ports', 'Banner grab running service versions', 'Output audit report'],
-    learningOutcomes: ['Understand network socket programming and security auditing'],
+    technologies: ['Python', 'CSV'],
+    requirements: ['Read two local CSV files', 'Match device identifiers', 'Report version and status changes'],
+    learningOutcomes: ['Reconcile asset records and explain gaps in inventory data'],
     careerSlugs: ['cybersecurity-analyst', 'security-engineer'],
     roadmapSlugs: ['cybersecurity-roadmap']
   },

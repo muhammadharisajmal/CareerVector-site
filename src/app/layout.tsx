@@ -1,3 +1,5 @@
+import Script from "next/script";
+import {publisher} from "@/config/publishing";
 import type { Metadata } from 'next';
 import './globals.css';
 import { Navbar } from '@/components/layout/Navbar';
@@ -8,6 +10,8 @@ import { siteConfig } from '@/config/site';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
+  verification: {google:process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION||undefined},
+  other:publisher?{"google-adsense-account":publisher}:{},
   title: {
     default: 'CareerVector — Find your direction. Build your skills.',
     template: '%s | CareerVector',
@@ -55,6 +59,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`font-sans dark`}>
+      <head>{process.env.NEXT_PUBLIC_CMP_SCRIPT_URL?.startsWith("https://") && <Script id="cv-consent" src={process.env.NEXT_PUBLIC_CMP_SCRIPT_URL} strategy="beforeInteractive"/>}</head>
       <body className="min-h-screen flex flex-col antialiased bg-ink-950 text-slate-100 selection:bg-brand-500 selection:text-white">
         <ScrollRevealProvider>
           <Navbar />

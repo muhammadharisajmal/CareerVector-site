@@ -141,3 +141,7 @@
 .cv-primary:hover{background:#1e40af}
 :focus-visible{outline:3px solid #7dd3fc;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::after,*::before{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal-on-scroll{opacity:1!important;transform:none!important}}
+.cv-wrap > h2 {font-weight:750;color:white;font-size:1.3rem}
+.cv-wrap > p a {text-decoration:underline;color:#7dd3fc}
+.cv-wrap > p {line-height:1.8}
+.cv-panel {overflow-wrap:anywhere}

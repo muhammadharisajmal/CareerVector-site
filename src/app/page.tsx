@@ -41,7 +41,7 @@ export default function HomePage() {
   const profSkills = skills.filter((s) => s.category === 'Product' || s.category === 'Design' || s.category === 'Management').slice(0, 6);
 
   const featuredGuide = guides[0];
-  const secondaryGuides = guides.slice(1, 3);
+  const secondaryGuides = guides.filter(g=>['how-to-learn-sql','how-to-learn-python'].includes(g.slug));
   const featuredProjects = projects.slice(0, 4);
   const featuredResources = resources.slice(0, 4);
 
@@ -457,7 +457,7 @@ export default function HomePage() {
           <div>
             <span className="text-xs font-bold text-brand-400 uppercase tracking-widest">EDITORIAL INSIGHTS</span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-1">
-              Actionable guides & articles.
+              Learn with worked examples.
             </h2>
             <p className="text-slate-400 text-base mt-2">
               {totalGuides} guides and {articles.length} short exercises for choosing a path and preparing for interviews.
@@ -495,7 +495,7 @@ export default function HomePage() {
               </div>
 
               <div className="relative z-10 pt-6 border-t border-slate-800 flex items-center justify-between text-xs">
-                <span className="text-slate-400 font-medium">Published {featuredGuide.publishedAt}</span>
+                <span className="text-slate-400 font-medium">Updated {featuredGuide.updatedAt || featuredGuide.publishedAt}</span>
                 <span className="font-extrabold text-brand-400 group-hover:underline flex items-center gap-1">
                   Read Full Guide →
                 </span>
