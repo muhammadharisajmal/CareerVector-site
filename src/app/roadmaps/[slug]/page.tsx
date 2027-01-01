@@ -159,7 +159,7 @@ export default async function RoadmapDetailPage({ params }: PageProps) {
         </div>
 
         {/* If stages exist */}
-        <Meter slug={roadmap.slug} count={roadmap.steps.length} />
+        <Meter resume slug={roadmap.slug} count={roadmap.steps.length} />
         {roadmap.stages && roadmap.stages.length > 0 ? (
           <div className="space-y-10">
             {roadmap.stages.map((stage, idx) => (
@@ -174,7 +174,7 @@ export default async function RoadmapDetailPage({ params }: PageProps) {
                     const stepSkills = step.skillSlugs.map((sSlug) => getSkillBySlug(sSlug)).filter(Boolean);
 
                     return (
-                      <div key={step.stepNumber} className="relative pl-8 sm:pl-10">
+                      <div key={step.stepNumber} id={`step-${step.stepNumber}`} className="timeline-step relative pl-8 sm:pl-10">
                         <div className="absolute -left-[19px] top-0 w-9 h-9 rounded-full bg-brand-600 text-white font-extrabold text-xs flex items-center justify-center border-4 border-slate-950 shadow-glow">
                           {step.stepNumber}
                         </div>
@@ -227,7 +227,7 @@ export default async function RoadmapDetailPage({ params }: PageProps) {
               const stepSkills = step.skillSlugs.map((sSlug) => getSkillBySlug(sSlug)).filter(Boolean);
 
               return (
-                <div key={step.stepNumber} className="relative pl-8 sm:pl-10">
+                <div key={step.stepNumber} id={`step-${step.stepNumber}`} className="timeline-step relative pl-8 sm:pl-10">
                   <div className="absolute -left-[19px] top-0 w-9 h-9 rounded-full bg-brand-600 text-white font-extrabold text-xs flex items-center justify-center border-4 border-slate-950 shadow-glow">
                     {step.stepNumber}
                   </div>

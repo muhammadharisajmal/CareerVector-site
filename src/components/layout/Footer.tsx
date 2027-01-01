@@ -9,9 +9,9 @@ export function Footer() {
       <div className="absolute top-0 right-1/4 w-96 h-96 bg-brand-600/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12 border-b border-slate-800/80">
+        <div className="grid grid-cols-2 md:grid-cols-12 gap-7 pb-12 border-b border-slate-800/80">
           {/* Brand Info */}
-          <div className="md:col-span-5 space-y-4">
+          <div className="col-span-2 md:col-span-4 space-y-4">
             <Link href="/" className="flex items-center space-x-3 group inline-flex">
               <VectorIcon className="w-8 h-8" />
               <span className="font-black text-2xl tracking-tight text-white group-hover:text-brand-400 transition-colors">
@@ -27,11 +27,12 @@ export function Footer() {
           </div>
 
           {/* Platform Links */}
-          <div className="md:col-span-3 space-y-3">
+          <div className="col-span-2 md:col-span-4 space-y-3">
             <h3 className="text-xs font-bold text-white uppercase tracking-widest">
               Platform
             </h3>
             <ul className="space-y-2 text-sm font-medium">
+              <li><Link href="/articles">Articles</Link></li>
               <li><Link href="/quiz">Career quiz</Link></li>
               <li><Link href="/compare">Compare careers</Link></li>
               <li><Link href="/plan">My plan</Link></li>

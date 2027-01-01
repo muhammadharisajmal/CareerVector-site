@@ -68,11 +68,21 @@ export function Milestone({ slug, number }: { slug: string; number: number }) {
     </label>
   );
 }
-export function Meter({ slug, count }: { slug: string; count: number }) {
+export function Meter({
+  slug,
+  count,
+  resume,
+}: {
+  slug: string;
+  count: number;
+  resume?: boolean;
+}) {
   const { ids } = usePlan();
-  const done = ids.filter((x) => x.startsWith(slug + ":")).length;
+  const steps = Array.from({ length: count }, (_, i) => i + 1);
+  const remaining = steps.filter((i) => !ids.includes(slug + ":" + i));
+  const done = count - remaining.length;
   return (
-    <div className="py-4 text-sm text-slate-300">
+    <div className="meter py-4 text-sm text-slate-300">
       <div className="flex justify-between">
         <span aria-live="polite">
           {done} of {count} complete {done === count ? "✓" : ""}
@@ -87,6 +97,11 @@ export function Meter({ slug, count }: { slug: string; count: number }) {
         max={count}
         value={done}
       />
+      {resume && remaining.length > 0 && (
+        <a className="text-teal-300 block mt-2" href={"#step-" + remaining[0]}>
+          Go to step {remaining[0]} ↓
+        </a>
+      )}
       {memory !== undefined && (
         <p>Storage unavailable. Progress lasts for this session only.</p>
       )}
@@ -127,6 +142,33 @@ export function Plan({ roles }: { roles: Role[] }) {
           Start by saving a career or checking off a roadmap step.
         </div>
       )}
+      {active.length > 0 && (
+        <div className="plan-stats">
+          <div>
+            <strong>
+              {
+                new Set(
+                  active.filter((r) => ids.includes(r.slug)).map((r) => r.slug),
+                ).size
+              }
+            </strong>
+            Saved careers
+          </div>
+          <div>
+            <strong>
+              {
+                active.filter((r) => ids.some((i) => i.startsWith(r.map + ":")))
+                  .length
+              }
+            </strong>
+            Roadmaps started
+          </div>
+          <div>
+            <strong>{ids.filter((i) => i.includes(":")).length}</strong>Steps
+            complete
+          </div>
+        </div>
+      )}
       {active.map((r) => (
         <article key={r.map} className="cv-panel">
           <Link
@@ -135,6 +177,9 @@ export function Plan({ roles }: { roles: Role[] }) {
           >
             {r.title}
           </Link>
+          <p className="text-sm mt-2">
+            {r.time} · {r.level}
+          </p>
           <Meter slug={r.map} count={r.count} />
           <div className="flex gap-4 flex-wrap items-center">
             <Link className="cv-primary" href={"/roadmaps/" + r.map}>

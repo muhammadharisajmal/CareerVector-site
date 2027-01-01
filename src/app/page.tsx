@@ -1,4 +1,6 @@
+import {domains} from '@/data/domains';
 import { articles } from "@/data/articles";
+import {DomainIcon} from "@/components/common/DomainIcon";
 import Link from 'next/link';
 import { careers } from '@/data/careers';
 import { skills } from '@/data/skills';
@@ -46,14 +48,14 @@ export default function HomePage() {
   const featuredResources = resources.slice(0, 4);
 
   const discoveryDomains = [
-    { title: 'Technology & Software', category: 'Software', icon: '⚡', desc: 'Web, mobile, software testing' },
-    { title: 'Data & AI', category: 'Data & AI', icon: '📊', desc: 'Analytics, machine learning and AI' },
-    { title: 'Design & UX', category: 'Design', icon: '🎨', desc: 'Product Design & User Experience' },
-    { title: 'Product & Leadership', category: 'Product & Leadership', icon: '🎯', desc: 'Product Management & Agile Sprints' },
-    { title: 'Cybersecurity & Defense', category: 'Security', icon: '🛡️', desc: 'SecOps, AppSec & Threat Defense' },
-    { title: 'Cloud & Infrastructure', category: 'Cloud & Infrastructure', icon: '☁️', desc: 'AWS, DevOps & Systems Architecture' },
-    { title: 'Digital Marketing & SEO', category: 'Marketing & Content', icon: '📈', desc: 'Growth, Content Strategy & Technical SEO' },
-    { title: 'IT & Business Analysis', category: 'IT & Business', icon: '💼', desc: 'Requirements, IT Support & Systems' },
+    { title: 'Technology & Software', category: 'Software', desc: 'Web, mobile, software testing' },
+    { title: 'Data & AI', category: 'Data & AI', desc: 'Analytics, machine learning and AI' },
+    { title: 'Design & UX', category: 'Design', desc: 'Product Design & User Experience' },
+    { title: 'Product & Leadership', category: 'Product & Leadership', desc: 'Product Management & Agile Sprints' },
+    { title: 'Cybersecurity & Defense', category: 'Security', desc: 'SecOps, AppSec & Threat Defense' },
+    { title: 'Cloud & Infrastructure', category: 'Cloud & Infrastructure', desc: 'AWS, DevOps & Systems Architecture' },
+    { title: 'Digital Marketing & SEO', category: 'Marketing & Content', desc: 'Growth, Content Strategy & Technical SEO' },
+    { title: 'IT & Business Analysis', category: 'IT & Business', desc: 'Requirements, IT Support & Systems' },
   ];
 
   return (
@@ -68,20 +70,10 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
       />
       {/* ================= SECTION 1: HERO ================= */}
-      <section className="relative rounded-3xl bg-slate-900/90 text-white overflow-hidden p-8 sm:p-12 lg:p-16 border border-slate-800/80 shadow-2xl">
-        {/* Hero Ambient Background Layer */}
-        <div className="absolute inset-0 bg-dark-grid opacity-30 pointer-events-none" />
-        <div className="absolute -top-24 -left-24 w-96 h-96 bg-brand-600/25 rounded-full blur-[100px] pointer-events-none" />
-        <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-accent-violet/20 rounded-full blur-[100px] pointer-events-none" />
-
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Left Column: Typography & CTAs */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center space-x-2.5 px-3.5 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/30 text-brand-300 text-xs font-bold uppercase tracking-wider">
-              <span className="w-2 h-2 rounded-full bg-brand-400 animate-ping" />
-              <span>CAREER DISCOVERY PLATFORM</span>
-            </div>
-
+      <section className="hero">
+        <div className="hero-main">
+          <div className="hero-copy">
+            <div className="eyebrow">Career discovery platform</div>
             <h1 className="text-4xl sm:text-6xl lg:text-6xl font-black tracking-tight text-white leading-[1.08]">
               Find a tech career <br className="hidden sm:inline" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 via-sky-300 to-indigo-300">
@@ -93,7 +85,7 @@ export default function HomePage() {
               Compare roles, find the skills you need and track your progress from your first lesson to a portfolio project.
             </p>
 
-            <div className="pt-2 flex flex-wrap items-center gap-4">
+            <div className="hero-actions">
               <Link
                 href="/quiz"
                 className="group inline-flex items-center justify-center space-x-2 px-7 py-4 rounded-2xl bg-brand-600 hover:bg-brand-500 text-white font-extrabold text-sm tracking-wide transition-all duration-200 transform hover:-translate-y-0.5 shadow-glow"
@@ -112,8 +104,11 @@ export default function HomePage() {
               </Link>
             </div>
 
+          </div>
+          <HeroMotionGraphic />
+        </div>
             {/* REAL DYNAMIC PLATFORM STATISTICS */}
-            <div className="home-counts pt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-4 border-t border-slate-800 text-left">
+            <div className="home-counts grid border-t">
               <Link href="/careers">
                 <div className="text-2xl font-black text-white font-mono">{totalCareers}</div>
                 <div className="text-[11px] text-slate-400 font-medium mt-0.5">Careers</div>
@@ -139,13 +134,6 @@ export default function HomePage() {
                 <div className="text-[11px] text-slate-400 font-medium mt-0.5">Free Resources</div>
               </Link>
             </div>
-          </div>
-
-          {/* Right Column: Hero Motion Graphic */}
-          <div className="lg:col-span-5 flex justify-center">
-            <HeroMotionGraphic />
-          </div>
-        </div>
       </section>
 
       {/* ================= SECTION 2: CAREER DISCOVERY (NOT SURE WHERE TO START?) ================= */}
@@ -167,9 +155,9 @@ export default function HomePage() {
             <Link
               key={cat.title}
               href={`/careers?category=${encodeURIComponent(cat.category)}`}
-              className="group p-6 rounded-2xl bg-slate-900/80 border border-slate-800/80 hover:border-brand-500/50 hover:bg-slate-900 transition-all duration-200 space-y-3"
+              className="domain-card group p-6 rounded-2xl bg-slate-900/80 border border-slate-800/80 hover:border-brand-500/50 hover:bg-slate-900 transition-all duration-200 space-y-3"
             >
-              <div className="text-3xl">{cat.icon}</div>
+              <DomainIcon name={cat.category}/>
               <div>
                 <div className="font-bold text-base text-white group-hover:text-brand-400 transition-colors">{cat.title}</div>
                 <div className="text-xs text-slate-400 mt-1 font-medium">{cat.desc}</div>
@@ -209,12 +197,12 @@ export default function HomePage() {
           {featuredCareers.map((career) => (
             <Link
               key={career.id}
-              href={`/careers/${career.slug}`}
+              data-role-card href={`/careers/${career.slug}`}
               className="group relative p-7 rounded-3xl bg-slate-900/90 border border-slate-800/80 hover:border-brand-500/50 hover:shadow-glow transition-all duration-300 flex flex-col justify-between"
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-extrabold px-3 py-1 rounded-full bg-slate-800 text-brand-300 border border-slate-700">
+                  <DomainIcon name={domains[career.slug]}/><span className="ml-3 mr-auto text-xs font-semibold text-slate-300">
                     {career.category}
                   </span>
                   <div className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center group-hover:bg-brand-600 group-hover:text-white transition-colors">
@@ -234,7 +222,7 @@ export default function HomePage() {
 
                 <div className="flex flex-wrap gap-1.5 pt-2">
                   {career.skillSlugs.slice(0, 3).map((slug) => (
-                    <span key={slug} className="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-800/90 text-slate-300 border border-slate-700/60">
+                    <span key={slug} className="skill-tag text-xs font-semibold px-2 py-1 rounded bg-slate-800/90 text-slate-300 border border-slate-700/60">
                       {slug.replace('-', ' ')}
                     </span>
                   ))}
@@ -294,7 +282,7 @@ export default function HomePage() {
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-white group-hover:text-white">{sk.name}</span>
-                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-700 text-slate-300 group-hover:bg-brand-700 group-hover:text-white">
+                    <span className="skill-tag text-xs font-semibold px-2 py-1 rounded bg-slate-700 text-slate-300 group-hover:bg-brand-700 group-hover:text-white">
                       {sk.difficulty}
                     </span>
                   </div>
@@ -336,7 +324,7 @@ export default function HomePage() {
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-white group-hover:text-white">{sk.name}</span>
-                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-700 text-slate-300 group-hover:bg-brand-700 group-hover:text-white">
+                    <span className="skill-tag text-xs font-semibold px-2 py-1 rounded bg-slate-700 text-slate-300 group-hover:bg-brand-700 group-hover:text-white">
                       {sk.difficulty}
                     </span>
                   </div>
@@ -394,7 +382,7 @@ export default function HomePage() {
               <div className="pt-3 border-t border-slate-800 flex items-center justify-between">
                 <div className="flex flex-wrap gap-1">
                   {proj.technologies.slice(0, 3).map((t) => (
-                    <span key={t} className="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-950 text-slate-300 border border-slate-800">
+                    <span key={t} className="skill-tag text-xs font-semibold px-2 py-1 rounded bg-slate-950 text-slate-300 border border-slate-800">
                       {t}
                     </span>
                   ))}

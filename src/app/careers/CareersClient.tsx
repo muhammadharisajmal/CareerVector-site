@@ -2,6 +2,7 @@
 
 import { domains } from '@/data/domains';
 import { useState, useEffect } from 'react';
+import {DomainIcon} from "@/components/common/DomainIcon";
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Career } from '@/types';
@@ -95,12 +96,12 @@ export function CareersClient({ careers }: CareersClientProps) {
           {filteredCareers.map((career) => (
             <Link
               key={career.id}
-              href={`/careers/${career.slug}`}
+              data-role-card href={`/careers/${career.slug}`}
               className="group p-7 rounded-3xl bg-slate-900 border border-slate-800 hover:border-brand-500/50 hover:shadow-glow transition-all duration-300 flex flex-col justify-between"
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-extrabold px-3 py-1 rounded-full bg-slate-800 text-brand-300 border border-slate-700">
+                  <DomainIcon name={domains[career.slug]}/><span className="ml-3 mr-auto text-xs font-semibold text-slate-300">
                     {domains[career.slug]}
                   </span>
                   <div className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center group-hover:bg-brand-600 group-hover:text-white transition-colors">
@@ -121,7 +122,7 @@ export function CareersClient({ careers }: CareersClientProps) {
                 {/* Skill Pills preview */}
                 <div className="flex flex-wrap gap-1.5 pt-2">
                   {career.skillSlugs.slice(0, 3).map((slug) => (
-                    <span key={slug} className="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700/60">
+                    <span key={slug} className="skill-tag text-xs font-semibold px-2 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700/60">
                       {slug.replace('-', ' ')}
                     </span>
                   ))}

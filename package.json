@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "6.0.3",
     "@swc/helpers": "^0.5.15",
     "clsx": "^2.1.1",
     "lucide-react": "^0.475.0",

@@ -108,7 +108,7 @@ export default function Quiz({ roles }: { roles: Role[] }) {
       <h1>{q ? "What fits you?" : "Three paths to explore"}</h1>
       <div aria-live="polite">
         {q ? (
-          <section className="cv-panel space-y-6">
+          <section className="cv-panel space-y-6 quiz-panel">
             <div className="flex gap-2">
               {prompts.map((p, i) => (
                 <div
@@ -123,7 +123,7 @@ export default function Quiz({ roles }: { roles: Role[] }) {
             <h2 className="text-xl font-bold text-white">
               {n + 1}. {q[0]}
             </h2>
-            <div key={n} className="grid sm:grid-cols-2 gap-3">
+            <div key={n} className="enter grid sm:grid-cols-2 gap-3">
               {q.slice(1).map((option, i) => (
                 <button
                   key={option}
@@ -157,7 +157,7 @@ export default function Quiz({ roles }: { roles: Role[] }) {
               Compare the first two →
             </Link>
             {ranked.map(({ role: r, score, reasons }) => (
-              <article key={r.slug} className="cv-panel space-y-4">
+              <article key={r.slug} className="cv-panel space-y-4 match enter">
                 <p className="text-sky-300 text-sm">
                   {score}/7 points ·{" "}
                   {reasons.join(" · ") || "Another option to consider"}
@@ -168,7 +168,7 @@ export default function Quiz({ roles }: { roles: Role[] }) {
                 >
                   {r.title} ↗
                 </Link>
-                <p>{r.summary}</p>
+                <p>{r.summary}</p><p className="text-teal-200 text-sm">{r.level} · {r.time}</p><p>{r.task}</p>
                 <p>
                   Start with <strong>{r.first}</strong>
                 </p>

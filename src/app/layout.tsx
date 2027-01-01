@@ -1,6 +1,7 @@
 import Script from "next/script";
 import {publisher} from "@/config/publishing";
 import type { Metadata } from 'next';
+import '@fontsource-variable/inter';
 import './globals.css';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
@@ -62,8 +63,8 @@ export default function RootLayout({
       <head>{process.env.NEXT_PUBLIC_CMP_SCRIPT_URL?.startsWith("https://") && <Script id="cv-consent" src={process.env.NEXT_PUBLIC_CMP_SCRIPT_URL} strategy="beforeInteractive"/>}</head>
       <body className="min-h-screen flex flex-col antialiased bg-ink-950 text-slate-100 selection:bg-brand-500 selection:text-white">
         <ScrollRevealProvider>
-          <Navbar />
-          <main className="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <a className="skip" href="#main">Skip to content</a><Navbar />
+          <main id="main" className="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
             {children}
           </main>
           <Footer />

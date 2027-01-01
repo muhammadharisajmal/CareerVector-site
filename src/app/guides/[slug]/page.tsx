@@ -197,7 +197,7 @@ export default async function GuideDetailPage({ params }: PageProps) {
       </div>
 
       {/* Table of Contents */}
-      {guide.sections.length > 2 && (
+      {guide.sections.length > 0 && (
         <div className="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-3">
           <span className="text-xs font-extrabold text-brand-400 uppercase tracking-widest block">ON THIS PAGE</span>
           <ul className="reader-index text-sm font-medium text-slate-300">
@@ -208,6 +208,7 @@ export default async function GuideDetailPage({ params }: PageProps) {
                 </a>
               </li>
             ))}
+            <li><a href="#practice">Check your understanding ↓</a></li>
           </ul>
         </div>
       )}

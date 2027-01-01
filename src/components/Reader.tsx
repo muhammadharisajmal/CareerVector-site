@@ -30,10 +30,18 @@ export function ProgressLine() {
   );
 }
 export function Example({ text }: { text: string }) {
+  const [wrap, setWrap] = useState(false);
   const [status, set] = useState("Copy code");
   return (
     <div className="bg-slate-950 rounded-2xl border border-slate-700 overflow-hidden">
-      <div className="flex justify-end border-b border-slate-800">
+      <div className="flex items-center justify-between border-b border-slate-800">
+        <button
+          className="text-xs px-4 min-h-11 text-slate-300"
+          aria-pressed={wrap}
+          onClick={() => setWrap(!wrap)}
+        >
+          {wrap ? "Unwrap lines" : "Wrap lines"}
+        </button>
         <button
           type="button"
           aria-live="polite"
@@ -52,6 +60,10 @@ export function Example({ text }: { text: string }) {
         </button>
       </div>
       <pre
+        style={{
+          whiteSpace: wrap ? "pre-wrap" : "pre",
+          overflowWrap: wrap ? "anywhere" : "normal",
+        }}
         tabIndex={0}
         className="overflow-x-auto text-sky-100 p-4 text-sm leading-7"
       >
@@ -74,6 +86,14 @@ export function CheckAnswer({
       <h2 className="text-xl leading-snug font-bold text-white">
         {item.question}
       </h2>
+      <label className="block text-sm text-slate-300">
+        Try your answer first (optional)
+        <textarea
+          rows={2}
+          className="block w-full rounded-xl bg-slate-950 border border-slate-700 mt-2 p-3 text-base"
+          placeholder="Your notes stay on this page."
+        />
+      </label>
       <button
         type="button"
         className="cv-action"
