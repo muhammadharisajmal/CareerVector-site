@@ -5,7 +5,7 @@ export const articles: Article[] = [
     "id": "art-how-to-choose-a-tech-career",
     "slug": "how-to-choose-a-tech-career",
     "title": "How to choose a tech career with two short trials",
-    "summary": "An attractive finished product tells you very little about the hours spent building it. Try two jobs on the same problem.",
+    "summary": "Compare two tech careers through a timetable design task and a data analysis task, then use a late requirement change to test your interest.",
     "readTime": "2 min read",
     "category": "Career Planning",
     "tags": [
@@ -24,11 +24,19 @@ export const articles: Article[] = [
         "body": "An attractive finished product tells you very little about the hours spent building it. Try two jobs on the same problem. Give yourself the same tools and time, then record what you did when you got stuck. A preference for interviewing classmates over cleaning a spreadsheet is useful evidence even if the chart turned out better."
       },
       {
+        "heading": "Give both trials the same deadline",
+        "body": "Use a fictional timetable with two overlapping lectures. For the design trial, sketch a course picker that warns a student before saving a conflict. For the analysis trial, calculate how many students are affected and propose which lecture to move. Spend the same amount of time on each and keep the unfinished work."
+      },
+      {
+        "heading": "Introduce a late change",
+        "body": "One lecture now runs only on alternate weeks. Which solution do you want to reopen? Notice whether you are more curious about explaining the exception to students or calculating how often it affects them. Try the less familiar task again with a little instruction before mistaking a lack of practice for a lack of interest."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Which task made you curious enough to keep going after the timer? Pick that roadmap and complete its first milestone."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-ux-designer",
       "how-to-become-a-data-analyst"
@@ -59,8 +67,8 @@ export const articles: Article[] = [
     "id": "art-how-to-switch-careers-into-tech",
     "slug": "how-to-switch-careers-into-tech",
     "title": "Switching into tech with your existing experience",
-    "summary": "A retail supervisor may already recognize the difference between stock on a shelf and stock available for sale.",
-    "readTime": "1 min read",
+    "summary": "Turn retail experience into a technical portfolio project by modeling stock, reservations, damaged returns and available units.",
+    "readTime": "2 min read",
     "category": "Career Planning",
     "tags": [
       "Career Switch",
@@ -78,11 +86,19 @@ export const articles: Article[] = [
         "body": "A retail supervisor may already recognize the difference between stock on a shelf and stock available for sale. That distinction gives a first database project a meaningful rule. Model deliveries, reservations and returns using invented figures. Explain which of those events changes availability and which changes physical inventory."
       },
       {
+        "heading": "Build a stock ledger a shop manager would question",
+        "body": "Begin with 12 units on a shelf. Reserve four online, sell three to a walk-in customer and receive one damaged return. Assuming the return goes into a separate inspection bin, there are nine units on the shelf, one in inspection and five available for another sale. Track the three figures separately."
+      },
+      {
+        "heading": "Explain a discrepancy in the interview",
+        "body": "An interviewer asks why the stockroom count is ten while the website shows five. Walk through reservations and inspection before showing a formula. Then release one reservation. Available stock rises to six without a delivery. That small demonstration makes your operating experience visible in the software you built."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Explain the original decision, the skill you brought and the new tool you learned. Ask a hiring manager which part needs stronger evidence."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-business-analyst",
       "how-to-learn-sql"
@@ -114,8 +130,8 @@ export const articles: Article[] = [
     "id": "art-how-long-does-it-take-to-become-job-ready",
     "slug": "how-long-does-it-take-to-become-job-ready",
     "title": "How long does it take to become job ready in tech?",
-    "summary": "Treat a vacancy as a set of observable tasks. Imagine you can build a form but cannot yet validate input, write tests or deploy it.",
-    "readTime": "1 min read",
+    "summary": "Assess tech job readiness with a sample reporting assignment, identify the missing skill and plan a second attempt with fresh data.",
+    "readTime": "2 min read",
     "category": "Career Planning",
     "tags": [
       "Job Readiness",
@@ -133,11 +149,19 @@ export const articles: Article[] = [
         "body": "Treat a vacancy as a set of observable tasks. Imagine you can build a form but cannot yet validate input, write tests or deploy it. Plan two sessions for validation, three for testing and one for deployment. At three sessions a week that is two weeks for those gaps alone. It says nothing about the time an employer will take to hire."
       },
       {
+        "heading": "Estimate readiness from a sample assignment",
+        "body": "Pick a junior reporting vacancy that asks for spreadsheet cleanup, SQL joins and communication. Give yourself a messy customer file and an order table. Produce one reconciled total and a short explanation of missing customer IDs. Record where you needed a tutorial, where you needed a reference and where you could work independently."
+      },
+      {
+        "heading": "Schedule the next attempt around the gap",
+        "body": "If you completed the query but could not explain why the total grew, spend the next practice block on duplicate keys. Repeat the task with a fresh dataset and ask someone to question the result. One successful exercise is evidence for that responsibility. It cannot predict a hiring date or cover every role with the same title."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Estimate the practice sessions needed for each gap. Divide by your weekly availability, then revise after two weeks of actual practice."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-build-a-career-learning-plan",
       "how-to-practice-coding"
@@ -165,8 +189,8 @@ export const articles: Article[] = [
     "id": "art-how-to-choose-your-first-programming-language",
     "slug": "how-to-choose-your-first-programming-language",
     "title": "Choosing a first programming language by project",
-    "summary": "A browser already provides an environment for JavaScript. A first exercise can respond to a button without a server.",
-    "readTime": "1 min read",
+    "summary": "Choose a first programming language by comparing a browser-based study tracker with a Python script that summarizes session logs.",
+    "readTime": "2 min read",
     "category": "Career Planning",
     "tags": [
       "Programming Languages",
@@ -184,11 +208,19 @@ export const articles: Article[] = [
         "body": "A browser already provides an environment for JavaScript. A first exercise can respond to a button without a server. Python works well for a script that groups records in a local file. SQL lets you express which records to combine and count when the data already lives in tables. Each option makes a different first result easy to see."
       },
       {
+        "heading": "Start with the screen or file you want to see",
+        "body": "Two classmates both want to build a study tracker. One wants a button on a web page that updates a counter immediately. The other wants to read a folder of exported logs and summarize hours by course. JavaScript in a browser fits the first experiment. A short Python script fits the second."
+      },
+      {
+        "heading": "Run a small trial before committing to a course",
+        "body": "Enter two sessions of 15 and 25 minutes. Display a total of 40, then handle a missing duration. Keep a note of how you inspected the values and found the mistake. If your degree requires a specific language, reuse the same task there. You can compare the tools without learning a second problem at the same time."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Finish one tiny program and change a requirement without copying a tutorial. Check how easily you can explain the change."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-javascript",
       "how-to-learn-python",
@@ -221,8 +253,8 @@ export const articles: Article[] = [
     "id": "art-bootcamp-vs-self-taught-vs-degree",
     "slug": "bootcamp-vs-self-taught-vs-cs-degree",
     "title": "Bootcamp, self-study or CS degree? Compare the feedback",
-    "summary": "The same syllabus can lead to very different weeks. A degree may pair theory with graded work over several terms.",
-    "readTime": "1 min read",
+    "summary": "Compare bootcamps, self-study and computer science degrees by testing how each route helps you correct a real programming mistake.",
+    "readTime": "2 min read",
     "category": "Career Planning",
     "tags": [
       "Bootcamp",
@@ -240,11 +272,19 @@ export const articles: Article[] = [
         "body": "The same syllabus can lead to very different weeks. A degree may pair theory with graded work over several terms. A bootcamp may concentrate deadlines and reviews into a shorter period. Independent learners control the pace but must arrange their own practice and feedback. Look for a marked sample assignment before assuming how any particular program works."
       },
       {
+        "heading": "Ask to see the feedback cycle",
+        "body": "Imagine a bootcamp offers weekly project reviews, a degree offers scheduled labs and an independent learner has access to a volunteer code group. Ask each route the same question. If my program returns the wrong total on Tuesday, who can inspect my reasoning, when will I hear back and can I submit a correction?"
+      },
+      {
+        "heading": "Test the promise with a small assignment",
+        "body": "Bring a two-table report with a duplicated order. Look for feedback that helps you identify why the count changed. A sample solution tells you what worked for its author. A reviewer who asks you to predict the intermediate rows can expose the exact misconception. Compare that support alongside schedule, cost and any credential required by your target employers."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Try the same small assignment independently over a weekend. If feedback was your bottleneck, prioritize access to mentors."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-build-a-career-learning-plan",
       "how-to-master-computer-science-fundamentals"
@@ -272,8 +312,8 @@ export const articles: Article[] = [
     "id": "art-tech-career-roadmap-for-beginners",
     "slug": "tech-career-roadmap-for-beginners",
     "title": "A beginner’s first tech roadmap in four milestones",
-    "summary": "For a web project, begin with a working page containing five events. Next add a filter that hides events outside a selected day.",
-    "readTime": "1 min read",
+    "summary": "Build a beginner tech roadmap around four milestones, from counting attendance to handing a working project to another student.",
+    "readTime": "2 min read",
     "category": "Career Planning",
     "tags": [
       "Beginner Guide",
@@ -291,11 +331,19 @@ export const articles: Article[] = [
         "body": "For a web project, begin with a working page containing five events. Next add a filter that hides events outside a selected day. Then provide a useful result when there are no events. Finish by sharing a version another student can open. Each milestone should still work before you move to the next."
       },
       {
+        "heading": "Make each milestone remove a dependency",
+        "body": "For an attendance tracker, begin with three names and count how many attended. Next, load the names from a file so the program works without editing source code. Third, handle repeated scans without counting anyone twice. Finally, give another student the instructions and ask them to run it independently."
+      },
+      {
+        "heading": "Decide when to move forward",
+        "body": "The file milestone is complete when a new file changes the answer correctly. The duplicate milestone needs a repeated ID and two different students who share a name. If someone else cannot run the finished project, record the first missing instruction. A public demo can wait until the project works without you narrating every click."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Ask someone to find your contact details on a phone. Use their first difficulty to choose the next lesson."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-html-css",
       "how-to-learn-javascript",
@@ -328,8 +376,8 @@ export const articles: Article[] = [
     "id": "art-remote-work-tech-careers",
     "slug": "remote-work-tech-careers",
     "title": "Remote tech work and the handoff test",
-    "summary": "A teammate opening a ticket six hours later needs the current state, a link to evidence and the question blocking progress.",
-    "readTime": "1 min read",
+    "summary": "Write a remote work handoff that explains a reporting discrepancy, names the next decision and prevents unnecessary follow-up.",
+    "readTime": "2 min read",
     "category": "Career Planning",
     "tags": [
       "Remote Work",
@@ -347,11 +395,19 @@ export const articles: Article[] = [
         "body": "A teammate opening a ticket six hours later needs the current state, a link to evidence and the question blocking progress. “Search is nearly done” leaves too much to guess. “Empty searches show all courses in the preview. Please confirm whether archived courses should appear before I update the tests” gives a reviewer a concrete decision."
       },
       {
+        "heading": "Write the message before logging off",
+        "body": "“The weekly report counts 52 registrations. The attendance list has 49 unique IDs. Three registrations share earlier IDs. I left the original export untouched and put the duplicate check in the review sheet. Could you confirm whether repeat registrations should count before the 09:00 report?” This gives a colleague in another time zone a decision they can make."
+      },
+      {
+        "heading": "Remove the need for a second message",
+        "body": "Include the time zone, a link the recipient can open and the outcome if no answer arrives. If the definition is unsettled, label both numbers and keep publication pending. Ask a teammate to read the handoff while you stay silent. Every missing detail that stops them becomes a candidate for the next handoff."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Give the note to someone who missed the meeting. Can they continue without calling you?"
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-communication",
       "how-to-become-a-technical-writer"
@@ -383,8 +439,8 @@ export const articles: Article[] = [
     "id": "art-how-to-transition-from-non-tech-role",
     "slug": "how-to-transition-from-non-tech-role",
     "title": "From a nontechnical role to a first technical case study",
-    "summary": "A shift coordinator who resolves conflicts already understands constraints.",
-    "readTime": "1 min read",
+    "summary": "Turn a nontechnical scheduling rule into a first case study with sample appointments, business requirements and expected results.",
+    "readTime": "2 min read",
     "category": "Career Planning",
     "tags": [
       "Career Pivot",
@@ -402,11 +458,19 @@ export const articles: Article[] = [
         "body": "A shift coordinator who resolves conflicts already understands constraints. Put three employees and five shifts into a small table, mark unavailable times and identify overlaps. The project is useful because someone can tell whether an assignment is valid. The original job title matters less once a reviewer can inspect the rules."
       },
       {
+        "heading": "Translate a familiar exception into a requirement",
+        "body": "A reception desk books appointments in 20-minute slots. A new visitor needs two adjoining slots because the first visit includes registration. Someone unfamiliar with the desk might count two openings anywhere in the afternoon as sufficient. Your knowledge of the process tells you why that answer can be wrong."
+      },
+      {
+        "heading": "Show the smallest schedule that exposes the problem",
+        "body": "Offer 14:00 and 14:40 with 14:20 occupied. A returning visitor can choose either opening. A new visitor cannot fit. Free the middle slot and show the available pairs. Put the rule, tiny schedule and expected output together in your case study. Use invented names and records so the work can be shared safely."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Turn one task into a process diagram. Add a specific example of a decision you made when the plan changed."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-business-analyst",
       "how-to-learn-excel"
@@ -438,8 +502,8 @@ export const articles: Article[] = [
     "id": "art-high-paying-tech-careers-without-coding",
     "slug": "high-paying-tech-careers-without-coding",
     "title": "How to evaluate tech careers with less coding",
-    "summary": "A technical writer might spend an afternoon testing commands before explaining them. A UX researcher might work through transcripts and tag observations.",
-    "readTime": "1 min read",
+    "summary": "Explore tech careers with less coding through technical writing, business analysis and UX tasks based on one registration problem.",
+    "readTime": "2 min read",
     "category": "Career Planning",
     "tags": [
       "No-Code Tech",
@@ -457,11 +521,19 @@ export const articles: Article[] = [
         "body": "A technical writer might spend an afternoon testing commands before explaining them. A UX researcher might work through transcripts and tag observations. A project coordinator might track decisions that hold up a release. Each role can involve technical tools even when writing production code plays a small part."
       },
       {
+        "heading": "Compare the kind of precision each job needs",
+        "body": "A technical writer might need to reproduce an error and explain how to recover. A business analyst might need to reconcile two definitions of an approved order. A UX researcher might need to design a task that avoids suggesting an answer. Each role can involve relatively little programming and still require careful technical judgment."
+      },
+      {
+        "heading": "Sample the work with a failed registration",
+        "body": "Write a help paragraph, draw the approval rule and draft a neutral interview prompt for the same registration failure. Notice which result you can improve after a reviewer finds a flaw. Ask prospective teams how often the role uses queries, scripts or prototypes. The balance can vary substantially between teams sharing a title."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Check current local vacancies for actual tool requirements and pay ranges. Job titles alone cannot establish salary or coding requirements."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-technical-writer",
       "how-to-become-a-ux-designer",
@@ -494,8 +566,8 @@ export const articles: Article[] = [
     "id": "art-how-to-stay-relevant-in-ai-era",
     "slug": "how-to-stay-relevant-in-ai-era",
     "title": "Checking AI-assisted work before putting it in a portfolio",
-    "summary": "Take a fictional handbook where an assignment is due Friday except for students attending a field trip.",
-    "readTime": "1 min read",
+    "summary": "Check AI-assisted portfolio work with a refund example and explain what you tested, changed and verified independently.",
+    "readTime": "2 min read",
     "category": "Career Planning",
     "tags": [
       "AI Tools",
@@ -513,11 +585,19 @@ export const articles: Article[] = [
         "body": "Take a fictional handbook where an assignment is due Friday except for students attending a field trip. A summary that simply says Friday sounds accurate until you ask about the exception. List the expected answer for each group before generating the summary. Add a question the text cannot answer, such as whether late fees apply."
       },
       {
+        "heading": "Find the assumption that makes a generated demo look correct",
+        "body": "Suppose an assistant produces a monthly expense chart and every sample transaction is positive. Add a refund of 20 to a purchase of 80. A chart that shows 100 may be taking absolute values or counting refunds as purchases. Decide whether the chart promises gross spending or net spending before changing the calculation."
+      },
+      {
+        "heading": "Document your contribution precisely",
+        "body": "In the project notes, identify the generated starting point, your test data, the incorrect result and the rule you adopted. Include the test that now expects a net total of 60. During a review, change the refund to 80 and predict the result before running it. That is a concrete way to show ownership of the calculation."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Save a corrected version with links to the original evidence. Show how you caught a plausible error."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-use-ai-tools-for-learning-code",
       "how-to-become-an-ai-engineer"
@@ -547,8 +627,8 @@ export const articles: Article[] = [
     "id": "art-junior-to-senior-developer-timeline",
     "slug": "junior-to-senior-developer-timeline",
     "title": "Junior to senior developer responsibilities in practice",
-    "summary": "A developer fixing a broken export might begin with a failing test.",
-    "readTime": "1 min read",
+    "summary": "Compare junior and senior developer responsibilities through an export feature that works for a class but fails for a department.",
+    "readTime": "2 min read",
     "category": "Career Planning",
     "tags": [
       "Career Growth",
@@ -566,11 +646,19 @@ export const articles: Article[] = [
         "body": "A developer fixing a broken export might begin with a failing test. A colleague responsible for the whole release also needs to identify affected customers, plan how to recover missed exports and agree on how to detect a recurrence. Both contributions matter. The difference is often the scope of decisions each person handles independently."
       },
       {
+        "heading": "Follow one feature beyond its first release",
+        "body": "A developer adds an export button. The file downloads correctly for a class of 20 students. A department tries 50,000 rows and the page stops responding. A wider responsibility now includes understanding expected volume, deciding whether exports should run in the background and agreeing how the user will learn that a file is ready."
+      },
+      {
+        "heading": "Look for evidence of judgment",
+        "body": "Offer two approaches in a design review. A size limit may solve a short-term problem quickly. A background job adds storage, cleanup and failure handling. Explain which usage data would justify the extra moving parts. Ask a teammate to maintain the chosen design from your notes. Their questions reveal where important decisions still live only in your head."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Write a release plan for your last project. Ask a teammate which decision still needs an owner."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-software-developer",
       "how-to-become-a-devops-engineer"
@@ -601,8 +689,8 @@ export const articles: Article[] = [
     "id": "art-finding-tech-mentors-and-communities",
     "slug": "finding-tech-mentors-and-communities",
     "title": "Finding a tech mentor through a focused review",
-    "summary": "A stranger may have ten minutes to look at a confusing chart and no room for a recurring meeting.",
-    "readTime": "1 min read",
+    "summary": "Ask a tech mentor for a focused SQL review, share a small reproducible problem and follow up with the corrected result.",
+    "readTime": "2 min read",
     "category": "Career Planning",
     "tags": [
       "Mentorship",
@@ -620,11 +708,19 @@ export const articles: Article[] = [
         "body": "A stranger may have ten minutes to look at a confusing chart and no room for a recurring meeting. Give them a working link, the audience and a single question. Try “Can you tell which course lost the larger share of students, and what made that clear?” The answer can immediately improve the work."
       },
       {
+        "heading": "Give a potential mentor something small to inspect",
+        "body": "“I wrote a query that counts orders per customer. My total agrees with the sales sheet, but two customers disappear when I filter by date. Could you look at the six sample rows and tell me whether my expected output makes sense?” A reviewer can answer that specific question without reading an entire project."
+      },
+      {
+        "heading": "Make the second interaction useful",
+        "body": "After receiving advice, send the corrected result and the new test that protects it. Explain one part you still find uncertain. If the reviewer suggests a different grouping rule, show both outputs and ask which business question each answers. Respect their time and ask before arranging a recurring commitment."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Try asking whether your navigation makes a particular action easy to find. Follow up with the change you made."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-communication",
       "building-in-public-for-accelerated-growth"
@@ -654,8 +750,8 @@ export const articles: Article[] = [
     "id": "art-evaluating-job-offers-in-tech",
     "slug": "evaluating-job-offers-in-tech",
     "title": "Comparing tech job offers with incomplete information",
-    "summary": "Imagine one offer includes a weekly review with an experienced engineer. A second advertises growth but gives no examples.",
-    "readTime": "1 min read",
+    "summary": "Compare tech job offers when mentoring, location and on-call expectations are unclear. Practice asking for concrete details.",
+    "readTime": "2 min read",
     "category": "Career Planning",
     "tags": [
       "Job Offers",
@@ -673,11 +769,19 @@ export const articles: Article[] = [
         "body": "Imagine one offer includes a weekly review with an experienced engineer. A second advertises growth but gives no examples. Mark mentorship as confirmed for the first and unknown for the second. Assigning zero to an unknown makes a spreadsheet look decisive without adding evidence. Collect missing details before weighting anything."
       },
       {
+        "heading": "Separate confirmed terms from optimistic assumptions",
+        "body": "Two fictional offers mention mentoring. One team describes a weekly pairing session and names the person who reviews a first project. The other says everyone helps when available. Mark the second arrangement as unknown until you understand what happened for the last person who joined. Apply the same approach to on-call work and location requirements."
+      },
+      {
+        "heading": "Try the week that would make you reconsider",
+        "body": "Sketch a week with an evening deployment, a commute and an assessment deadline. Ask which hours are fixed, how often the team changes its schedule and how much notice people receive. If the answers change your preferred offer, request clarification in writing before relying on them. A scorecard should make those uncertainties visible."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Ask each team what a new hire delivered in their first month. Compare that answer with the skills you want to develop."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-communication",
       "how-to-build-a-career-learning-plan"
@@ -707,8 +811,8 @@ export const articles: Article[] = [
     "id": "art-tech-contracting-vs-fulltime-employment",
     "slug": "tech-contracting-vs-fulltime-employment",
     "title": "Tech contracting vs full-time work in a sample month",
-    "summary": "Imagine a contractor spending twelve days building features, two days meeting clients and three days preparing proposals.",
-    "readTime": "1 min read",
+    "summary": "Compare contracting with full-time work using a sample month that includes proposals, administration and unbilled time.",
+    "readTime": "2 min read",
     "category": "Career Planning",
     "tags": [
       "Contracting",
@@ -726,11 +830,19 @@ export const articles: Article[] = [
         "body": "Imagine a contractor spending twelve days building features, two days meeting clients and three days preparing proposals. Which days count toward a quoted fee depends on the agreement. A staff role might devote the same three days to maintenance or internal training. Compare the calendars before comparing headline rates."
       },
       {
+        "heading": "Count the hours that never appear on an invoice",
+        "body": "In a fictional four-week month, a contractor spends 80 hours delivering work, 12 preparing proposals, eight discussing changes and ten on administration. The calendar contains 110 working hours. At 25 units per billed hour, invoiced revenue is 2,000 units, or about 18.18 per total hour before costs and deductions."
+      },
+      {
+        "heading": "Try a quieter month",
+        "body": "Cut billable hours to 60 while keeping the other 30 hours. Revenue becomes 1,500 across 90 hours, about 16.67 per hour. Compare the time commitment, payment timing and included benefits separately from a salaried role. This illustration leaves out personal taxes, local rules and expenses, so it cannot establish which arrangement pays more for a particular person."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Map one example month including meetings, revisions, maintenance and finding the next assignment. Identify assumptions to clarify."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-project-manager",
       "how-to-become-a-business-analyst"
@@ -761,8 +873,8 @@ export const articles: Article[] = [
     "id": "art-frontend-developer-vs-backend-developer",
     "slug": "frontend-developer-vs-backend-developer",
     "title": "Frontend vs backend development through one search feature",
-    "summary": "A student searches for a course and types three letters quickly. The frontend must keep the field usable and prevent an old response from replacing new results.",
-    "readTime": "1 min read",
+    "summary": "Compare frontend and backend development by tracing slow search responses, changing queries and shared API decisions.",
+    "readTime": "2 min read",
     "category": "Career Comparisons",
     "tags": [
       "Frontend vs Backend",
@@ -779,11 +891,19 @@ export const articles: Article[] = [
         "body": "A student searches for a course and types three letters quickly. The frontend must keep the field usable and prevent an old response from replacing new results. The backend must apply consistent filtering, ordering and page limits. Both developers need the same definition of an empty result and a failed request."
       },
       {
+        "heading": "Two searches return in reverse order",
+        "body": "A student types “art,” then “art history.” The narrower search returns first. A moment later the broader result replaces it. The frontend developer can reproduce the issue by delaying the first reply and checking whether the displayed results still match the visible query. The backend developer can examine why the broader search took longer and whether pagination stays consistent."
+      },
+      {
+        "heading": "Agree on the contract together",
+        "body": "Specify what a blank query returns, whether filters apply before counting and how the next page is requested. Try a result with zero matches and a temporary service error. The interface needs to distinguish them. A fast database alone cannot prevent a late response from replacing a newer choice."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Sketch the screen and a sample response. Decide what each side does when the connection drops."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-frontend-developer",
       "how-to-become-a-backend-developer"
@@ -814,8 +934,8 @@ export const articles: Article[] = [
     "id": "art-data-analyst-vs-data-scientist",
     "slug": "data-analyst-vs-data-scientist",
     "title": "Data analyst vs data scientist through customer retention",
-    "summary": "An analyst might find that cancellations increased among customers who joined during a promotion.",
-    "readTime": "1 min read",
+    "summary": "Compare a data analyst’s retention calculation with a data scientist’s prediction task using the same customer cohort.",
+    "readTime": "2 min read",
     "category": "Career Comparisons",
     "tags": [
       "Data Analyst vs Scientist",
@@ -832,11 +952,19 @@ export const articles: Article[] = [
         "body": "An analyst might find that cancellations increased among customers who joined during a promotion. A data scientist might predict who will cancel next month. Neither result establishes that offering a discount will prevent cancellations. That question requires a fair comparison of outcomes with and without the offer."
       },
       {
+        "heading": "Rebuild the retention denominator",
+        "body": "A service acquired 100 customers in March and 60 returned in April. Another 40 customers arrived in April. Dividing 60 by 140 gives about 42.9%, but the April newcomers were never part of the March group. The analyst should report 60% retention for the March cohort under a return-in-April definition."
+      },
+      {
+        "heading": "Move the clock back for prediction",
+        "body": "A data scientist asked to predict April returns on March 31 must hide April activity while preparing inputs. Evaluate the prediction against what subsequently happened. Even a strong prediction cannot tell you whether sending a reminder will change behavior. That decision needs evidence about the effect of the reminder itself."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Make a summary table, then define a prediction target and cutoff date. Which question actually helps the team decide?"
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-data-analyst",
       "how-to-become-a-data-scientist"
@@ -867,8 +995,8 @@ export const articles: Article[] = [
     "id": "art-software-engineer-vs-developer",
     "slug": "software-engineer-vs-developer",
     "title": "Software engineer vs developer in actual job descriptions",
-    "summary": "Compare software engineer and developer job descriptions by ownership, release duties, mentoring and the questions to ask at an interview.",
-    "readTime": "1 min read",
+    "summary": "Learn how to compare software developer and software engineer listings by looking at responsibilities, ownership and support.",
+    "readTime": "2 min read",
     "category": "Career Comparisons",
     "tags": [
       "Software Engineering",
@@ -885,11 +1013,19 @@ export const articles: Article[] = [
         "body": "Imagine a developer opening that includes designing a billing service and joining an on-call rotation. An engineer opening at another company might focus on implementing tickets in an existing app. Either title can cover a broad role. Mark who designs the change, writes tests, approves release and handles failures."
       },
       {
+        "heading": "Underline the verbs in two descriptions",
+        "body": "An opening called Developer asks someone to design service boundaries, review changes and handle incidents. An opening called Software Engineer concentrates on implementing screens from approved designs. The titles alone would be a poor guide to the amount of design responsibility. Mark each action and who has the final decision."
+      },
+      {
+        "heading": "Ask about the last change that went wrong",
+        "body": "During an interview, ask who diagnosed a recent production issue, who approved the correction and who updated the tests afterward. Compare those answers with the listing. A team that expects independent incident ownership from the first week may be a different learning environment from one offering a scheduled review and a named partner."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Highlight the verbs in each listing. Ask who investigates failures after release."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-software-developer",
       "how-to-become-an-sre"
@@ -920,8 +1056,8 @@ export const articles: Article[] = [
     "id": "art-ux-designer-vs-product-designer",
     "slug": "ux-designer-vs-product-designer",
     "title": "UX designer vs product designer in a checkout redesign",
-    "summary": "A shopper hesitates when a delivery charge appears on the final screen. UX work might involve observing that pause and testing clearer wording.",
-    "readTime": "1 min read",
+    "summary": "Compare UX and product design through a checkout where delivery fees change after the customer enters an address.",
+    "readTime": "2 min read",
     "category": "Career Comparisons",
     "tags": [
       "UX vs Product Design",
@@ -938,11 +1074,19 @@ export const articles: Article[] = [
         "body": "A shopper hesitates when a delivery charge appears on the final screen. UX work might involve observing that pause and testing clearer wording. Product design might also coordinate an earlier cost estimate with engineering and decide whether the benefit justifies added complexity. Teams divide those responsibilities differently."
       },
       {
+        "heading": "Separate a confusing control from a business rule",
+        "body": "Customers abandon checkout when a delivery fee appears on the final screen. A UX designer can observe whether people understand the earlier wording and test a clearer estimate. A product designer may also investigate whether the fee can be calculated earlier, what information is missing and how pickup changes the total."
+      },
+      {
+        "heading": "Sketch the point where certainty changes",
+        "body": "Draw the cart before a postcode is entered, the first estimate and the final amount after an address is confirmed. Label what is known at each step. Ask participants what they expect to pay and why. A beautiful total that changes without explanation may reduce trust even when the final arithmetic is accurate."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Run a walkthrough with a volunteer, sketch a change and name the outcome that would justify shipping it."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-ux-designer",
       "how-to-become-a-product-designer"
@@ -973,8 +1117,8 @@ export const articles: Article[] = [
     "id": "art-software-engineer-vs-data-engineer",
     "slug": "software-engineer-vs-data-engineer",
     "title": "Software engineering vs data engineering for online orders",
-    "summary": "A software engineer needs one confirmed order even if a customer retries.",
-    "readTime": "1 min read",
+    "summary": "Follow a late-night order through a payment service and a daily report to compare software and data engineering work.",
+    "readTime": "2 min read",
     "category": "Career Comparisons",
     "tags": [
       "Software vs Data Engineering",
@@ -991,11 +1135,19 @@ export const articles: Article[] = [
         "body": "A software engineer needs one confirmed order even if a customer retries. A data engineer needs one contribution to yesterday’s sales report even if the order event is delivered again. The first system answers a customer immediately. The second may need to revise historical totals when a correction arrives later."
       },
       {
+        "heading": "Follow an order past midnight",
+        "body": "A customer orders at 23:58, pays at 00:02 and receives confirmation at 00:03. The software engineer must ensure the customer sees one order and a reliable payment state. The data engineer must decide which timestamp drives each report and how to handle a payment event that arrives after a daily import."
+      },
+      {
+        "heading": "Agree on what connects the records",
+        "body": "Use a stable order ID across the order, payment and reporting records. Simulate a repeated payment notification and a late refund. Verify that the customer history shows one purchase and that the financial report reflects the correction on the agreed date. Two teams can both be correct and still disagree if their reports answer different date questions."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Define what happens when the same order arrives twice. Compare how duplicate handling changes in each system."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-software-developer",
       "how-to-become-a-data-engineer"
@@ -1026,8 +1178,8 @@ export const articles: Article[] = [
     "id": "art-devops-engineer-vs-cloud-engineer",
     "slug": "devops-engineer-vs-cloud-engineer",
     "title": "DevOps engineer vs cloud engineer during a release",
-    "summary": "A release can fail even when every test passes. An application might depend on a storage location that exists in one environment but is missing in another.",
-    "readTime": "1 min read",
+    "summary": "Compare DevOps and cloud engineering when a release runs out of preview capacity and temporary environments need cleanup.",
+    "readTime": "2 min read",
     "category": "Career Comparisons",
     "tags": [
       "DevOps vs Cloud",
@@ -1044,11 +1196,19 @@ export const articles: Article[] = [
         "body": "A release can fail even when every test passes. An application might depend on a storage location that exists in one environment but is missing in another. A DevOps-focused engineer could add a pre-release check. A cloud-focused engineer could make the required storage part of a repeatable environment definition."
       },
       {
+        "heading": "A preview works until the release gets popular",
+        "body": "A team creates a temporary environment for each proposed change. The first three work. The fourth waits because the shared environment has no spare capacity. A DevOps engineer can inspect how environments are created, tested and removed. A cloud engineer can examine capacity limits, resource allocation and the cost of keeping idle environments available."
+      },
+      {
+        "heading": "Give the two roles one joint test",
+        "body": "Close a proposal and measure when its capacity becomes reusable. Then simulate a cleanup task that never finishes. Decide who detects abandoned environments and how a developer sees the reason for a delay. The test reveals where automation depends on infrastructure decisions and where a capacity increase would only postpone the problem."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Draw the steps from a code change to a running service. Label the infrastructure decisions and the release checks."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-devops-engineer",
       "how-to-become-a-cloud-engineer"
@@ -1079,8 +1239,8 @@ export const articles: Article[] = [
     "id": "art-product-manager-vs-project-manager",
     "slug": "product-manager-vs-project-manager",
     "title": "Product manager vs project manager when a deadline moves",
-    "summary": "A student reminders feature is due before exams. A missing integration makes automatic scheduling unlikely.",
-    "readTime": "1 min read",
+    "summary": "Compare product and project management through a delayed tutoring feature, a reduced launch scope and a revised schedule.",
+    "readTime": "2 min read",
     "category": "Career Comparisons",
     "tags": [
       "Product vs Project Manager",
@@ -1097,11 +1257,19 @@ export const articles: Article[] = [
         "body": "A student reminders feature is due before exams. A missing integration makes automatic scheduling unlikely. Product management asks whether manually choosing a date would still solve the main problem. Project management identifies the people, work and dependencies needed to deliver that smaller version on time."
       },
       {
+        "heading": "Decide what can be smaller",
+        "body": "A tutoring service promised a booking calendar and automated reminders before orientation. The reminder integration slips a week. A product manager asks whether students can still book reliably and whether an email confirmation meets the immediate need. A project manager maps the remaining tasks, owners and dates for each option."
+      },
+      {
+        "heading": "Write the change in language a sponsor can approve",
+        "body": "“We can open booking on Monday with confirmation emails. Scheduled reminders would follow after integration testing on Thursday. Delaying both features would leave orientation without online booking.” Attach the assumptions behind those dates. Ask who will handle missed appointments during the gap and how the team will decide whether to keep the simpler version."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Write one success measure and a separate delivery schedule. What changes if a teammate becomes unavailable?"
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-product-manager",
       "how-to-become-a-project-manager"
@@ -1132,8 +1300,8 @@ export const articles: Article[] = [
     "id": "art-cybersecurity-analyst-vs-security-engineer",
     "slug": "cybersecurity-analyst-vs-security-engineer",
     "title": "Security analyst vs security engineer in an update review",
-    "summary": "An analyst spots a group of devices with no recent update evidence.",
-    "readTime": "1 min read",
+    "summary": "Compare security analysis and engineering by tracing missing maintenance reports and improving the device matching process.",
+    "readTime": "2 min read",
     "category": "Career Comparisons",
     "tags": [
       "Security Roles",
@@ -1150,11 +1318,19 @@ export const articles: Article[] = [
         "body": "An analyst spots a group of devices with no recent update evidence. The immediate task is to distinguish retired devices from ones that need attention and assign follow-up. An engineer can help make future gaps visible by designing an inventory check that keeps unknown status separate from confirmed failure."
       },
       {
+        "heading": "Investigate why the weekly numbers disagree",
+        "body": "A security analyst sees 40 devices on a maintenance roster but only 37 in the update report. Three devices were renamed during a lab move. The analyst reconciles equipment IDs and documents which records can be matched confidently. Unmatched entries remain unknown until the inventory owner confirms them."
+      },
+      {
+        "heading": "Turn the finding into a preventive control",
+        "body": "A security engineer can change the reporting workflow to match on durable inventory IDs and flag duplicate labels for review. Use fictional devices to test a rename, a retired asset and two machines with similar names. The analyst can then verify whether next week’s report explains each discrepancy without another manual spreadsheet comparison."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Use a fictional device update failure. Write a triage note and design a dashboard that tracks unresolved updates."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-cybersecurity-analyst",
       "how-to-become-a-security-engineer"
@@ -1185,8 +1361,8 @@ export const articles: Article[] = [
     "id": "art-data-engineer-vs-data-scientist",
     "slug": "data-engineer-vs-data-scientist",
     "title": "Data engineer vs data scientist on a weather dataset",
-    "summary": "A temperature series jumps from Monday to Wednesday. A data engineer investigates whether Tuesday’s file arrived and whether a date conversion removed it.",
-    "readTime": "1 min read",
+    "summary": "Explore data engineering and data science responsibilities when a weather station changes how often it records observations.",
+    "readTime": "2 min read",
     "category": "Career Comparisons",
     "tags": [
       "Data Engineering",
@@ -1203,11 +1379,19 @@ export const articles: Article[] = [
         "body": "A temperature series jumps from Monday to Wednesday. A data engineer investigates whether Tuesday’s file arrived and whether a date conversion removed it. A data scientist must decide whether to exclude that interval or use a documented estimate. Replacing the missing reading with zero invents a weather event."
       },
       {
+        "heading": "A weather station changes its reporting interval",
+        "body": "One station records temperature hourly in May and every ten minutes in June. Averaging every reading across both months gives June much more influence. A data engineer should preserve timestamps, units, station identity and the interval change. A data scientist must decide what period each observation is meant to represent."
+      },
+      {
+        "heading": "Choose a common unit before comparing stations",
+        "body": "Create an hourly series from the ten-minute readings and record how many observations supported each hour. Mark hours with no coverage. Compare the average of observed hours with a result that requires complete days. If the story changes, investigate whether outages tend to occur during the hottest part of the day."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Take a weather dataset. Define checks for missing dates, then choose a baseline for forecasting tomorrow’s temperature."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-data-engineer",
       "how-to-become-a-data-scientist"
@@ -1238,8 +1422,8 @@ export const articles: Article[] = [
     "id": "art-qa-engineer-vs-software-developer",
     "slug": "qa-engineer-vs-software-developer",
     "title": "QA engineer vs software developer at a booking boundary",
-    "summary": "A developer might write a unit test showing that a request for six seats passes the stated limit.",
-    "readTime": "1 min read",
+    "summary": "Compare QA and software development by testing a final seat booking, simultaneous requests and a lost confirmation.",
+    "readTime": "2 min read",
     "category": "Career Comparisons",
     "tags": [
       "QA vs Developer",
@@ -1256,11 +1440,19 @@ export const articles: Article[] = [
         "body": "A developer might write a unit test showing that a request for six seats passes the stated limit. A QA engineer may notice the interface accepts six while the confirmation screen lists five. One case isolates the decision rule. The other follows its effect across components. Both roles can write either kind of test."
       },
       {
+        "heading": "Design a test around the last available place",
+        "body": "A workshop has one remaining place. Two students see it and submit a booking. The QA engineer describes acceptable outcomes before a developer chooses the implementation. One confirmed booking, one clear rejection and a roster at the stated capacity are all required. Checking only the screen can miss two confirmation emails."
+      },
+      {
+        "heading": "Follow the correction through a retry",
+        "body": "The developer makes the final reservation decision in a single protected operation. QA then repeats the winning request after a simulated lost reply. The winner should recover the original confirmation without creating another booking. Keep the two-student case and the one-student retry as separate tests because they expose different mistakes."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Write three acceptance tests before building a seat counter. Check what happens when two people request the last seat."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-qa-engineer",
       "how-to-become-a-software-developer"
@@ -1291,8 +1483,8 @@ export const articles: Article[] = [
     "id": "art-solutions-architect-vs-devops-engineer",
     "slug": "solutions-architect-vs-devops-engineer",
     "title": "Solutions architect vs DevOps engineer for image uploads",
-    "summary": "A solutions architect considers whether uploads should wait for thumbnail generation or return immediately and process images later.",
-    "readTime": "1 min read",
+    "summary": "Compare solutions architecture and DevOps through an image upload service that needs to recover interrupted thumbnail jobs.",
+    "readTime": "2 min read",
     "category": "Career Comparisons",
     "tags": [
       "Solutions Architect",
@@ -1309,11 +1501,19 @@ export const articles: Article[] = [
         "body": "A solutions architect considers whether uploads should wait for thumbnail generation or return immediately and process images later. A DevOps engineer considers how to deploy a new thumbnail worker while old jobs are still queued. The tradeoff connects both roles because a queue creates another component to operate."
       },
       {
+        "heading": "Draw the gap between upload and publication",
+        "body": "A photographer uploads an image. The original reaches storage, but the thumbnail job stops. A solutions architect decides what state the gallery should show, how long originals remain available and which service owns the transition to published. A DevOps engineer needs a repeatable way to release, observe and recover the processing job."
+      },
+      {
+        "heading": "Test an interrupted change",
+        "body": "Pause processing in a practice environment, accept three sample images and deploy the next worker version. Resume the queue and verify each image produces one usable preview. Record how old the oldest pending image became. The result helps the architect review the user promise and the release team judge whether the rollout procedure is adequate."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Draw a photo upload service, then outline how to release a smaller image size and roll back safely."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-solutions-architect",
       "how-to-become-a-devops-engineer"
@@ -1344,8 +1544,8 @@ export const articles: Article[] = [
     "id": "art-full-stack-vs-specialized-developer",
     "slug": "full-stack-vs-specialized-developer",
     "title": "Full-stack vs specialist development for your first portfolio",
-    "summary": "A full-stack notes app can demonstrate a database change traveling all the way to a visible confirmation.",
-    "readTime": "1 min read",
+    "summary": "Choose between a full-stack and specialist portfolio by comparing breadth, depth and the evidence a reviewer can assess quickly.",
+    "readTime": "2 min read",
     "category": "Career Comparisons",
     "tags": [
       "Full Stack",
@@ -1362,11 +1562,19 @@ export const articles: Article[] = [
         "body": "A full-stack notes app can demonstrate a database change traveling all the way to a visible confirmation. A frontend specialist could instead demonstrate keyboard navigation, reliable focus and clear handling of slow saves. Both need enough working context to make the chosen skill visible."
       },
       {
+        "heading": "Build two versions of the same portfolio brief",
+        "body": "A reading list can show breadth through a form, a small service and storage that survives a restart. A frontend specialist could instead explore keyboard navigation, long titles and recovery when a save fails. A backend specialist could concentrate on concurrent changes and maintaining a consistent record history."
+      },
+      {
+        "heading": "Choose what the reviewer should learn in five minutes",
+        "body": "For breadth, demonstrate one book moving from input to storage and back after a reload. For depth, show a difficult case, the first incorrect result and the test that now passes. Compare that evidence with three responsibilities in the vacancy. An extra framework is useful only if it helps demonstrate one of them."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Build a basic notes app, then spend a session improving keyboard navigation. Compare which type of work taught you more."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-full-stack-developer",
       "how-to-become-a-frontend-developer"
@@ -1397,8 +1605,8 @@ export const articles: Article[] = [
     "id": "art-systems-analyst-vs-business-analyst",
     "slug": "systems-analyst-vs-business-analyst",
     "title": "Systems analyst vs business analyst in course registration",
-    "summary": "A student paid on time but cannot register. A business analyst traces the policy, exceptions and handoffs that determine eligibility.",
-    "readTime": "1 min read",
+    "summary": "Compare systems and business analysis when finance and a department disagree about when a student is officially registered.",
+    "readTime": "2 min read",
     "category": "Career Comparisons",
     "tags": [
       "Systems vs Business Analyst",
@@ -1415,11 +1623,19 @@ export const articles: Article[] = [
         "body": "A student paid on time but cannot register. A business analyst traces the policy, exceptions and handoffs that determine eligibility. A systems analyst traces the payment identifier, update schedule and status fields across applications. A valid payment might still be waiting for a scheduled import."
       },
       {
+        "heading": "Resolve the meaning of “registered”",
+        "body": "A student selects a class, pays and waits for department approval. Finance says the student is registered because payment cleared. The department says registration begins after approval. A business analyst can identify which definition drives attendance and refunds. A systems analyst can map each decision to the records and events exchanged between applications."
+      },
+      {
+        "heading": "Trace one exception across the boundary",
+        "body": "Approval is refused after payment. Draw the requested refund, the released place and the message sent to the student. Give each transition an owner. Then delay the refund message by one day. The student should still see a clear enrollment decision while finance sees a pending refund."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Draw the approval flow and the data exchange separately. Find where a late approval could leave records inconsistent."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-systems-analyst",
       "how-to-become-a-business-analyst"
@@ -1450,8 +1666,8 @@ export const articles: Article[] = [
     "id": "art-seo-specialist-vs-digital-marketer",
     "slug": "seo-specialist-vs-digital-marketer",
     "title": "SEO specialist vs digital marketer for a new course",
-    "summary": "An SEO specialist might match a course page to a search about beginner Python exercises and make the example easy to find.",
-    "readTime": "1 min read",
+    "summary": "Compare SEO and digital marketing with a course campaign where visits increase but completed applications stay flat.",
+    "readTime": "2 min read",
     "category": "Career Comparisons",
     "tags": [
       "SEO vs Marketing",
@@ -1468,11 +1684,19 @@ export const articles: Article[] = [
         "body": "An SEO specialist might match a course page to a search about beginner Python exercises and make the example easy to find. A digital marketer could use that page in an email series and compare enrollment across channels. The same visitor may discover the course through search and return by email."
       },
       {
+        "heading": "Check where the course loses applicants",
+        "body": "A course page appears for 2,000 searches, receives 100 clicks and generates eight completed applications. The search click rate is 5% and the click-to-application rate is 8% under consistent attribution. An SEO specialist might inspect which questions brought interested visitors. A digital marketer might compare the landing experience across search, email and paid campaigns."
+      },
+      {
+        "heading": "Change the question when clicks rise",
+        "body": "A revised description attracts 150 clicks but still generates eight applications. Check whether visitors expected a free course, a different level or a certificate. Ask the admissions team which applications met the prerequisites. A broader audience can increase visits while leaving the number of suitable students unchanged."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Write a page for one search question and an email inviting readers to it. Choose separate success measures for each."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-an-seo-specialist",
       "how-to-become-a-digital-marketer"
@@ -1503,8 +1727,8 @@ export const articles: Article[] = [
     "id": "art-mobile-developer-vs-web-developer",
     "slug": "mobile-developer-vs-web-developer",
     "title": "Mobile developer vs web developer for a campus map",
-    "summary": "A first-time visitor at a gate may prefer opening a link immediately.",
-    "readTime": "1 min read",
+    "summary": "Compare mobile and web development through a campus map that needs to handle weak connections and a newly closed walkway.",
+    "readTime": "2 min read",
     "category": "Career Comparisons",
     "tags": [
       "Mobile vs Web",
@@ -1521,11 +1745,19 @@ export const articles: Article[] = [
         "body": "A first-time visitor at a gate may prefer opening a link immediately. A maintenance worker who visits basements every day may prioritize a dependable offline map. Both web and mobile applications can support offline behavior, but installation, storage and device support differ. Test those requirements on the intended devices."
       },
       {
+        "heading": "Walk the route with a weak connection",
+        "body": "A visitor scans a code at the campus gate and needs directions immediately. A web map can open from the link without an installation step. A student who walks between buildings every day may value saved destinations and an offline map. Both approaches need a plan for missing location permission and outdated paths."
+      },
+      {
+        "heading": "Use a closed walkway as the test",
+        "body": "Publish a temporary detour after a map has been saved. Open the saved version offline, then reconnect. Check whether the user can see when the map was last updated and when the detour becomes available. Compare the implementations on the actual devices visitors carry before assuming one platform handles every situation better."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Sketch how a first-time visitor enters the product and what happens when connectivity disappears."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-mobile-developer",
       "how-to-become-a-frontend-developer"
@@ -1556,8 +1788,8 @@ export const articles: Article[] = [
     "id": "art-how-to-build-a-developer-portfolio",
     "slug": "how-to-build-a-developer-portfolio",
     "title": "Building a developer portfolio around one decision",
-    "summary": "A project card for a weather app can tell a small engineering story. Type two cities quickly and the older result sometimes replaces the newer one.",
-    "readTime": "1 min read",
+    "summary": "Turn a developer portfolio into a testable case study with a duplicate booking, an alternative solution and evidence of the fix.",
+    "readTime": "2 min read",
     "category": "Portfolio & Hiring",
     "tags": [
       "Portfolio",
@@ -1575,11 +1807,19 @@ export const articles: Article[] = [
         "body": "A project card for a weather app can tell a small engineering story. Type two cities quickly and the older result sometimes replaces the newer one. Show the original behavior, explain how you kept only the latest result and include the test that proves a slow response no longer wins. This gives a reviewer something specific to discuss."
       },
       {
+        "heading": "Open the portfolio with a decision a reviewer can test",
+        "body": "A college event app lets students reserve places. The first design counted every form submission, so a double click filled two places. Lead the case study with two screenshots or a short trace showing one student submitting twice. Put the expected roster beside the actual roster. Now the reviewer knows why the change matters."
+      },
+      {
+        "heading": "Include the alternative you rejected",
+        "body": "Disabling the button reduces accidental clicks but cannot resolve a retry after a lost response. Explain why the server also recognizes an earlier booking. Link to a test with one student repeating a request and another with two different students. Finish with the limitation you would investigate before a real launch."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Ask a friend to spend 30 seconds on the page. Can they explain what you built and why you chose that approach?"
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-software-developer",
       "building-in-public-for-accelerated-growth"
@@ -1609,8 +1849,8 @@ export const articles: Article[] = [
     "id": "art-how-to-prepare-for-a-technical-interview",
     "slug": "how-to-prepare-for-a-technical-interview",
     "title": "Preparing for a technical interview with a timed rehearsal",
-    "summary": "Rehearse a technical interview with a repeated-code problem, two possible definitions of “first” and a set-based solution.",
-    "readTime": "1 min read",
+    "summary": "Practice a technical interview with a 30-minute rehearsal that separates clarifying questions, implementation and testing.",
+    "readTime": "2 min read",
     "category": "Portfolio & Hiring",
     "tags": [
       "Technical Interview",
@@ -1628,11 +1868,19 @@ export const articles: Article[] = [
         "body": "Try finding the first repeated course code in a list. Clarify whether “first” means the earliest second occurrence or the earliest original item that eventually repeats. In A, B, B, A those definitions produce different answers. A thirty-second question can prevent a correct implementation of the wrong rule."
       },
       {
+        "heading": "Use the first minutes to expose ambiguity",
+        "body": "For a 30-minute rehearsal, ask a partner to request a function that finds the most frequent course. Spend three minutes asking how to handle ties, an empty list and differently capitalized names. Write one tied input with the expected answer. Use the next fifteen minutes for a straightforward implementation and reserve time to test and explain it."
+      },
+      {
+        "heading": "Review the first moment you lost direction",
+        "body": "A recording might show you spent six minutes optimizing before agreeing how to handle ties. Repeat with a different prompt and a rule that no optimization starts until one ordinary and one awkward case work. Ask your partner to score clarity separately from correctness so a fluent explanation cannot conceal a wrong answer."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Record yourself testing an empty input and a typical input. Review where you stopped explaining your decisions."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-practice-coding",
       "how-to-learn-communication"
@@ -1662,8 +1910,8 @@ export const articles: Article[] = [
     "id": "art-best-skills-to-learn-for-modern-careers",
     "slug": "best-skills-to-learn-for-modern-careers",
     "title": "Which tech skills transfer between roles?",
-    "summary": "A precise problem description helps a developer reproduce a bug, an analyst define a metric and a designer observe a task.",
-    "readTime": "1 min read",
+    "summary": "Show transferable tech skills by turning a duplicate receipt into a dashboard check, a software test and a support explanation.",
+    "readTime": "2 min read",
     "category": "Portfolio & Hiring",
     "tags": [
       "In-Demand Skills",
@@ -1680,11 +1928,19 @@ export const articles: Article[] = [
         "body": "A precise problem description helps a developer reproduce a bug, an analyst define a metric and a designer observe a task. Start with a complaint such as “Students cannot find their next class.” Translate it into a reproducible screen sequence, a measurable search outcome and a neutral usability task. The wording changes with the purpose."
       },
       {
+        "heading": "Translate a habit into different deliverables",
+        "body": "Consider the habit of checking a surprising total. An analyst reconciles a dashboard with source records. A developer turns the mismatch into a regression test. A support specialist collects the steps that reproduce it. The same curiosity produces different work products, each with its own standard of evidence."
+      },
+      {
+        "heading": "Use one dataset to test the transfer",
+        "body": "Give yourself four purchases with one repeated receipt ID. Write a short discrepancy note, a check for duplicate IDs and a customer-facing explanation. Ask three people to review only the item relevant to their role. Where you struggle with vocabulary or format, identify that as a separate learning need from understanding the underlying discrepancy."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Summarize a project for a teammate in five sentences. Then rewrite it for someone outside your field."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-communication",
       "how-to-learn-data-analysis",
@@ -1716,8 +1972,8 @@ export const articles: Article[] = [
     "id": "art-best-projects-for-beginners",
     "slug": "best-projects-for-beginners",
     "title": "Choosing a beginner project you can finish",
-    "summary": "A weekly study tracker can teach dates, grouping and input validation without accounts or a backend.",
-    "readTime": "1 min read",
+    "summary": "Scope a beginner coding project around one useful marketplace search and test it with unavailable listings and tricky prices.",
+    "readTime": "2 min read",
     "category": "Portfolio & Hiring",
     "tags": [
       "Beginner Projects",
@@ -1734,11 +1990,19 @@ export const articles: Article[] = [
         "body": "A weekly study tracker can teach dates, grouping and input validation without accounts or a backend. On paper, enter Sunday evening and Monday morning sessions. Decide which day starts the week and predict the totals. That single boundary gives the project more substance than a page of decorative charts."
       },
       {
+        "heading": "Remove features until a stranger can finish a task",
+        "body": "A student proposes a campus marketplace with accounts, chat, payments and delivery. The most useful first question might be whether a buyer can find a used textbook by course code. Build a searchable list of ten fictional listings, include an unavailable copy and let someone find the cheapest available match."
+      },
+      {
+        "heading": "Define what the demo must survive",
+        "body": "Search for a course with two listings, one with none and one entered in lowercase. Include a price of 100 and a price of 90 to catch text sorting. If the visitor can make a correct choice in all three searches, you have a complete small project. Keep messaging and payments outside the first release."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Put the first version in front of a student. Watch whether they can correct a mistaken entry."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-python",
       "how-to-build-a-career-learning-plan"
@@ -1768,8 +2032,8 @@ export const articles: Article[] = [
     "id": "art-how-to-write-a-technical-resume",
     "slug": "how-to-write-a-technical-resume",
     "title": "Writing a technical résumé bullet with evidence",
-    "summary": "“Worked with Python and Excel” lists tools but leaves the task unclear.",
-    "readTime": "1 min read",
+    "summary": "Write a technical résumé bullet that names the defect, your contribution and the evidence behind any performance claim.",
+    "readTime": "2 min read",
     "category": "Portfolio & Hiring",
     "tags": [
       "Resume",
@@ -1787,11 +2051,19 @@ export const articles: Article[] = [
         "body": "“Worked with Python and Excel” lists tools but leaves the task unclear. A stronger example is “Built a Python import check that identifies repeated invoice IDs and exports the affected rows for review.” A short sample file and its output let someone inspect the claim. Use this wording only for work you actually performed."
       },
       {
+        "heading": "Replace a vague achievement with observable work",
+        "body": "“Worked on database optimization” gives a reviewer little to verify. A more useful student bullet could read, “Rewrote the club attendance query to count each student once per session and added tests for repeated scans and shared names.” It identifies the defect, the decision and the evidence without claiming a business impact you never measured."
+      },
+      {
+        "heading": "Check every number before publishing",
+        "body": "If you have timing results, keep the dataset size, environment and repeated measurements. Avoid presenting a single unusually fast run as the typical result. For a group assignment, identify the query or test suite you personally wrote. A teammate should recognize both your contribution and the boundaries of the claim."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Link a sample input and output. Include numerical improvements only when you have measurements."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-technical-writer",
       "building-in-public-for-accelerated-growth"
@@ -1821,8 +2093,8 @@ export const articles: Article[] = [
     "id": "art-how-to-demonstrate-skills-without-experience",
     "slug": "how-to-demonstrate-skills-without-experience",
     "title": "Demonstrating skills without employment history",
-    "summary": "Imagine a student society asks whether its room is large enough for next term.",
-    "readTime": "1 min read",
+    "summary": "Demonstrate technical skills without work experience by building a simulated waiting list with realistic acceptance tests.",
+    "readTime": "2 min read",
     "category": "Portfolio & Hiring",
     "tags": [
       "No Experience",
@@ -1839,11 +2111,19 @@ export const articles: Article[] = [
         "body": "Imagine a student society asks whether its room is large enough for next term. Prepare fictional attendance records, describe the decision and show the busiest event alongside the average. A room sized only for the mean could turn people away on a busy day. Make the assumptions visible in your report."
       },
       {
+        "heading": "Create a brief with a real acceptance decision",
+        "body": "Act as the organizer of a small workshop. You need a waiting list that promotes the earliest eligible person when a seat opens. Use invented names and make one person unavailable. Define what should happen if the same seat is released twice. A project with a rule like this can demonstrate judgment without a client."
+      },
+      {
+        "heading": "Keep the evidence honest",
+        "body": "Label the work as an independent simulation. Include the initial rule, a case it handled poorly and a revised version. Invite a classmate to try a new sequence of cancellations. Report the cases you tested and the feedback you received. Avoid implying the simulation was used by a real organization or served paying customers."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Publish a short walkthrough covering requirements, your approach, a failed attempt and the final result."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-data-analyst",
       "building-in-public-for-accelerated-growth"
@@ -1873,8 +2153,8 @@ export const articles: Article[] = [
     "id": "art-github-profile-optimization-guide",
     "slug": "github-profile-optimization-guide",
     "title": "Improving a GitHub profile with a reproducible project",
-    "summary": "Choose a repository that represents the role you want. In the first screen, show the problem, one example result and the shortest route to try it.",
-    "readTime": "1 min read",
+    "summary": "Improve a GitHub profile with reproducible projects, clean setup instructions and pinned repositories that show different strengths.",
+    "readTime": "2 min read",
     "category": "Portfolio & Hiring",
     "tags": [
       "GitHub",
@@ -1892,11 +2172,19 @@ export const articles: Article[] = [
         "body": "Choose a repository that represents the role you want. In the first screen, show the problem, one example result and the shortest route to try it. Put installation details after prerequisites. Pinning a project is useful only if its default branch opens to a working example and a readable explanation."
       },
       {
+        "heading": "Inspect your repository as a visitor",
+        "body": "Open the public project page in a clean browser profile. Follow the setup instructions from the first command and note every point where you rely on a file stored only on your laptop. A missing sample input can make a working project look broken. Include a small, invented fixture and the output it should produce."
+      },
+      {
+        "heading": "Give each pinned repository a different purpose",
+        "body": "One project might demonstrate a tested API, another an accessible interface and a third a careful data investigation. Put a sentence at the top of each README explaining the decision it demonstrates. Check links to screenshots and setup files from the default branch. A reviewer should be able to assess the project even when its hosted demo is unavailable."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Start in a clean folder and follow your own instructions literally. Add the first missing step you encounter."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-git",
       "how-to-learn-markdown"
@@ -1927,8 +2215,8 @@ export const articles: Article[] = [
     "id": "art-system-design-interview-prep-guide",
     "slug": "system-design-interview-prep-guide",
     "title": "A system design interview walkthrough for seat booking",
-    "summary": "A course catalog may display a slightly old seat count. A confirmed booking cannot give the same seat to two students.",
-    "readTime": "1 min read",
+    "summary": "Practice a system design interview on seat booking, including hold expiry, delayed confirmations and payment reconciliation.",
+    "readTime": "2 min read",
     "category": "Portfolio & Hiring",
     "tags": [
       "System Design",
@@ -1946,11 +2234,19 @@ export const articles: Article[] = [
         "body": "A course catalog may display a slightly old seat count. A confirmed booking cannot give the same seat to two students. This difference guides the design. Search results can be cached if labeled appropriately. The final reservation needs a single authoritative decision, even if two people click at once."
       },
       {
+        "heading": "Give a hold a precise lifetime",
+        "body": "A student holds seat A4 at 10:00 for five minutes. Another student requests it at exactly 10:05 while the first confirmation is in flight. State whether the expiry boundary is exclusive and which clock decides. One possible policy accepts confirmation only before expiry, using the service’s authoritative time when the state change is evaluated."
+      },
+      {
+        "heading": "Explain the losing path too",
+        "body": "Draw the transition from available to held to confirmed. Include the hold ID on confirmation so an old request cannot confirm a newer hold. If the first student receives a late payment result, route it through a separate reconciliation process. A booking diagram is incomplete until it explains what the unsuccessful student sees."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Draw the request path and explain where the final availability check happens. Include a failure case."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-backend-developer",
       "how-to-learn-system-architecture"
@@ -1982,8 +2278,8 @@ export const articles: Article[] = [
     "id": "art-behavioral-interview-tips-for-tech",
     "slug": "behavioral-interview-tips-for-tech",
     "title": "Answering behavioral interview questions with a real example",
-    "summary": "In a group project, two classmates might disagree over whether to add login before a demo.",
-    "readTime": "1 min read",
+    "summary": "Build a behavioral interview answer around a team disagreement and prepare for follow-up questions about your contribution.",
+    "readTime": "2 min read",
     "category": "Portfolio & Hiring",
     "tags": [
       "Behavioral Interview",
@@ -2000,11 +2296,19 @@ export const articles: Article[] = [
         "body": "In a group project, two classmates might disagree over whether to add login before a demo. A useful story explains the audience, the time left and your role. Perhaps you asked each person to demonstrate the required flow and found that a sample account covered it. Give credit to whoever implemented the solution."
       },
       {
+        "heading": "Turn a difficult group project into a concise answer",
+        "body": "A rehearsal answer might sound like this. “Our report and demo disagreed on the number of active students. I compared five records with a teammate and found that I counted withdrawals while the demo excluded them. We agreed on a definition, updated the report and added a withdrawal case to the demo checklist.” Use your own events when interviewing."
+      },
+      {
+        "heading": "Prepare for the follow-up about responsibility",
+        "body": "An interviewer may ask why you did not catch the discrepancy earlier. Identify the missing check and describe the next occasion when you used it. Separate what you personally investigated from what the team decided. If you never measured the long-term effect, close with the immediate result you actually observed."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Rehearse a 90-second version. Include one thing you would handle differently now."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-communication",
       "how-to-become-a-project-manager"
@@ -2036,8 +2340,8 @@ export const articles: Article[] = [
     "id": "art-how-to-contribute-to-open-source",
     "slug": "how-to-contribute-to-open-source",
     "title": "Making a first open source documentation contribution",
-    "summary": "A tutorial might tell readers to run a command from the repository root when it actually expects a subfolder.",
-    "readTime": "1 min read",
+    "summary": "Make a first open source documentation contribution by reproducing a broken setup step and checking the proposed correction.",
+    "readTime": "2 min read",
     "category": "Portfolio & Hiring",
     "tags": [
       "Open Source",
@@ -2055,11 +2359,19 @@ export const articles: Article[] = [
         "body": "A tutorial might tell readers to run a command from the repository root when it actually expects a subfolder. Confirm the intended version and the contribution guide first. Run the original steps in a clean checkout. Document the observed message and test the smallest correction that resolves it."
       },
       {
+        "heading": "Choose a correction another contributor can reproduce",
+        "body": "A README tells people to open a sample file that moved into an examples folder. Confirm the path on the current default branch, check whether a similar change is already open and read the contribution instructions. If the file exists under a different name on another release, state the version you checked."
+      },
+      {
+        "heading": "Make the review easy",
+        "body": "Change the broken reference and the nearby command that depends on it. Avoid reformatting unrelated paragraphs. In the proposed change, explain the starting directory, the old result and what happens with the corrected path. Render the Markdown and follow the link from that view. A valid terminal path and a valid relative document link can differ."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Test the corrected instructions locally. Draft a concise change summary with the before and after behavior."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-git",
       "how-to-learn-markdown"
@@ -2090,8 +2402,8 @@ export const articles: Article[] = [
     "id": "art-freelancing-as-a-new-developer",
     "slug": "freelancing-as-a-new-developer",
     "title": "Scoping a first freelance website project",
-    "summary": "“Build a menu” could mean a static page, an editable catalog or an ordering service.",
-    "readTime": "1 min read",
+    "summary": "Scope a freelance bakery website with acceptance criteria and distinguish an inquiry form from a new booking requirement.",
+    "readTime": "2 min read",
     "category": "Portfolio & Hiring",
     "tags": [
       "Freelancing",
@@ -2109,11 +2421,19 @@ export const articles: Article[] = [
         "body": "“Build a menu” could mean a static page, an editable catalog or an ordering service. For a first café website, specify one responsive page, a fixed set of dishes and a way to contact the café. Record who supplies photographs, checks prices and requests later changes. Use example content until the client approves the real copy."
       },
       {
+        "heading": "Translate “a simple website” into an acceptance test",
+        "body": "A bakery wants a menu, opening hours and an inquiry form. Define who supplies prices and photos, where inquiries arrive and what a visitor sees after submission. A concrete acceptance case is a visitor opening the menu on a phone, finding an item and sending an inquiry that reaches the agreed test inbox."
+      },
+      {
+        "heading": "Name the request that changes the estimate",
+        "body": "A week later the owner asks customers to reserve pickup times. That requires a capacity rule, confirmation and a way to handle cancellations. Describe the additional work separately and ask which original priority should move if the date stays fixed. Record the agreed change before folding it into the demonstration."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Write a one-page brief with deliverables, review dates and exclusions. Ask the client to describe what finished means."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-business-analyst",
       "how-to-become-a-project-manager"
@@ -2144,8 +2464,8 @@ export const articles: Article[] = [
     "id": "art-coding-assessment-strategies",
     "slug": "coding-assessment-strategies",
     "title": "Managing time in a coding assessment",
-    "summary": "For a 45-minute practice round, try five minutes on the specification, twenty-five on a clear solution, ten on cases and five on explanation.",
-    "readTime": "1 min read",
+    "summary": "Plan a 45-minute coding assessment with checkpoints for examples, a working solution, boundary tests and complexity.",
+    "readTime": "2 min read",
     "category": "Portfolio & Hiring",
     "tags": [
       "Coding Test",
@@ -2163,11 +2483,19 @@ export const articles: Article[] = [
         "body": "For a 45-minute practice round, try five minutes on the specification, twenty-five on a clear solution, ten on cases and five on explanation. If the solution is already correct for modest inputs, read the constraints before rewriting it. A half-finished optimization can erase an otherwise clear demonstration."
       },
       {
+        "heading": "Budget around a working solution",
+        "body": "In a 45-minute exercise, reserve the first five minutes for reading and examples. Spend about twenty building the simplest correct version, ten testing boundaries and the final ten checking the required format and explaining complexity. Adjust the split if the platform requires several separate problems."
+      },
+      {
+        "heading": "Use a checkpoint when stuck",
+        "body": "If a clever approach is unfinished halfway through, write down what remains uncertain. For a duplicate-finding problem, a straightforward comparison may establish the expected answer on small inputs. Use it to check a faster implementation when time permits. Review the input limits before submitting. A solution that works on three examples may still be too slow for the required size."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Reserve the last few minutes for examples and runtime analysis. Explain the tradeoff between extra memory and repeated scans."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-practice-coding",
       "debugging-mindset-and-strategies"
@@ -2195,8 +2523,8 @@ export const articles: Article[] = [
     "id": "art-linkedin-profile-optimization-for-tech",
     "slug": "linkedin-profile-optimization-for-tech",
     "title": "Writing a LinkedIn profile for a first tech role",
-    "summary": "A student aiming at data analysis could use “Computer science student building SQL reports for campus events” if that describes their work.",
-    "readTime": "1 min read",
+    "summary": "Write a first tech LinkedIn profile with a focused headline and a featured project that demonstrates your strongest skill.",
+    "readTime": "2 min read",
     "category": "Portfolio & Hiring",
     "tags": [
       "LinkedIn",
@@ -2214,11 +2542,19 @@ export const articles: Article[] = [
         "body": "A student aiming at data analysis could use “Computer science student building SQL reports for campus events” if that describes their work. Feature a report showing how duplicate registrations affect headcount. Explain the question in the first line and provide the query for readers who want implementation details."
       },
       {
+        "heading": "Give the headline one clear destination",
+        "body": "A student headline might read “Computer science student building SQL reports and Python data checks.” It tells a reader what to look for in the work samples. A long list of unrelated job titles makes that choice harder. Use the opening paragraph to explain the kind of problem you enjoy and the role you are seeking."
+      },
+      {
+        "heading": "Make the featured project support the claim",
+        "body": "Link to a small sales reconciliation with a sample input, a corrected total and an explanation of duplicate rows. Check the link while signed out. Ask a friend to spend twenty seconds on the profile and name the work they would expect you to do. If they remember only the university, move the project evidence higher."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Ask a classmate to infer your target position from the first screen. Remove vague claims that offer no evidence."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-data-analyst",
       "how-to-learn-communication"
@@ -2250,8 +2586,8 @@ export const articles: Article[] = [
     "id": "art-how-to-cold-email-recruiters-effectively",
     "slug": "how-to-cold-email-recruiters-effectively",
     "title": "Writing a recruiter email about a specific opening",
-    "summary": "A useful email names the opening and gives the recipient one reason to look closer.",
-    "readTime": "1 min read",
+    "summary": "Draft a recruiter email for a specific junior role with an application reference, a relevant project and one clear request.",
+    "readTime": "2 min read",
     "category": "Portfolio & Hiring",
     "tags": [
       "Cold Email",
@@ -2269,11 +2605,19 @@ export const articles: Article[] = [
         "body": "A useful email names the opening and gives the recipient one reason to look closer. For a fictional QA internship, try “I saw the internship includes checkout testing. I built a small booking demo with six boundary cases and published the test report. Would that example be useful alongside my application?” Replace every claim with your own experience."
       },
       {
+        "heading": "Draft an email someone can forward",
+        "body": "Subject — Junior data analyst, reference 241, SQL reporting project. A short message could read, “Hello Amina, I applied for the junior analyst opening this morning. Your description mentions reconciling sales exports. My portfolio includes a small SQL report that identifies repeated invoice lines and explains the corrected total. May I send the one-page walkthrough if useful?” Adapt every detail to the real opening."
+      },
+      {
+        "heading": "Check the recipient’s next action",
+        "body": "If the vacancy asks for a link in the first message, include it directly. If applications must go through a portal, complete that step first. Remove generic praise and any project detail you cannot demonstrate. Confirm that a reviewer can open the work without requesting access."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Draft three sentences about a role you have researched. Check the name, link and job reference before sending."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-qa-engineer",
       "how-to-learn-communication"
@@ -2305,8 +2649,8 @@ export const articles: Article[] = [
     "id": "art-negotiating-your-first-tech-salary",
     "slug": "negotiating-your-first-tech-salary",
     "title": "Preparing for your first tech salary conversation",
-    "summary": "An offer may list monthly base pay, a possible annual bonus and an allowance tied to office attendance.",
-    "readTime": "1 min read",
+    "summary": "Practice a first salary conversation by clarifying fixed pay, weekend support, working hours and conditions for a review.",
+    "readTime": "2 min read",
     "category": "Portfolio & Hiring",
     "tags": [
       "Salary Negotiation",
@@ -2324,11 +2668,19 @@ export const articles: Article[] = [
         "body": "An offer may list monthly base pay, a possible annual bonus and an allowance tied to office attendance. Record the currency, period and conditions separately. Multiply monthly base by twelve only when the agreement actually includes twelve equal payments. Keep discretionary amounts separate from guaranteed compensation."
       },
       {
+        "heading": "Rehearse asking what the figure covers",
+        "body": "An employer describes a package as 60,000 per year. Before reacting, ask which currency applies, how much is fixed, whether any part depends on performance and what working hours are expected. Two offers with the same headline can have very different guaranteed components."
+      },
+      {
+        "heading": "Connect a request to the role",
+        "body": "A practice response might be, “The position includes weekend support as well as development. Could you explain how the rotation works and whether there is flexibility in the base offer?” Pause for the answer. If the employer mentions a review after probation, ask when it happens and what it evaluates. Keep any uncertain increase separate from confirmed terms."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Practice asking whether the range is flexible given a specific skill or responsibility. Write down the details you still need."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-communication",
       "how-to-build-a-career-learning-plan"
@@ -2358,8 +2710,8 @@ export const articles: Article[] = [
     "id": "art-transition-accountant-to-data-analyst",
     "slug": "accountant-to-data-analyst",
     "title": "Moving from accounting to data analysis with a reconciliation",
-    "summary": "One invoice for 120 might have two payments of 70 and 50. Joining the invoice directly to both payments repeats the 120 twice.",
-    "readTime": "1 min read",
+    "summary": "Move from accounting into data analysis with a reconciliation exercise that separates confirmed payments from possible matches.",
+    "readTime": "2 min read",
     "category": "Career changes",
     "tags": [
       "Career Transition",
@@ -2379,6 +2731,14 @@ export const articles: Article[] = [
         "body": "One invoice for 120 might have two payments of 70 and 50. Joining the invoice directly to both payments repeats the 120 twice. A sum of the joined invoice column now suggests 240 was billed. Aggregate payments by invoice ID before comparing the amounts. Preserve unpaid invoices in the report."
       },
       {
+        "heading": "Start with a discrepancy an accountant would recognize",
+        "body": "A bank export shows deposits of 400 and 600. The ledger shows invoices of 400, 350 and 250. A one-to-one match identifies the first deposit and leaves three apparent exceptions. The remaining deposit could settle two invoices together. Equal totals alone cannot prove which customer made the payment."
+      },
+      {
+        "heading": "Build an exception report that invites review",
+        "body": "Show the source references, dates, amounts and proposed match group. Mark the 600 deposit as a candidate until a remittance reference confirms it. Add another 250 invoice to see whether the matching rule silently chooses one. A credible analysis makes ambiguous cases easy to inspect instead of forcing every row into a matched category."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Join the records by invoice ID, list unmatched entries and show why the totals differ."
       }
@@ -2389,7 +2749,7 @@ export const articles: Article[] = [
     "relatedSkillSlugs": [
       "sql"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-sql",
       "how-to-become-a-data-analyst"
@@ -2415,8 +2775,8 @@ export const articles: Article[] = [
     "id": "art-transition-teacher-to-ux-designer",
     "slug": "teacher-to-ux-designer",
     "title": "Moving from teaching to UX design with a submission test",
-    "summary": "A teacher is used to helping when a learner hesitates. During a usability test, immediate help can hide the obstacle.",
-    "readTime": "1 min read",
+    "summary": "Apply classroom observation skills to UX research by testing whether students understand a file submission receipt.",
+    "readTime": "2 min read",
     "category": "Career changes",
     "tags": [
       "Career Transition",
@@ -2435,6 +2795,14 @@ export const articles: Article[] = [
         "body": "A teacher is used to helping when a learner hesitates. During a usability test, immediate help can hide the obstacle. Give a volunteer a sample file and ask them to submit it through a prototype. Record the first unexpected action before stepping in. Use invented course details and get permission for any notes."
       },
       {
+        "heading": "Turn classroom observation into a usability task",
+        "body": "A teacher frequently hears, “Did my assignment go through?” Create a fictional upload screen and ask a volunteer to submit a sample file and explain what happens next. Avoid saying that you are testing the confirmation message. Watch whether the volunteer checks the filename, submission time or a separate status page."
+      },
+      {
+        "heading": "Distinguish teaching from testing",
+        "body": "A teacher may instinctively point to the right control. During the trial, wait and record where the participant looked first. Then try a clearer receipt that includes the filename and time. Ask a different volunteer how they would prove the submission was complete. Report the observed behavior and keep any claim about wider student needs provisional."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Ask a volunteer to submit a sample file. Note pauses, redesign one screen and test it again."
       }
@@ -2445,7 +2813,7 @@ export const articles: Article[] = [
     "relatedSkillSlugs": [
       "ux-ui-design"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-ux-designer",
       "how-to-learn-ux-ui-design"
@@ -2471,8 +2839,8 @@ export const articles: Article[] = [
     "id": "art-transition-sales-to-tech-account-manager",
     "slug": "sales-to-tech-account-manager",
     "title": "From sales to technical account management",
-    "summary": "A customer asks for faster onboarding. Clarify what the first successful action is.",
-    "readTime": "1 min read",
+    "summary": "Turn a sales conversation into a technical account management handoff by investigating a dashboard refresh concern.",
+    "readTime": "2 min read",
     "category": "Career changes",
     "tags": [
       "Career Transition",
@@ -2491,6 +2859,14 @@ export const articles: Article[] = [
         "body": "A customer asks for faster onboarding. Clarify what the first successful action is. For a reporting tool, that might mean importing a sample file and sharing a chart. Record whether the delay happens while getting access, preparing data or interpreting an error. Each needs a different owner."
       },
       {
+        "heading": "Translate a customer concern into a technical question",
+        "body": "A customer says the dashboard is unreliable. Ask for the last time it affected a decision. They explain that Monday’s figures change after the team meeting. Now the technical team can compare the meeting time, source refresh and final processing schedule. A request to “fix the dashboard” becomes a question about data availability."
+      },
+      {
+        "heading": "Write the follow-up for both audiences",
+        "body": "Tell the customer which figures are provisional and when you will confirm the refresh schedule. Give the engineering team an invented or appropriately redacted report reference, time zone and expected cutoff. Avoid promising an earlier refresh before the team verifies its dependencies. Agree on how the customer will recognize a complete report."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Write a follow-up for a fictional customer with an onboarding delay. Include the owner, next check and expected outcome."
       }
@@ -2501,7 +2877,7 @@ export const articles: Article[] = [
     "relatedSkillSlugs": [
       "communication"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-an-it-support-specialist",
       "how-to-learn-communication"
@@ -2527,8 +2903,8 @@ export const articles: Article[] = [
     "id": "art-transition-customer-support-to-qa-engineer",
     "slug": "customer-support-to-qa-engineer",
     "title": "From customer support to QA with a repeatable bug report",
-    "summary": "A shopper says a cart “forgets items.” Create a practice cart with one book, change the quantity to three and refresh.",
-    "readTime": "1 min read",
+    "summary": "Turn a customer support ticket into a repeatable QA test for a shopping basket that loses an edited quantity.",
+    "readTime": "2 min read",
     "category": "Career changes",
     "tags": [
       "Career Transition",
@@ -2547,6 +2923,14 @@ export const articles: Article[] = [
         "body": "A shopper says a cart “forgets items.” Create a practice cart with one book, change the quantity to three and refresh. If the quantity drops to one, report exactly that. Test a second browser and a different product separately. The smaller sequence helps another person distinguish a quantity problem from losing the whole cart."
       },
       {
+        "heading": "Rewrite a ticket as a reproducible failure",
+        "body": "A customer reports that a basket forgets quantities. In a test store, add two notebooks, change the quantity to three, open the delivery page and return using the browser Back button. The basket shows two again. Repeat after using the store’s own Edit basket link. If three remains, the navigation path matters."
+      },
+      {
+        "heading": "Turn the finding into regression coverage",
+        "body": "Record the browser, starting state, actions, expected quantity and actual quantity. Check the final order summary separately. A stale screen and a lost order update have different consequences. After a fix, rerun both navigation paths and try a quantity of one. Keep customer names and real order information out of a public portfolio."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Write a test for a shopping cart that loses quantities on refresh. Add a second test for an empty cart."
       }
@@ -2555,7 +2939,7 @@ export const articles: Article[] = [
       "qa-engineer"
     ],
     "relatedSkillSlugs": [],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-qa-engineer",
       "debugging-mindset-and-strategies"
@@ -2581,8 +2965,8 @@ export const articles: Article[] = [
     "id": "art-transition-marketing-to-product-marketing",
     "slug": "marketing-to-product-marketing",
     "title": "From marketing to product marketing through positioning",
-    "summary": "A reminder feature has different value to a tutor managing a calendar and a student juggling assignments.",
-    "readTime": "1 min read",
+    "summary": "Practice product marketing by rewriting a scheduling feature as a customer promise and checking it against actual behavior.",
+    "readTime": "2 min read",
     "category": "Career changes",
     "tags": [
       "Career Transition",
@@ -2601,6 +2985,14 @@ export const articles: Article[] = [
         "body": "A reminder feature has different value to a tutor managing a calendar and a student juggling assignments. For tutors, explain how early cancellations create time to offer a slot elsewhere. For students, show where to change a session before a conflict becomes a missed lesson. Both claims depend on features the product actually provides."
       },
       {
+        "heading": "Replace a feature claim with a buying situation",
+        "body": "A scheduling product advertises “advanced calendar automation.” A tutoring coordinator may care more about filling a cancelled appointment before the next session begins. Draft a message describing how the first eligible student on a waiting list receives an invitation and how long the offer stays open."
+      },
+      {
+        "heading": "Check the promise with the product team",
+        "body": "Ask what happens if two people accept, whether the coordinator can intervene and which plans include the feature. Remove any claim the current product cannot support. Then show the message to someone unfamiliar with the tool and ask who it helps and what changes for them. Compare their answer with the intended audience before testing campaign reach."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Draft a launch note for tutors and a second version for students. Explain why the benefit changes."
       }
@@ -2610,7 +3002,7 @@ export const articles: Article[] = [
       "product-manager"
     ],
     "relatedSkillSlugs": [],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-digital-marketer",
       "how-to-become-a-product-manager"
@@ -2636,8 +3028,8 @@ export const articles: Article[] = [
     "id": "art-transition-operations-to-business-analyst",
     "slug": "operations-to-business-analyst",
     "title": "From operations to business analysis with a purchase request",
-    "summary": "A team copies a supplier identifier from a request into a spreadsheet, then retypes it for approval.",
-    "readTime": "1 min read",
+    "summary": "Apply operations experience to business analysis by tracking repeated purchase requests and defining approval rules.",
+    "readTime": "2 min read",
     "category": "Career changes",
     "tags": [
       "Career Transition",
@@ -2656,6 +3048,14 @@ export const articles: Article[] = [
         "body": "A team copies a supplier identifier from a request into a spreadsheet, then retypes it for approval. Diagram who enters it each time and who corrects mistakes. Removing one step sounds attractive, but a second entry may also be an independent verification. Find out why it exists before recommending automation."
       },
       {
+        "heading": "Look for a handoff that returns to its starting point",
+        "body": "A department sends a purchase request to finance. Finance returns it for a missing cost center, and the department resubmits the same request under a new number. A report may count two purchases and miss the rework. Trace the original request through both numbers before calculating volume."
+      },
+      {
+        "heading": "Write a rule the team can accept or reject",
+        "body": "Propose that a returned request keeps its original identifier and gains a revision number. Ask whether a change in supplier or amount requires fresh approval. Test an unchanged resubmission, an increased amount and a cancelled request. Put the expected approver and final status beside each case. This turns operational experience into a reviewable requirement."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Mark where information gets retyped. Write a requirement that removes one duplicate entry and define a test for it."
       }
@@ -2665,7 +3065,7 @@ export const articles: Article[] = [
       "systems-analyst"
     ],
     "relatedSkillSlugs": [],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-business-analyst",
       "how-to-become-a-systems-analyst"
@@ -2691,8 +3091,8 @@ export const articles: Article[] = [
     "id": "art-transition-graphic-designer-to-product-designer",
     "slug": "graphic-designer-to-product-designer",
     "title": "From graphic design to product design with a signup flow",
-    "summary": "A static layout can show a strong visual hierarchy and still leave people uncertain after pressing Submit.",
-    "readTime": "1 min read",
+    "summary": "Expand a graphic design portfolio into a product design case study with signup errors and delayed verification messages.",
+    "readTime": "2 min read",
     "category": "Career changes",
     "tags": [
       "Career Transition",
@@ -2711,6 +3111,14 @@ export const articles: Article[] = [
         "body": "A static layout can show a strong visual hierarchy and still leave people uncertain after pressing Submit. Extend one form into a sequence showing editing, submission in progress, rejection and success. Make the button communicate when an action is already underway and keep valid entries after an error."
       },
       {
+        "heading": "Extend one attractive screen into a complete journey",
+        "body": "A signup design looks polished with a short name and a valid email. Now draw the same form with a long name, an already registered address, a slow connection and a verification message that never arrives. Decide which fields remain editable and what the person can do without starting again."
+      },
+      {
+        "heading": "Critique the sequence rather than a single frame",
+        "body": "Hand a volunteer the prototype at the moment the confirmation email is delayed. Ask what they think has been saved and what they would do next. If they begin the entire signup again, make the pending state and next action clearer. Include the revised sequence in the case study alongside the visual design choices."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Prototype a failed submission and recovery. Check that a keyboard user can find and correct the problem."
       }
@@ -2721,7 +3129,7 @@ export const articles: Article[] = [
     "relatedSkillSlugs": [
       "figma"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-product-designer",
       "how-to-learn-figma"
@@ -2747,8 +3155,8 @@ export const articles: Article[] = [
     "id": "art-transition-it-support-to-cloud-engineer",
     "slug": "it-support-to-cloud-engineer",
     "title": "From IT support to cloud engineering with a service map",
-    "summary": "A gallery loads its homepage but shows no new uploads. That observation narrows the problem.",
-    "readTime": "1 min read",
+    "summary": "Use IT support experience to map an expense upload service and isolate what happens after an attachment goes missing.",
+    "readTime": "2 min read",
     "category": "Career changes",
     "tags": [
       "Career Transition",
@@ -2767,6 +3175,14 @@ export const articles: Article[] = [
         "body": "A gallery loads its homepage but shows no new uploads. That observation narrows the problem. Cached content can still work when the upload service is unavailable. Sketch the read and write paths separately. Label the point where the service confirms an object was stored and where the gallery refreshes its list."
       },
       {
+        "heading": "Trace a support symptom into a service map",
+        "body": "Employees can open an expense form and save text, but receipt uploads remain pending. Draw the browser, application, metadata store, upload destination and background processor. Mark the last point where success is confirmed. A saved expense record proves very little about whether the attachment reached its destination."
+      },
+      {
+        "heading": "Practice a handoff to the service owner",
+        "body": "Use a test receipt and record the time, file size, visible status and whether a later refresh changes the outcome. Compare a small and a large file. Avoid including real financial documents. Ask which component records completion and how a delayed job is distinguished from a failed upload. Add that answer to the diagram for the next support shift."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Sketch the checks you would make if a service stopped responding. Identify which logs could confirm each hypothesis."
       }
@@ -2777,7 +3193,7 @@ export const articles: Article[] = [
     "relatedSkillSlugs": [
       "cloud-computing"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-cloud-engineer",
       "how-to-learn-cloud-computing"
@@ -2803,8 +3219,8 @@ export const articles: Article[] = [
     "id": "art-transition-sysadmin-to-devops-engineer",
     "slug": "sysadmin-to-devops-engineer",
     "title": "Moving from systems administration to DevOps",
-    "summary": "A manual setup checklist might say “add the application directory and write the configuration.” A repeatable version first describes the desired state.",
-    "readTime": "1 min read",
+    "summary": "Move from systems administration toward DevOps by turning a manual setup task into repeatable, reviewable automation.",
+    "readTime": "2 min read",
     "category": "Career changes",
     "tags": [
       "Career Transition",
@@ -2824,6 +3240,14 @@ export const articles: Article[] = [
         "body": "A manual setup checklist might say “add the application directory and write the configuration.” A repeatable version first describes the desired state. On a clean practice machine the directory should appear. On an already configured machine it should remain unchanged. Save a report of what the automation changed each time."
       },
       {
+        "heading": "Choose a manual task with a clear final state",
+        "body": "A systems administrator configures the same log directory on each new service instance. Define the expected location, owner and retention settings. In a disposable environment, compare a new instance, one already configured and one with a different approved setting. Agree on which settings the automation owns before replacing them."
+      },
+      {
+        "heading": "Run the change twice",
+        "body": "The first run should create missing configuration. A second run with identical input should leave the working state intact. Simulate an interrupted first run and check whether repeating it repairs the partial state. Record what a reviewer sees before applying the change and how the previous configuration can be restored if the application stops writing logs."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Automate a small local configuration and run it twice. The second run should leave the already-correct state unchanged."
       }
@@ -2834,7 +3258,7 @@ export const articles: Article[] = [
     "relatedSkillSlugs": [
       "docker"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-devops-engineer",
       "how-to-learn-docker"
@@ -2860,8 +3284,8 @@ export const articles: Article[] = [
     "id": "art-transition-excel-analyst-to-data-analyst",
     "slug": "excel-analyst-to-data-analyst",
     "title": "Moving from Excel to SQL with a monthly sales report",
-    "summary": "Start with January orders for two regions. Include a blank region and an order at midnight on February 1.",
-    "readTime": "1 min read",
+    "summary": "Move an Excel monthly sales report into SQL and reconcile differences caused by filters, time zones and date boundaries.",
+    "readTime": "2 min read",
     "category": "Career changes",
     "tags": [
       "Career Transition",
@@ -2881,6 +3305,14 @@ export const articles: Article[] = [
         "body": "Start with January orders for two regions. Include a blank region and an order at midnight on February 1. Apply a date range that includes January 1 and stops before February 1. Compare row counts before amounts. A total can match by accident if missing and duplicate records cancel each other out."
       },
       {
+        "heading": "Translate the pivot table one decision at a time",
+        "body": "A workbook groups sales by month and branch. Before writing SQL, identify the source range, the value being summed and every active filter. A pivot that excludes cancelled orders cannot be compared directly with a query over all rows. Keep the year in the grouping key so January from different years stays separate."
+      },
+      {
+        "heading": "Reconcile a month boundary",
+        "body": "Create one sale late on January 31, one at the start of February and one January cancellation. Apply the same time zone and inclusion rule to both reports. Compare January by branch and then compare the grand total. A matching grand total can hide a transaction assigned to the wrong month."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Compare both outputs using the same filters. Investigate whether blank regions or duplicate rows explain any difference."
       }
@@ -2890,7 +3322,7 @@ export const articles: Article[] = [
       "excel",
       "sql"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-excel",
       "how-to-learn-sql"
@@ -2916,8 +3348,8 @@ export const articles: Article[] = [
     "id": "art-interview-frontend-system-design",
     "slug": "frontend-system-design-interview",
     "title": "Frontend system design interview for live search",
-    "summary": "A request for “ca” leaves before a request for “cat” but arrives afterward.",
-    "readTime": "1 min read",
+    "summary": "Practice a frontend system design interview with delayed search responses, cleared inputs and accessible result updates.",
+    "readTime": "2 min read",
     "category": "Interview practice",
     "tags": [
       "Interview Prep",
@@ -2936,6 +3368,14 @@ export const articles: Article[] = [
         "body": "A request for “ca” leaves before a request for “cat” but arrives afterward. Give each request a sequence number and apply a result only if it belongs to the latest search. Debouncing can reduce traffic while typing, yet two requests can still finish out of order. The two techniques solve different problems."
       },
       {
+        "heading": "Draw the screen after each keystroke",
+        "body": "At 0 milliseconds a student types “ca.” At 80 milliseconds they type “cat.” At 100 milliseconds they clear the field. A delayed search for “ca” finishes at 400 milliseconds. Ask the interviewer whether an empty field should show recent searches or a blank list. Whatever the answer, the delayed response should not repopulate the cleared field."
+      },
+      {
+        "heading": "Distinguish fewer requests from correct results",
+        "body": "Waiting briefly before sending a request can reduce traffic. It cannot guarantee that an earlier request finishes first. Associate each accepted response with the current query and filters. Invalidate outstanding work when the input is cleared. Include keyboard focus and the announcement of the final result count in your design."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Sketch loading, empty and failure states. Explain how a request identifier lets the interface ignore stale responses."
       }
@@ -2946,7 +3386,7 @@ export const articles: Article[] = [
     "relatedSkillSlugs": [
       "javascript"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-frontend-developer",
       "how-to-learn-javascript"
@@ -2962,7 +3402,7 @@ export const articles: Article[] = [
       "full-stack-vs-specialized-developer",
       "frontend-developer-vs-backend-developer"
     ],
-    "reference": "https://careerservices.fas.harvard.edu/channels/prepare-for-an-interview/",
+    "reference": "https://www.w3.org/WAI/tutorials/forms/",
     "checkpoint": {
       "question": "The request for “cat” succeeds, then an older request for “ca” fails. Should the page show the old error?",
       "answer": "Ignore the older error as well as older successes. Compare the request identifier before updating results, error messages or loading state. Otherwise stale responses can still interfere with the active search."
@@ -2972,8 +3412,8 @@ export const articles: Article[] = [
     "id": "art-interview-backend-system-design",
     "slug": "backend-system-design-interview",
     "title": "Backend system design interview for duplicate orders",
-    "summary": "A client sends a checkout request and the database commits an order. The connection drops before confirmation arrives.",
-    "readTime": "1 min read",
+    "summary": "Practice backend interview questions about duplicate orders, retry identifiers and a crash after a provider accepts payment.",
+    "readTime": "2 min read",
     "category": "Interview practice",
     "tags": [
       "Interview Prep",
@@ -2992,6 +3432,14 @@ export const articles: Article[] = [
         "body": "A client sends a checkout request and the database commits an order. The connection drops before confirmation arrives. If a second request has no shared identifier, the service cannot distinguish a retry from a deliberate second purchase. Store a request key scoped to the customer and operation together with the resulting order."
       },
       {
+        "heading": "Explain the difference between a cart and an attempt",
+        "body": "A customer orders the same coffee twice on successive mornings. A rule that rejects every identical basket would lose the second sale. Give each intentional checkout a fresh attempt ID and reuse that ID only when retrying the same checkout. Scope it to the customer and compare the submitted details."
+      },
+      {
+        "heading": "Walk through a crash after payment",
+        "body": "The payment provider accepts the request and the order service stops before storing the outcome. On recovery, an empty local result cannot establish that no payment occurred. Explain how the service checks the provider’s record using a stable reference and how it handles an unresolved status. Keep the order pending until the outcome can be reconciled."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Draw an order record with a unique request key. Explain how a repeated request retrieves the original result."
       }
@@ -3001,7 +3449,7 @@ export const articles: Article[] = [
       "database-administrator"
     ],
     "relatedSkillSlugs": [],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-backend-developer",
       "how-to-become-a-database-administrator"
@@ -3017,7 +3465,7 @@ export const articles: Article[] = [
       "system-design-interview-prep-guide",
       "frontend-developer-vs-backend-developer"
     ],
-    "reference": "https://careerservices.fas.harvard.edu/channels/prepare-for-an-interview/",
+    "reference": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
     "checkpoint": {
       "question": "A checkout key is reused with a different basket. Should the service return the earlier order?",
       "answer": "Detect the mismatch and ask for a fresh request rather than silently applying the old outcome. Store enough information to distinguish a genuine retry from a new purchase and document how long keys remain valid."
@@ -3027,8 +3475,8 @@ export const articles: Article[] = [
     "id": "art-interview-sql-questions",
     "slug": "sql-interview-questions-and-answers",
     "title": "SQL interview practice for customers with zero orders",
-    "summary": "Practice a common SQL interview question with a left join, a worked example and a follow-up about customers with only unpaid orders.",
-    "readTime": "1 min read",
+    "summary": "Solve a SQL interview problem about customers with zero paid orders using a left join, null handling and a counterexample.",
+    "readTime": "2 min read",
     "category": "Interview practice",
     "tags": [
       "Interview Prep",
@@ -3047,6 +3495,14 @@ export const articles: Article[] = [
         "body": "Imagine customers A and B. Customer A placed orders 10 and 11. Customer B placed none. A left join produces two rows for A and a third row where B’s order fields are NULL. COUNT of the order identifier returns zero for B because that field is absent, while the result row itself still exists."
       },
       {
+        "heading": "Construct a fourth row that breaks the answer",
+        "body": "Start with customers A, B and C. A placed two paid orders, B placed one cancelled order and C placed none. A question about customers with zero orders returns only C. A question about customers with zero paid orders returns B and C. Now add a pending order for C. The first answer becomes empty while the second stays unchanged."
+      },
+      {
+        "heading": "Explain the null case aloud",
+        "body": "In a left join restricted to paid orders, a customer with no qualifying purchase still contributes one output row. Counting all rows produces a misleading one. Count a non-null order identifier instead. A second valid approach asks whether a qualifying order exists and keeps customers for whom it does not. Explain which approach you prefer if the interviewer also requests counts."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Try SELECT c.id, COUNT(o.id) FROM customers c LEFT JOIN orders o ON o.customer_id = c.id GROUP BY c.id. Explain why COUNT(*) would count an unmatched row."
       }
@@ -3057,7 +3513,7 @@ export const articles: Article[] = [
     "relatedSkillSlugs": [
       "sql"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-sql",
       "how-to-become-a-data-analyst"
@@ -3083,8 +3539,8 @@ export const articles: Article[] = [
     "id": "art-interview-data-science-coding",
     "slug": "data-science-coding-interview",
     "title": "Data science coding interview on subscription cancellations",
-    "summary": "At midnight on March 1 you want to predict cancellations during March. February usage is a plausible input if the logs are already available.",
-    "readTime": "1 min read",
+    "summary": "Prepare for a data science interview by defining a cancellation label, avoiding future information and calculating precision.",
+    "readTime": "2 min read",
     "category": "Interview practice",
     "tags": [
       "Interview Prep",
@@ -3103,6 +3559,14 @@ export const articles: Article[] = [
         "body": "At midnight on March 1 you want to predict cancellations during March. February usage is a plausible input if the logs are already available. A refund issued during March is not. The difficult case is a February summary prepared on March 3. Its label sounds historical but the value was unavailable when the prediction was needed."
       },
       {
+        "heading": "Set the prediction clock before choosing columns",
+        "body": "A subscription team wants to identify users likely to cancel in the next 30 days. Choose a date when the retention team could act. At that date, keep only active subscribers. Build features from earlier activity and define the label from the following 30 days. A cancellation confirmation email sent during that future window would reveal the answer."
+      },
+      {
+        "heading": "Evaluate the list the team can contact",
+        "body": "Suppose the team can contact 100 subscribers and 25 of the top 100 later cancel. Precision at that cutoff is 25%. Compare it with the cancellation rate among eligible subscribers and inspect a later time period. Predicting cancellation still leaves a second question about whether a particular intervention prevents it."
+      },
+      {
         "heading": "Try it yourself",
         "body": "List three valid features, a simple baseline and an evaluation split that reflects future use."
       }
@@ -3113,7 +3577,7 @@ export const articles: Article[] = [
     "relatedSkillSlugs": [
       "machine-learning"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-data-scientist",
       "how-to-learn-machine-learning"
@@ -3129,7 +3593,7 @@ export const articles: Article[] = [
       "data-analyst-vs-data-scientist",
       "sql-interview-questions-and-answers"
     ],
-    "reference": "https://careerservices.fas.harvard.edu/channels/prepare-for-an-interview/",
+    "reference": "https://developers.google.com/machine-learning/crash-course",
     "checkpoint": {
       "question": "A model correctly identifies 8 of 10 cancellations but flags 40 users. What are recall and precision?",
       "answer": "Recall is 8 divided by 10, or 80%. Precision is 8 divided by 40, or 20%. Explain whether the team can review forty alerts and what a missed cancellation costs before recommending a threshold."
@@ -3139,8 +3603,8 @@ export const articles: Article[] = [
     "id": "art-interview-devops-kubernetes",
     "slug": "devops-kubernetes-scenario-interview",
     "title": "Kubernetes interview practice for a stalled rollout",
-    "summary": "A new pod is running. Its readiness check is failing. What if the pod is ready but still receives no traffic?",
-    "readTime": "1 min read",
+    "summary": "Explain a stalled Kubernetes rollout in an interview by distinguishing scheduling limits, startup delays and readiness failures.",
+    "readTime": "2 min read",
     "category": "Interview practice",
     "tags": [
       "Interview Prep",
@@ -3159,6 +3623,14 @@ export const articles: Article[] = [
         "body": "A new pod is running. Its readiness check is failing. The Service continues to send normal traffic to older ready replicas. These observations can all be true. Starting a process says little about whether it can serve requests. Compare the expected readiness behavior with the application’s actual startup sequence."
       },
       {
+        "heading": "Distinguish a scheduling problem from a readiness problem",
+        "body": "The interviewer says three replacement instances were requested and none is ready. Ask how many were scheduled, how many started and whether any served a request. A workload waiting for capacity has a different next decision from a running application that has not finished loading its configuration."
+      },
+      {
+        "heading": "Protect a working version during diagnosis",
+        "body": "Sketch the desired number of replicas, the currently available old replicas and the permitted temporary increase. If a new instance cannot fit and the rollout cannot remove an old one, explain the capacity conflict. If the instance is running, compare its readiness requirement with its actual startup behavior. State when you would pause the release and who authorizes recovery."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Sketch the relationship between a Service, its selectors and ready endpoints. Describe which observation would change your diagnosis."
       }
@@ -3169,7 +3641,7 @@ export const articles: Article[] = [
     "relatedSkillSlugs": [
       "kubernetes"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-kubernetes",
       "how-to-become-a-devops-engineer"
@@ -3185,7 +3657,7 @@ export const articles: Article[] = [
       "sre-vs-devops",
       "solutions-architect-vs-devops-engineer"
     ],
-    "reference": "https://careerservices.fas.harvard.edu/channels/prepare-for-an-interview/",
+    "reference": "https://kubernetes.io/docs/concepts/services-networking/service/",
     "checkpoint": {
       "question": "The pod labels match but the application listens on a different port. Would changing the selector help?",
       "answer": "The selector already identifies the intended pods. Compare the target port in the Service with the application listener and test the documented path in a practice environment. Changing labels would introduce a second variable."
@@ -3195,8 +3667,8 @@ export const articles: Article[] = [
     "id": "art-interview-cybersecurity-incident-response",
     "slug": "cybersecurity-incident-response-interview",
     "title": "Incident response interview for a missing managed laptop",
-    "summary": "A staff member reports a missing device at noon and remembers using it at 10 am. These are different times with different confidence levels.",
-    "readTime": "1 min read",
+    "summary": "Practice an incident response interview for a missing managed laptop using a timeline, ownership and confirmed outcomes.",
+    "readTime": "2 min read",
     "category": "Interview practice",
     "tags": [
       "Interview Prep",
@@ -3215,6 +3687,14 @@ export const articles: Article[] = [
         "body": "A staff member reports a missing device at noon and remembers using it at 10 am. These are different times with different confidence levels. Record the report time, last known use and last management check separately. Follow the organization’s escalation procedure and identify who is authorized to take protective action."
       },
       {
+        "heading": "Begin with the last confirmed observation",
+        "body": "In a fictional interview, an employee reports a missing managed laptop at noon. They last remember using it at 09:00. Record those as separate times. Ask the authorized asset team to confirm the equipment identifier and management status. Keep the distinction between a missing device and confirmed data exposure clear in the incident notes."
+      },
+      {
+        "heading": "Explain how decisions are recorded",
+        "body": "Name the person responsible for coordinating the response under the organization’s procedure. Record who approved each protective action, when it was requested and whether completion was confirmed. An offline device may leave a request pending. If the laptop is later found, follow the approved return process and document the remaining review before restoring ordinary use."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Draft a status update that identifies the affected device, responsible team and next review time. Avoid exposing personal data."
       }
@@ -3225,7 +3705,7 @@ export const articles: Article[] = [
     "relatedSkillSlugs": [
       "communication"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-cybersecurity-analyst",
       "how-to-learn-communication"
@@ -3241,7 +3721,7 @@ export const articles: Article[] = [
       "negotiating-your-first-tech-salary",
       "how-to-cold-email-recruiters-effectively"
     ],
-    "reference": "https://careerservices.fas.harvard.edu/channels/prepare-for-an-interview/",
+    "reference": "https://www.nist.gov/cyberframework",
     "checkpoint": {
       "question": "The management console last heard from a laptop at 9 am. Was it stolen at that time?",
       "answer": "The check-in only establishes the time of the last recorded contact. Record later observations separately and escalate through the approved process. A lost connection does not establish the reason or time of loss."
@@ -3251,8 +3731,8 @@ export const articles: Article[] = [
     "id": "art-interview-cloud-engineer",
     "slug": "cloud-engineer-interview-prep",
     "title": "Cloud architecture interview for a zone outage",
-    "summary": "Two application replicas in separate zones help only if requests can reach a healthy replica and its dependencies.",
-    "readTime": "1 min read",
+    "summary": "Calculate cloud capacity after a zone outage and explain which operations can wait while a booking service recovers.",
+    "readTime": "2 min read",
     "category": "Interview practice",
     "tags": [
       "Interview Prep",
@@ -3271,6 +3751,14 @@ export const articles: Article[] = [
         "body": "Two application replicas in separate zones help only if requests can reach a healthy replica and its dependencies. Trace the user session, database and file storage. A session stored solely on the failed machine could still force a user to start over even when the next page loads successfully."
       },
       {
+        "heading": "Calculate the load after losing a zone",
+        "body": "A service receives 900 requests per second spread evenly across three zones. Each normally handles 300. If one becomes unavailable and traffic redistributes evenly, each survivor must take 450. A tested limit of 400 per zone leaves a combined shortfall of 100 requests per second even if routing works perfectly."
+      },
+      {
+        "heading": "Name the operation you can postpone",
+        "body": "A booking service might suspend recommendations while protecting confirmations. Explain whether both operations depend on the same database and whether it remains writable. Rehearse a recovery in which queued work returns alongside normal traffic. Restoring the third zone does not instantly eliminate the backlog, so define when deferred work can resume."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Draw a second-zone path and explain how to validate recovery. Include the cost of keeping redundant resources available."
       }
@@ -3280,7 +3768,7 @@ export const articles: Article[] = [
       "site-reliability-engineer"
     ],
     "relatedSkillSlugs": [],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-cloud-engineer",
       "how-to-become-an-sre"
@@ -3296,7 +3784,7 @@ export const articles: Article[] = [
       "it-support-to-cloud-engineer",
       "devops-engineer-vs-cloud-engineer"
     ],
-    "reference": "https://careerservices.fas.harvard.edu/channels/prepare-for-an-interview/",
+    "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
     "checkpoint": {
       "question": "A service normally uses 70% of each of two identical zones. Can one remaining zone handle the same load?",
       "answer": "Under a simple linear model the full demand is 140% of one zone’s capacity. You need spare capacity, a scaling plan or a way to shed lower-priority work. Validate the assumptions with safe capacity tests."
@@ -3306,8 +3794,8 @@ export const articles: Article[] = [
     "id": "art-interview-business-analyst",
     "slug": "business-analyst-interview-prep",
     "title": "Business analyst interview on a slow report",
-    "summary": "An administrator says a report takes too long. Ask whether the delay occurs before the first row appears or while downloading the full file.",
-    "readTime": "1 min read",
+    "summary": "Handle a business analyst interview about a slow report by separating data freshness from filter response time.",
+    "readTime": "2 min read",
     "category": "Interview practice",
     "tags": [
       "Interview Prep",
@@ -3326,6 +3814,14 @@ export const articles: Article[] = [
         "body": "An administrator says a report takes too long. Ask whether the delay occurs before the first row appears or while downloading the full file. A useful practice requirement might specify a preview within three seconds for 1,000 sample records on a named test environment. Confirm which columns must be visible before calling the preview usable."
       },
       {
+        "heading": "Ask what “slow” means to the person waiting",
+        "body": "A manager says the daily sales report is slow. It opens in two seconds, but yesterday’s figures arrive after the morning meeting. Another user waits 40 seconds to change a branch filter on the same report. These are separate problems involving data freshness and interaction time."
+      },
+      {
+        "heading": "Turn the complaint into two acceptance cases",
+        "body": "For the meeting, agree on the latest acceptable data cutoff, delivery time and time zone. For the filter, choose a representative dataset and a target response time across repeated attempts. Ask the sponsor which delay causes a missed decision. If the morning data arrives late, a faster chart alone cannot fix the business problem."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Write an acceptance criterion with a sample dataset, target time and test conditions. Ask the stakeholder to confirm it."
       }
@@ -3336,7 +3832,7 @@ export const articles: Article[] = [
     "relatedSkillSlugs": [
       "project-management"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-business-analyst",
       "how-to-learn-project-management"
@@ -3352,7 +3848,7 @@ export const articles: Article[] = [
       "freelancing-as-a-new-developer",
       "systems-analyst-vs-business-analyst"
     ],
-    "reference": "https://careerservices.fas.harvard.edu/channels/prepare-for-an-interview/",
+    "reference": "https://www.atlassian.com/agile/project-management",
     "checkpoint": {
       "question": "A preview meets the speed target with ten records but fails with a thousand. Does it pass?",
       "answer": "Use the agreed dataset and environment. If the requirement specifies a thousand records, the smaller test only demonstrates basic functionality. Record both measurements and the point at which performance changes."
@@ -3362,8 +3858,8 @@ export const articles: Article[] = [
     "id": "art-interview-ux-ui-design",
     "slug": "ux-ui-design-interview-prep",
     "title": "UX interview practice for a portfolio critique",
-    "summary": "Imagine your first registration screen hid timetable clashes until the last step. A second version marked conflicts on the course list.",
-    "readTime": "1 min read",
+    "summary": "Prepare a UX portfolio critique around a room finder, an observed problem and a tradeoff in how rooms are grouped.",
+    "readTime": "2 min read",
     "category": "Interview practice",
     "tags": [
       "Interview Prep",
@@ -3382,6 +3878,14 @@ export const articles: Article[] = [
         "body": "Imagine your first registration screen hid timetable clashes until the last step. A second version marked conflicts on the course list. Show what a student had to remember in each version and what extra visual clutter the second introduced. Name the observation that made you accept that tradeoff."
       },
       {
+        "heading": "Start the critique with the task you observed",
+        "body": "Instead of asking an interviewer whether a dashboard looks good, explain that a coordinator must identify the next free room before a class starts. Show the original screen and ask where they would look first. Then describe the evidence that led you to group rooms by availability rather than by building."
+      },
+      {
+        "heading": "Defend a choice without ignoring its cost",
+        "body": "Availability grouping helps someone who can use any room. Someone carrying equipment may need the closest building first. Sketch a location filter and explain how you would test both tasks. Distinguish changes observed in a trial from changes you only propose. If no participants have tested the second design, say so directly."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Walk through the revised screen as a new user. Distinguish measured outcomes from expected improvements."
       }
@@ -3392,7 +3896,7 @@ export const articles: Article[] = [
     "relatedSkillSlugs": [
       "ux-ui-design"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-ux-designer",
       "how-to-learn-ux-ui-design"
@@ -3408,7 +3912,7 @@ export const articles: Article[] = [
       "ux-designer-vs-product-designer",
       "high-paying-tech-careers-without-coding"
     ],
-    "reference": "https://careerservices.fas.harvard.edu/channels/prepare-for-an-interview/",
+    "reference": "https://www.w3.org/WAI/test-evaluate/involving-users/",
     "checkpoint": {
       "question": "A redesigned warning is clearer but pushes the registration button below the first screen. What needs testing?",
       "answer": "Observe whether people notice the warning and can still find the next action at phone size and enlarged text. A successful design needs both outcomes. Include the tradeoff when presenting the alternative."
@@ -3418,8 +3922,8 @@ export const articles: Article[] = [
     "id": "art-interview-technical-writer",
     "slug": "technical-writer-interview-prep",
     "title": "Technical writing interview with an API example",
-    "summary": "A fictional endpoint returns ten books and a next-page cursor. Many samples stop after displaying the first response.",
-    "readTime": "1 min read",
+    "summary": "Practice a technical writing interview by documenting a paginated API request, an expired token and a clear stopping rule.",
+    "readTime": "2 min read",
     "category": "Interview practice",
     "tags": [
       "Interview Prep",
@@ -3438,6 +3942,14 @@ export const articles: Article[] = [
         "body": "A fictional endpoint returns ten books and a next-page cursor. Many samples stop after displaying the first response. A reader building an import needs to know which response field to copy, whether the cursor is opaque and how the final page is identified. Show a second call with a sample cursor and a response where the cursor is absent."
       },
       {
+        "heading": "Read the example from a new developer’s perspective",
+        "body": "An invented endpoint returns a list of books in pages of ten. The draft shows one successful request and a response containing a next-page token. Ask where the base address comes from, which fields are required and how a reader knows they have reached the last page. Make the example small enough to inspect without scrolling through ten full records."
+      },
+      {
+        "heading": "Show the failure you expect most often",
+        "body": "A reader might reuse an expired page token. Explain what the documented error means and whether the reader should restart the listing. For an interview exercise, label invented behavior as an assumption and ask the API owner to confirm it. Test the instructions with a second reader before calling the example complete."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Give a reader the draft and ask them to describe how to request page two. Revise any ambiguous parameter names."
       }
@@ -3448,7 +3960,7 @@ export const articles: Article[] = [
     "relatedSkillSlugs": [
       "markdown"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-technical-writer",
       "how-to-learn-markdown"
@@ -3464,7 +3976,7 @@ export const articles: Article[] = [
       "github-profile-optimization-guide",
       "how-to-write-a-technical-resume"
     ],
-    "reference": "https://careerservices.fas.harvard.edu/channels/prepare-for-an-interview/",
+    "reference": "https://developers.google.com/tech-writing",
     "checkpoint": {
       "question": "A page returns fewer books than requested but still includes a cursor. Should a client stop?",
       "answer": "Follow the documented pagination contract. In this example, a cursor means another request is available even when the current page is short. Include this example to prevent readers from guessing the stopping rule."
@@ -3474,8 +3986,8 @@ export const articles: Article[] = [
     "id": "art-sre-vs-devops",
     "slug": "sre-vs-devops",
     "title": "SRE vs DevOps in a release that increases errors",
-    "summary": "A deployment completed in four minutes with no failed automation steps. Then lesson requests started timing out.",
-    "readTime": "1 min read",
+    "summary": "Compare SRE and DevOps responsibilities with a release where the combined error rate hides failures in the new version.",
+    "readTime": "2 min read",
     "category": "Career Comparisons",
     "tags": [
       "SRE",
@@ -3494,6 +4006,14 @@ export const articles: Article[] = [
         "body": "A deployment completed in four minutes with no failed automation steps. Then lesson requests started timing out. A delivery review might add staged rollout checks. A reliability review might ask how the new failures affect the service objective and how quickly they consume the remaining error allowance. One team can own both responsibilities."
       },
       {
+        "heading": "A small percentage can hide a serious release problem",
+        "body": "A team sends 5% of traffic to a new version. Its error rate is 8%, while the previous version stays at 0.2%. Across all requests the blended rate is 0.59%. A dashboard showing only the combined figure can understate what users of the new version experience."
+      },
+      {
+        "heading": "Trace the release decision",
+        "body": "An SRE can compare the added failures with the reliability objective and identify the affected journey. A DevOps engineer can examine how the deployment selects traffic and whether the previous version can be restored reliably. Both need the per-version data. After reversing the change, check that traffic moved back and that failed requests did not leave unfinished work."
+      },
+      {
         "heading": "Try it yourself",
         "body": "For a release that increases errors, sketch a delivery check and a reliability threshold that would pause the rollout."
       }
@@ -3503,7 +4023,7 @@ export const articles: Article[] = [
       "devops-engineer"
     ],
     "relatedSkillSlugs": [],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-an-sre",
       "how-to-become-a-devops-engineer"
@@ -3529,8 +4049,8 @@ export const articles: Article[] = [
     "id": "art-data-engineer-vs-dba",
     "slug": "data-engineer-vs-dba",
     "title": "Data engineer vs database administrator when reports run late",
-    "summary": "A sales dashboard misses its morning deadline. The import usually ends at 7 am and the report takes five minutes.",
-    "readTime": "1 min read",
+    "summary": "Compare data engineering and database administration by tracing late exports, report timing and overlapping database work.",
+    "readTime": "2 min read",
     "category": "Career Comparisons",
     "tags": [
       "Data Engineering",
@@ -3549,6 +4069,14 @@ export const articles: Article[] = [
         "body": "A sales dashboard misses its morning deadline. The import usually ends at 7 am and the report takes five minutes. Today the import ended at 7.40 and the report still took five minutes. The timeline points toward upstream delivery or transformation. A normal import followed by a forty-minute query suggests a different investigation."
       },
       {
+        "heading": "Find the first point where the report became late",
+        "body": "The dashboard refreshed at 09:15 instead of 08:00. The source export arrived at 07:50 instead of 06:30, while the transformation took its usual 30 minutes. A database query that normally takes five minutes now takes six. Improving that minute cannot recover the full delay. Draw a timeline that includes waiting between tasks."
+      },
+      {
+        "heading": "Divide the investigation without losing the timeline",
+        "body": "A data engineer can trace source arrival, dependencies and retries. A database administrator can compare execution plans, concurrent work and resource pressure during the reporting window. Ask whether a late import now overlaps another scheduled job. Compare a normal day and a delayed day before assigning the whole incident to one component."
+      },
+      {
         "heading": "Try it yourself",
         "body": "A daily report is late. Identify how you would distinguish a delayed import from a slow query."
       }
@@ -3558,7 +4086,7 @@ export const articles: Article[] = [
       "database-administrator"
     ],
     "relatedSkillSlugs": [],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-data-engineer",
       "how-to-become-a-database-administrator"
@@ -3574,7 +4102,7 @@ export const articles: Article[] = [
       "software-engineer-vs-data-engineer",
       "backend-system-design-interview"
     ],
-    "reference": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+    "reference": "https://www.postgresql.org/docs/current/backup.html",
     "checkpoint": {
       "question": "The import finishes on time but now loads ten times as many records. Which team should investigate?",
       "answer": "Start jointly. Check whether the larger volume is legitimate, then compare query plans and processing time. An unexpected duplicate batch and a genuine increase in demand call for different fixes."
@@ -3584,8 +4112,8 @@ export const articles: Article[] = [
     "id": "art-ai-engineer-vs-ml-engineer",
     "slug": "ai-engineer-vs-ml-engineer",
     "title": "AI engineer vs ML engineer for support ticket routing",
-    "summary": "An AI application engineer might improve instructions and how a model receives product context.",
-    "readTime": "1 min read",
+    "summary": "Compare AI and ML engineering with a ticket routing exercise covering mixed issues, classification and summary accuracy.",
+    "readTime": "2 min read",
     "category": "Career Comparisons",
     "tags": [
       "AI Engineer",
@@ -3604,6 +4132,14 @@ export const articles: Article[] = [
         "body": "An AI application engineer might improve instructions and how a model receives product context. An ML engineer might examine label quality, training coverage and class balance. Both need a stable test set. Include ambiguous tickets and examples that should go to a human instead of forcing every request into a department."
       },
       {
+        "heading": "Decide whether a ticket needs one label or an explanation",
+        "body": "A ticket says, “My invoice is wrong and I cannot open the billing page.” A classifier trained to select one team may choose billing while missing the access issue. An AI application could draft a summary for the reviewer, but it still needs a rule for handling multiple destinations and uncertain claims."
+      },
+      {
+        "heading": "Build an evaluation set around disagreements",
+        "body": "Include simple requests, mixed issues, vague messages and tickets that should go to a person. An ML engineer might inspect per-category errors and confidence thresholds. An AI engineer might check whether the generated summary preserved both issues and cited only available information. Measure incorrect automatic routing separately from useful drafts a reviewer chose to accept."
+      },
+      {
         "heading": "Try it yourself",
         "body": "Use fictional tickets to define expected labels. Compare the effort of improving the application instructions with collecting better training examples."
       }
@@ -3613,7 +4149,7 @@ export const articles: Article[] = [
       "machine-learning-engineer"
     ],
     "relatedSkillSlugs": [],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-an-ai-engineer",
       "how-to-become-a-machine-learning-engineer"

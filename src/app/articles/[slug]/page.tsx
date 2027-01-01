@@ -1,3 +1,5 @@
+import {lessonDetails} from "@/config/editorial";
+import {LessonAd} from "@/components/Preferences";
 import {ReadingLinks} from '@/components/ReadingLinks';
 import {CheckAnswer,ProgressLine} from '@/components/Reader';
 import { notFound } from 'next/navigation';
@@ -42,6 +44,7 @@ export async function generateMetadata({ params }: PageProps) {
       description: article.summary,
       url: canonicalUrl,
       type: 'article',
+      section:article.category,
       publishedTime: article.publishedAt,
     },
     twitter: {
@@ -80,6 +83,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
+    ...lessonDetails(article,canonicalUrl),
     image:[image],
     inLanguage:'en',
     url:canonicalUrl,
@@ -95,10 +99,6 @@ export default async function ArticleDetailPage({ params }: PageProps) {
     publisher: {
       '@type': 'Organization',
       name: 'CareerVector',
-    },
-    mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': canonicalUrl,
     },
   };
 
@@ -265,6 +265,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
         )}
       </div>
 
+      <LessonAd kind="articles" key={"ad-"+article.slug}/>
       <CheckAnswer key={article.slug} item={article.checkpoint}/>
       <ReadingLinks item={article} kind="articles"/>
       {relatedSkills.length > 0 && (

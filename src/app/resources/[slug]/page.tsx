@@ -1,3 +1,4 @@
+import {referral} from "@/config/referrals";
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { resources } from '@/data/resources';
@@ -53,6 +54,7 @@ export default async function ResourceDetailPage({ params }: PageProps) {
     notFound();
   }
 
+  const affiliate = referral(resource.slug, resource.url);
   const skillObjects = resource.skillSlugs
     .map((slug) => getSkillBySlug(slug))
     .filter(Boolean);
@@ -141,10 +143,11 @@ export default async function ResourceDetailPage({ params }: PageProps) {
           </p>
 
           <div className="pt-4">
+            {affiliate && <p className="text-sm text-slate-300 mb-3">Affiliate link. CareerVector may earn a commission if you purchase through this link.</p>}
             <a
-              href={resource.url}
+              href={affiliate || resource.url}
               target="_blank"
-              rel="noopener noreferrer"
+              rel={affiliate ? "sponsored noopener noreferrer" : "noopener noreferrer"}
               className="inline-flex items-center justify-center px-8 py-4 rounded-2xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-extrabold shadow-glow transition-all transform hover:-translate-y-0.5"
             >
               Access Resource on {resource.provider} ↗

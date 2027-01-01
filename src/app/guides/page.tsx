@@ -1,3 +1,4 @@
+import {directory} from '@/config/editorial';
 import { guides } from '@/data/guides';
 import { Metadata } from 'next';
 import { GuidesClient } from './GuidesClient';
@@ -12,5 +13,6 @@ export const metadata: Metadata = {
 };
 
 export default function GuidesPage() {
-  return <GuidesClient guides={guides.map(g=>({...g,sections:[],faqs:[]}))} />;
+  const schema = directory("guides",String(metadata.title),guides);
+  return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,"\\u003c")}}/><GuidesClient guides={guides.map(g=>({...g,sections:[],faqs:[]}))} /></>;
 }

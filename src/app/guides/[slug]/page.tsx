@@ -1,6 +1,7 @@
+import {lessonDetails} from "@/config/editorial";
+import {LessonAd} from "@/components/Preferences";
 import {ReadingLinks} from '@/components/ReadingLinks';
 import {CheckAnswer,ProgressLine,Example} from '@/components/Reader';
-import {GuideAd} from '@/components/Preferences';
 import {LabVisual} from '@/components/LabVisual';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -44,6 +45,7 @@ export async function generateMetadata({ params }: PageProps) {
       description: guide.summary,
       url: canonicalUrl,
       type: 'article',
+      section:guide.category,
       publishedTime: guide.publishedAt,
     },
     twitter: {
@@ -80,6 +82,7 @@ export default async function GuideDetailPage({ params }: PageProps) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
+    ...lessonDetails(guide,canonicalUrl),
     image:[image],
     inLanguage:'en',
     url:canonicalUrl,
@@ -225,9 +228,9 @@ export default async function GuideDetailPage({ params }: PageProps) {
         ))}
       </div>
 
-      {['how-to-become-a-software-developer','how-to-learn-python','how-to-learn-sql'].includes(guide.slug) && <GuideAd/>}
 
       {!!guide.faqs?.length&&<section className="cv-panel space-y-4"><h2 className="font-bold text-xl">A closer look</h2>{guide.faqs.map(f=><details open key={f.question}><summary className="cursor-pointer text-sky-300">{f.question}</summary><p className="mt-2">{f.answer}</p></details>)}</section>}
+      <LessonAd kind="guides" key={"ad-"+guide.slug}/>
       <CheckAnswer key={guide.slug} item={guide.checkpoint}/>
       <ReadingLinks item={guide} kind="guides"/>
       {relatedSkills.length > 0 && (

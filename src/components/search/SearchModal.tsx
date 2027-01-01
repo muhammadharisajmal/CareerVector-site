@@ -5,7 +5,7 @@ import Link from "next/link";
 import { careers } from "@/data/careers";
 import { skills } from "@/data/skills";
 import { roadmaps } from "@/data/roadmaps";
-import { guides } from "@/data/guides";
+import { guides } from "@/data/guideIndex";
 import { articles } from "@/data/articleIndex";
 import { resources } from "@/data/resources";
 import { projects } from "@/data/projects";

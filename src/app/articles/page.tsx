@@ -1,3 +1,4 @@
+import {directory} from '@/config/editorial';
 import { articles } from '@/data/articles';
 import { Metadata } from 'next';
 import { ArticlesClient } from './ArticlesClient';
@@ -12,5 +13,6 @@ export const metadata: Metadata = {
 };
 
 export default function ArticlesPage() {
-  return <ArticlesClient articles={articles.map(a=>({...a,sections:[],faqs:[]}))} />;
+  const schema = directory("articles",String(metadata.title),articles);
+  return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,"\\u003c")}}/><ArticlesClient articles={articles.map(a=>({...a,sections:[],faqs:[]}))} /></>;
 }

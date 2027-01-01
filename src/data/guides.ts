@@ -5,8 +5,8 @@ export const guides: Guide[] = [
     "id": "g-become-software-developer",
     "slug": "how-to-become-a-software-developer",
     "title": "Software Developer guide · Designing a retry-safe library checkout",
-    "summary": "Build and test a Python library checkout rule that handles duplicate requests, unavailable copies and a second borrower.",
-    "readTime": "3 min read",
+    "summary": "Build a Python checkout function, test duplicate requests and handle a delayed return without losing the next borrower’s loan.",
+    "readTime": "5 min read",
     "category": "Career Guides",
     "tags": [
       "Software Engineering",
@@ -15,7 +15,7 @@ export const guides: Guide[] = [
       "Job Preparation"
     ],
     "publishedAt": "2026-01-15",
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "sections": [
       {
         "heading": "Workshop · A library with one copy",
@@ -52,6 +52,14 @@ export const guides: Guide[] = [
       {
         "heading": "Explain your decisions in an interview",
         "body": "Start with the repeated click rather than a list of technologies. Walk through the two possible borrowers, then show why keeping an identifier solved a problem a Boolean could not. If asked about scaling, identify the specific event that breaks the example. This demonstrates that you can connect a user experience to a data model and a test."
+      },
+      {
+        "heading": "When a return arrives twice",
+        "body": "At 09:00 Noor checks out copy B7. At noon she returns it. The desk loses the receipt, so the return waits in a retry queue. At 12:05 Noor borrows the same copy again. When the delayed return arrives at 12:06, both the borrower and the copy match. A function that checks only those fields will erase a legitimate loan."
+      },
+      {
+        "heading": "Give the two loans different numbers",
+        "body": "Label the morning loan 41 and the afternoon loan 42. Address the return to 41 and record its completion once. Repeat it after 42 opens. The receipt for 41 should remain available, the count of completed loans should stay at one and 42 should still appear on Noor’s account. These three checks catch different mistakes."
       },
       {
         "heading": "Where to start learning",
@@ -97,7 +105,7 @@ export const guides: Guide[] = [
     "id": "g-become-frontend-developer",
     "slug": "how-to-become-a-frontend-developer",
     "title": "Frontend Developer guide · Building a keyboard-friendly course search",
-    "summary": "A frontend developer controls the sequence of actions a person can take. Start by writing the field, a real button and a list in their natural reading order.",
+    "summary": "Practice frontend development with a course search that works by keyboard, keeps focus predictable and handles disappearing results.",
     "readTime": "2 min read",
     "category": "Career Guides",
     "tags": [
@@ -121,6 +129,14 @@ export const guides: Guide[] = [
         "body": "After clearing a search, focus should return to the field. Record a keyboard walkthrough that also demonstrates a query with zero results."
       },
       {
+        "heading": "What happens when the list shrinks?",
+        "body": "Search for “design” and move to the fourth result with the keyboard. Now narrow the query until only one course remains. A common bug leaves the fourth result selected in memory. The highlight vanishes, but pressing Enter still opens a course that the student can no longer see."
+      },
+      {
+        "heading": "Choose a predictable focus rule",
+        "body": "For a simple list of links, keep focus in the search field while typing and let Tab reach the first match. For a custom suggestion list, clear the active option when its ID disappears. Try a query with no results, then erase it. Confirm that the student can hear the new count and reach a real course without returning to the top of the page."
+      },
+      {
         "heading": "Where to start learning",
         "body": "Internet & Browser Fundamentals — HTTP, DNS, client-server concepts.\n\nHTML5 & Semantic Markup — Document structure and accessibility.\n\nCSS3 Layouts (Flexbox & Grid) — Responsive layouts and styling."
       }
@@ -142,7 +158,7 @@ export const guides: Guide[] = [
       "res-react-docs",
       "res-ts-handbook"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-html-css"
     ],
@@ -166,7 +182,7 @@ export const guides: Guide[] = [
     "id": "g-become-backend-developer",
     "slug": "how-to-become-a-backend-developer",
     "title": "Backend Developer guide · Reserving the last seat through an API",
-    "summary": "A backend developer owns decisions that need to hold even when clients disagree. Suppose two phones display seat 12 as free.",
+    "summary": "Design a seat reservation API that recognizes retries, rejects conflicting requests and handles two customers competing for one seat.",
     "readTime": "2 min read",
     "category": "Career Guides",
     "tags": [
@@ -191,6 +207,14 @@ export const guides: Guide[] = [
         "body": "Send two requests for the same seat against your local test service. The database must contain one reservation and the unsuccessful client must get a useful explanation."
       },
       {
+        "heading": "Two successful responses can represent one seat",
+        "body": "Suppose request R17 creates reservation 62 for Maya. The database commits, but the connection closes before she sees the response. The app sends R17 again. If the server checks availability first, it reports a full room to the person who actually holds the seat. Look up the earlier outcome for this user and request before attempting a fresh booking."
+      },
+      {
+        "heading": "Separate a retry from a change of mind",
+        "body": "Repeat R17 with a different session selected. Returning reservation 62 would now be misleading. Compare the original booking details and reject the conflicting reuse. In a test, send two distinct requests for the last seat together. Check the stored reservation count as well as the responses."
+      },
+      {
         "heading": "Where to start learning",
         "body": "Server Programming (Node.js / Python) — Master runtime asynchronous execution.\n\nRelational Databases & SQL — Database schema design and indexing.\n\nRESTful API Development — Endpoint design, middleware, authentication."
       }
@@ -212,7 +236,7 @@ export const guides: Guide[] = [
       "res-nodejs-docs",
       "res-docker-docs"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-express"
     ],
@@ -223,7 +247,7 @@ export const guides: Guide[] = [
       }
     ],
     "relatedArticleSlugs": [
-      "frontend-developer-vs-backend-developer",
+      "backend-system-design-interview",
       "system-design-interview-prep-guide"
     ],
     "reference": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
@@ -236,7 +260,7 @@ export const guides: Guide[] = [
     "id": "g-become-full-stack-developer",
     "slug": "how-to-become-a-full-stack-developer",
     "title": "Full Stack Developer guide · Saving a note when the connection drops",
-    "summary": "A full-stack developer follows a user action across the interface, server and database. Draw a save button with four states.",
+    "summary": "Trace a note from editor to server and back. Learn how to preserve unsaved edits when a reply arrives late or the connection fails.",
     "readTime": "2 min read",
     "category": "Career Guides",
     "tags": [
@@ -260,6 +284,14 @@ export const guides: Guide[] = [
         "body": "The draft must survive the error. Retrying should produce one stored note. Document where the stable identifier is created."
       },
       {
+        "heading": "A late response can erase a newer draft",
+        "body": "Save “Meet at four” and delay the reply. Edit the message to “Meet at five” before the reply arrives. If the response handler replaces the editor contents or clears a single dirty flag, the screen may show the wrong text or promise that unsaved changes are safe."
+      },
+      {
+        "heading": "Trace three versions of the note",
+        "body": "Keep the current draft, the exact text sent and the last version acknowledged by the server. When the first reply arrives, advance the acknowledged version while leaving the current draft alone. Reload with the network disconnected. The five o’clock draft should survive locally and still show as pending. Reconnect and verify the server eventually holds that text."
+      },
+      {
         "heading": "Where to start learning",
         "body": "HTML, CSS & JavaScript Fundamentals — Core client-side foundation.\n\nReact & Frontend Frameworks — Component state and UI routing.\n\nNode.js & Express Server APIs — Building REST endpoints and auth."
       }
@@ -276,7 +308,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "full-stack-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-nextjs"
     ],
@@ -299,7 +331,7 @@ export const guides: Guide[] = [
     "id": "g-become-mobile-developer",
     "slug": "how-to-become-a-mobile-developer",
     "title": "Mobile App Developer guide · Keeping a field notebook usable offline",
-    "summary": "On a field trip, a phone may lose signal or close an app to free memory.",
+    "summary": "Plan an offline mobile notebook that saves photos and text independently, survives restarts and resumes interrupted uploads.",
     "readTime": "2 min read",
     "category": "Career Guides",
     "tags": [
@@ -323,6 +355,14 @@ export const guides: Guide[] = [
         "body": "Create two notes offline, restart the app and reconnect. Compare local identifiers with the server records and check that each arrives once."
       },
       {
+        "heading": "Keep the photo and observation together",
+        "body": "On a field trip a student records a plant name, a location label and a photo. The text takes a moment to upload, while the photo stalls. If an entry is marked complete after the first response, the student might delete the only remaining copy of the image."
+      },
+      {
+        "heading": "Rehearse an interrupted upload",
+        "body": "Assign one local entry ID and track each attachment separately. Close the app after the text reaches the server, then reopen it offline. The photo should still be visible with a pending label. Reconnect twice. Count one remote observation and one attached image. Test a missing local file too. The student needs a way to replace it without retyping the observation."
+      },
+      {
         "heading": "Where to start learning",
         "body": "JavaScript & React Core — Components, state, and async operations.\n\nReact Native & Mobile APIs — Mobile UI components, navigation, push notifications."
       }
@@ -338,7 +378,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "mobile-developer-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-javascript"
     ],
@@ -361,7 +401,7 @@ export const guides: Guide[] = [
     "id": "g-become-data-analyst",
     "slug": "how-to-become-a-data-analyst",
     "title": "Data Analyst guide · Reporting attendance without misleading a club",
-    "summary": "A data analyst chooses a unit of observation before calculating a percentage. One student may register twice or check in for several sessions.",
+    "summary": "Calculate attendance rates, combine sessions correctly and explain why room planners and organizers need different numbers.",
     "readTime": "2 min read",
     "category": "Career Guides",
     "tags": [
@@ -385,6 +425,18 @@ export const guides: Guide[] = [
         "body": "Attendance rose by 14 people but the rate fell from 80% to 60%. Explain why an organizer booking a room might care about a different number from someone improving reminders."
       },
       {
+        "heading": "Why a better percentage can hide fewer people",
+        "body": "A club records 32 attendees from 40 registrations on Monday and 18 from 20 on Friday. Friday’s attendance rate is higher at 90% versus 80%, yet Monday needs fourteen more chairs. The committee asking about room size needs counts. The team investigating missed reservations needs rates."
+      },
+      {
+        "heading": "Combine sessions without losing their sizes",
+        "body": "Averaging the two percentages gives 85%. Counting all occupied reservations gives 50 out of 60, about 83.3%. Label that number “share of registered places used.” A student who attended both sessions contributes twice. To answer how many different students participated, count distinct student IDs across both lists and explain how you treated guests."
+      },
+      {
+        "heading": "Python example · A combined attendance rate",
+        "body": "sessions = [(32, 40), (18, 20)]\npresent = sum(used for used, booked in sessions)\nplaces = sum(booked for used, booked in sessions)\nif places:\n    print(f\"{present / places:.1%}\")  # 83.3%"
+      },
+      {
         "heading": "Where to start learning",
         "body": "SQL & Database Querying — Extracting and aggregating data.\n\nPython & Pandas Analysis — Data wrangling and statistical summary.\n\nExcel & Visualization Dashboards — Building interactive reports."
       }
@@ -404,7 +456,7 @@ export const guides: Guide[] = [
       "res-sql-bolt",
       "res-kaggle-learn"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-data-analysis"
     ],
@@ -415,8 +467,8 @@ export const guides: Guide[] = [
       }
     ],
     "relatedArticleSlugs": [
-      "how-to-choose-a-tech-career",
-      "data-analyst-vs-data-scientist"
+      "data-analyst-vs-data-scientist",
+      "accountant-to-data-analyst"
     ],
     "reference": "https://docs.python.org/3/library/statistics.html",
     "checkpoint": {
@@ -428,8 +480,8 @@ export const guides: Guide[] = [
     "id": "g-become-data-scientist",
     "slug": "how-to-become-a-data-scientist",
     "title": "Data Scientist guide · Testing a café demand forecast",
-    "summary": "A data scientist begins with a decision. A café orders bread at 6 pm for the next morning.",
-    "readTime": "2 min read",
+    "summary": "Evaluate a café demand forecast with sold-out days, missing demand and unequal costs for leftovers and missed sales.",
+    "readTime": "3 min read",
     "category": "Career Guides",
     "tags": [
       "Data Science",
@@ -452,6 +504,18 @@ export const guides: Guide[] = [
         "body": "Compare absolute errors on identical dates. Show one day when the simple forecast wins and discuss which information would have been available that morning."
       },
       {
+        "heading": "A sold-out tray hides demand",
+        "body": "The café prepared 40 rolls on Tuesday and sold the last one at 10:15. On Wednesday it prepared 60 and sold 46 by closing time. Tuesday’s recorded sales look lower, but the till cannot tell you how many people arrived after 10:15 hoping to buy a roll."
+      },
+      {
+        "heading": "Measure the cost of a miss",
+        "body": "For a separate day with known demand of 50, compare forecasts of 44 and 56. Both miss by six. If an unsold roll costs one point and a missed sale costs three, the scores are 6 for overproduction and 18 for underproduction. Record sellout times alongside sales and report uncertain days separately before changing tomorrow’s batch."
+      },
+      {
+        "heading": "Python example · Compare the two costs",
+        "body": "def loss(forecast, demand):\n    leftovers = max(0, forecast - demand)\n    missed = max(0, demand - forecast)\n    return leftovers + 3 * missed\n\nassert loss(44, 50) == 18\nassert loss(56, 50) == 6\nassert loss(50, 50) == 0"
+      },
+      {
         "heading": "Where to start learning",
         "body": "Python & Math Fundamentals — Statistics, Probability, Linear Algebra.\n\nSQL & Data Wrangling — Extracting large datasets with SQL & Pandas.\n\nMachine Learning Models — Supervised and unsupervised models."
       }
@@ -468,7 +532,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "data-scientist-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-statistics"
     ],
@@ -479,7 +543,7 @@ export const guides: Guide[] = [
       }
     ],
     "relatedArticleSlugs": [
-      "data-analyst-vs-data-scientist",
+      "data-science-coding-interview",
       "data-engineer-vs-data-scientist"
     ],
     "reference": "https://scikit-learn.org/stable/common_pitfalls.html",
@@ -492,7 +556,7 @@ export const guides: Guide[] = [
     "id": "g-become-machine-learning-engineer",
     "slug": "how-to-become-a-machine-learning-engineer",
     "title": "Machine Learning Engineer guide · Taking a model from a notebook to a service",
-    "summary": "Machine learning engineers make predictions reproducible outside the training notebook.",
+    "summary": "Debug a model that behaves differently in production by comparing preprocessing, units and missing inputs against a notebook.",
     "readTime": "2 min read",
     "category": "Career Guides",
     "tags": [
@@ -516,6 +580,14 @@ export const guides: Guide[] = [
         "body": "Load the saved pipeline in a clean process. The same record should get the same prediction. Explain how unknown categories are treated."
       },
       {
+        "heading": "Find the first disagreement between training and serving",
+        "body": "A model predicts a ten-minute wait in a notebook and a two-hour wait in the app. Before retraining, save one invented request with a duration of 120 seconds. Inspect the named inputs after preprocessing in both environments. A value of 120 on one side and 2 on the other points to a units mismatch."
+      },
+      {
+        "heading": "Build a small release check",
+        "body": "Keep that request beside a second one with no duration and a third with zero duration. Define which inputs are valid and whether missing values have a separate indicator. Compare transformed features first, then predictions within an agreed tolerance. Run the same cases when either the model or its preprocessing package changes."
+      },
+      {
         "heading": "Where to start learning",
         "body": "Python & Data Foundations — NumPy, Pandas, Vector Math.\n\nClassic Machine Learning — Scikit-Learn algorithms & evaluation.\n\nDeep Learning & PyTorch — Neural networks, CNNs, Transformers."
       }
@@ -531,7 +603,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "machine-learning-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-machine-learning"
     ],
@@ -554,7 +626,7 @@ export const guides: Guide[] = [
     "id": "g-become-ai-engineer",
     "slug": "how-to-become-an-ai-engineer",
     "title": "AI Engineer guide · Building an AI handbook with verifiable answers",
-    "summary": "An AI engineer can learn a lot from a four-question evaluation. Give each handbook paragraph a stable identifier.",
+    "summary": "Test an AI handbook assistant with conflicting schedules, missing evidence and questions that a citation only partly answers.",
     "readTime": "2 min read",
     "category": "Career Guides",
     "tags": [
@@ -579,6 +651,14 @@ export const guides: Guide[] = [
         "body": "Change one date and run the same questions again. Score correct answers separately from correct citations. A confident answer to the missing question counts as a failure."
       },
       {
+        "heading": "A real citation can still support the wrong answer",
+        "body": "Imagine two handbook passages. One says the library closes at eight during term. A second says the building closes at five during exams. Ask when a student can return a book during exam week. A citation to the term schedule is genuine and still fails the question. Even the correct closing time says nothing about an outdoor return box."
+      },
+      {
+        "heading": "Score the evidence independently",
+        "body": "Keep a sheet with the question, applicable passage, answer and any unsupported detail. Award credit for finding the exception separately from credit for explaining it. Remove the exam paragraph and repeat. The assistant should acknowledge the missing schedule. A confident answer after removal suggests the model is filling gaps from elsewhere."
+      },
+      {
         "heading": "Where to start learning",
         "body": "Python & API Integration — Async Python & LLM API endpoints.\n\nVector Databases & RAG — Semantic search, embeddings, vector stores.\n\nFine-Tuning & AI Agents — Fine-tuning models and building autonomous agents."
       }
@@ -594,7 +674,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "ai-engineer-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-machine-learning"
     ],
@@ -618,7 +698,7 @@ export const guides: Guide[] = [
     "id": "g-become-data-engineer",
     "slug": "how-to-become-a-data-engineer",
     "title": "Data Engineer guide · Importing overlapping sales files",
-    "summary": "A data engineer designs a repeatable route from raw files to a table people trust. A row might represent a whole order, one item or one update.",
+    "summary": "Build a repeatable sales import that distinguishes duplicate rows from corrections and keeps the right revision for each receipt line.",
     "readTime": "2 min read",
     "category": "Career Guides",
     "tags": [
@@ -643,6 +723,14 @@ export const guides: Guide[] = [
         "body": "Run the import twice. Compare distinct order counts, totals and the list of rejected rows. Neither total should change on the second run."
       },
       {
+        "heading": "A corrected sale is different from a duplicate",
+        "body": "File A contains receipt 19, line 1, quantity 2. File B repeats it and adds line 2 for the same receipt. Deduplicating by receipt number loses the second product. Summing every row counts the original product twice. Use the store, receipt and line together if the source guarantees that combination identifies one sale line."
+      },
+      {
+        "heading": "Rebuild yesterday’s result",
+        "body": "A later export revises line 1 to quantity 3. Keep both raw versions and use a reliable source revision to choose the current one. Reload the older file last. The total must stay at three units for line 1. Without a reliable ordering field, flag the disagreement for review instead of trusting arrival order."
+      },
+      {
         "heading": "Where to start learning",
         "body": "Advanced SQL & Data Modeling — Dimensional modeling & Snowflake.\n\nPython ETL Pipelines — Extracting, transforming, and loading datasets.\n\nCloud Data Warehousing & Docker — Deploying automated Airflow pipelines."
       }
@@ -659,7 +747,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "data-engineer-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-sql"
     ],
@@ -670,8 +758,8 @@ export const guides: Guide[] = [
       }
     ],
     "relatedArticleSlugs": [
-      "software-engineer-vs-data-engineer",
-      "data-engineer-vs-data-scientist"
+      "data-engineer-vs-dba",
+      "software-engineer-vs-data-engineer"
     ],
     "reference": "https://www.postgresql.org/docs/current/ddl-constraints.html",
     "checkpoint": {
@@ -683,7 +771,7 @@ export const guides: Guide[] = [
     "id": "g-become-cybersecurity-analyst",
     "slug": "how-to-become-a-cybersecurity-analyst",
     "title": "Security analyst · Reviewing incomplete device reports",
-    "summary": "A security analyst often has to explain what a dashboard cannot establish. A version report is a snapshot.",
+    "summary": "Reconcile a device inventory with incomplete update reports and write a handover that separates confirmed issues from missing evidence.",
     "readTime": "2 min read",
     "category": "Career Guides",
     "tags": [
@@ -707,6 +795,14 @@ export const guides: Guide[] = [
         "body": "Write a short handoff that identifies the affected devices, the evidence for each classification and the next safe check. An offline laptop stays unconfirmed."
       },
       {
+        "heading": "Account for the devices that stayed silent",
+        "body": "A classroom inventory lists 25 laptops. Twenty report an approved update, two report an older version and three have no recent record. A summary of 20 out of 22 describes the reporting machines. Only 20 out of 25 are confirmed current across the inventory. The remaining five need two different follow-ups."
+      },
+      {
+        "heading": "Write a handover that preserves uncertainty",
+        "body": "Give the update coordinator the two confirmed exceptions. Ask the inventory owner to reconcile the three missing reports with loan and retirement records. Include the report cutoff and use equipment labels in the restricted work queue. A missing report alone cannot tell you whether a laptop was switched off, reassigned or left behind."
+      },
+      {
         "heading": "Where to start learning",
         "body": "Start with a simple device inventory and practice matching a record to an owner. Learn how updates are tracked. Then write a report that distinguishes a missed check-in from a confirmed problem and explains who will follow up."
       }
@@ -722,7 +818,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "cybersecurity-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-cybersecurity"
     ],
@@ -746,7 +842,7 @@ export const guides: Guide[] = [
     "id": "g-become-security-engineer",
     "slug": "how-to-become-a-security-engineer",
     "title": "Security Engineer guide · Designing access rules for a classroom",
-    "summary": "A security engineer translates a policy into decisions a system can enforce. An instructor role alone is too broad when two classes share a portal.",
+    "summary": "Model classroom permissions by role, section and date. Check what a tutor should see before and after a reassignment.",
     "readTime": "2 min read",
     "category": "Career Guides",
     "tags": [
@@ -770,6 +866,14 @@ export const guides: Guide[] = [
         "body": "Use fictional examples to check that a student cannot read another grade. Record who reviews access when a teacher leaves the course."
       },
       {
+        "heading": "Test access as a relationship",
+        "body": "Two tutors have the same job title. One teaches section A and the other teaches section B. The first should be able to comment on a draft from A while having no access to a draft from B. A rule that checks only the word “tutor” cannot express that boundary."
+      },
+      {
+        "heading": "Walk through a reassignment",
+        "body": "Use fictional users and draw a table with course, action, assignment dates and expected decision. Move the first tutor to B effective Friday. Compare Thursday’s and Friday’s rows for both courses. Decide separately who can read past feedback. Preserve the author’s name on existing comments even if their current permission to edit has ended."
+      },
+      {
         "heading": "Where to start learning",
         "body": "Make a list of roles and resources. Compare each proposed permission with an actual responsibility. Then write examples of allowed and disallowed actions for a fictional class roster. Make access expiry part of your review."
       }
@@ -786,7 +890,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "ethical-hacking-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-cybersecurity"
     ],
@@ -809,7 +913,7 @@ export const guides: Guide[] = [
     "id": "g-become-devops-engineer",
     "slug": "how-to-become-a-devops-engineer",
     "title": "DevOps Engineer guide · Building a release process you can repeat",
-    "summary": "A DevOps engineer makes a change traceable from source to a running release.",
+    "summary": "Plan a repeatable release, migrate a timetable field in stages and rehearse rolling back while old and new workers overlap.",
     "readTime": "2 min read",
     "category": "Career Guides",
     "tags": [
@@ -834,6 +938,14 @@ export const guides: Guide[] = [
         "body": "Introduce a failing test in a practice branch. Verify that the pipeline stops before release and that you can identify the previous artifact without guessing."
       },
       {
+        "heading": "Rehearse a release that changes stored data",
+        "body": "A timetable app replaces one room label with separate building and room fields. During deployment an old worker may still read the original label. Dropping it immediately makes a rollback risky even if the new interface works perfectly."
+      },
+      {
+        "heading": "Split the change into reversible steps",
+        "body": "Add the new fields first. Keep older reads working while you populate them and compare a sample of records. Include a lecture with no assigned room and a building name containing spaces. Switch readers only after they can handle both formats. Keep writing the old representation during the rollback window. Restore the earlier app in a rehearsal and open a lecture created by the new version."
+      },
+      {
         "heading": "Where to start learning",
         "body": "Linux CLI & Git Version Control — System administration and branching.\n\nDocker Containerization — Building and composing container images.\n\nKubernetes & Orchestration — Managing cluster deployments and pods."
       }
@@ -850,7 +962,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "devops-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-docker"
     ],
@@ -861,7 +973,7 @@ export const guides: Guide[] = [
       }
     ],
     "relatedArticleSlugs": [
-      "junior-to-senior-developer-timeline",
+      "sre-vs-devops",
       "devops-engineer-vs-cloud-engineer"
     ],
     "reference": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/",
@@ -874,7 +986,7 @@ export const guides: Guide[] = [
     "id": "g-become-cloud-engineer",
     "slug": "how-to-become-a-cloud-engineer",
     "title": "Cloud Engineer guide · Planning for a cloud storage outage",
-    "summary": "A cloud engineer maps the services behind one user action. Is a cached image always a safe fallback?",
+    "summary": "Work out how much storage a field station needs during an outage and how long queued uploads will take after recovery.",
     "readTime": "2 min read",
     "category": "Career Guides",
     "tags": [
@@ -898,6 +1010,18 @@ export const guides: Guide[] = [
         "body": "Describe what a visitor sees when an image is temporarily unavailable. Compare a cached thumbnail with a placeholder in terms of freshness and cost."
       },
       {
+        "heading": "A queue buys time only while it has room",
+        "body": "A field station generates 12 images per minute. An hour without storage access leaves 720 images waiting. At two megabytes each, that is roughly 1.44 GB before temporary files and metadata. A laptop with one gigabyte free cannot carry the entire outage."
+      },
+      {
+        "heading": "Estimate when the backlog will clear",
+        "body": "After recovery the uploader sends 30 images per minute while 12 new ones keep arriving. The queue shrinks by 18 each minute, so clearing 720 takes 40 minutes under steady conditions. Tell staff when the oldest image is likely to appear and what to do if space runs low. Confirm receipt before removing local originals."
+      },
+      {
+        "heading": "Python example · Check whether the queue can drain",
+        "body": "from math import ceil\n\ndef minutes_to_clear(backlog, arrivals, uploads):\n    if backlog == 0:\n        return 0\n    if uploads <= arrivals:\n        return None  # no spare capacity\n    return ceil(backlog / (uploads - arrivals))\n\nassert minutes_to_clear(720, 12, 30) == 40\nassert minutes_to_clear(720, 12, 12) is None"
+      },
+      {
         "heading": "Where to start learning",
         "body": "Cloud Computing Fundamentals — IaaS, PaaS, SaaS, and virtual networking.\n\nAWS Core Services — EC2, S3, IAM, VPC, and RDS.\n\nInfrastructure as Code (Terraform) — Automating cloud resource creation."
       }
@@ -913,7 +1037,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "cloud-engineer-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-aws"
     ],
@@ -937,7 +1061,7 @@ export const guides: Guide[] = [
     "id": "g-become-solutions-architect",
     "slug": "how-to-become-a-solutions-architect",
     "title": "Solutions Architect guide · Separating public photos from private records",
-    "summary": "A solutions architect records why one design fits a particular organization. A student club has many photo viewers but only two membership officers.",
+    "summary": "Design a photo publishing workflow that separates private consent records from public copies, thumbnails and cached pages.",
     "readTime": "2 min read",
     "category": "Career Guides",
     "tags": [
@@ -961,6 +1085,14 @@ export const guides: Guide[] = [
         "body": "Trace a public photo request and a membership lookup separately. Explain one extra cost of isolation and one risk it removes."
       },
       {
+        "heading": "Trace a single photo through publication",
+        "body": "A club submits a team photo with a private consent form. The editor needs both. A visitor needs only the approved image and caption. Draw separate destinations for the original, the form and the public copy. Include thumbnails, because those smaller files may be created before an editor presses Publish."
+      },
+      {
+        "heading": "Plan how a correction travels",
+        "body": "Imagine approval is withdrawn after the homepage has been cached. List the pages and thumbnail sizes that refer to the image, then give each removal step an owner. Check the public gallery and the direct public image address after the change. Keep a private publication record so an automated gallery rebuild cannot quietly restore the photo."
+      },
+      {
         "heading": "Where to start learning",
         "body": "AWS Architecting Core — VPC design, IAM security, EC2 auto-scaling.\n\nHigh Availability & Serverless — AWS Lambda, DynamoDB, CloudFront CDN."
       }
@@ -976,7 +1108,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "aws-cloud-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-cloud-computing"
     ],
@@ -999,8 +1131,8 @@ export const guides: Guide[] = [
     "id": "g-become-sre",
     "slug": "how-to-become-an-sre",
     "title": "Site Reliability Engineer guide · Calculating a service error budget",
-    "summary": "A site reliability engineer needs a measurable promise. Should a team halt every release when the allowance is exhausted?",
-    "readTime": "2 min read",
+    "summary": "Calculate a service error budget, estimate the impact of a release and see how changing traffic alters the remaining allowance.",
+    "readTime": "3 min read",
     "category": "Career Guides",
     "tags": [
       "SRE",
@@ -1023,6 +1155,18 @@ export const guides: Guide[] = [
         "body": "Only 20 failures fit the target. The observed 25 exceed the allowance by five. Write a release recommendation that acknowledges this difference."
       },
       {
+        "heading": "Budget the remaining requests",
+        "body": "Suppose the service promises 99.9% successful requests over a fixed month. At exactly 200,000 eligible requests, 200 failures consume the allowance. After 150 failures there are 50 left under that volume assumption. A deployment expected to generate 80 failures calls for a smaller trial or a safer release plan."
+      },
+      {
+        "heading": "Explain why the denominator matters",
+        "body": "If final traffic reaches only 160,000 requests, the allowance falls to 160. The team now has just ten failures to spare. Present the traffic forecast beside the consumed budget and update both during the month. A ten-minute outage at registration time may consume far more of a request-based budget than ten quiet minutes overnight."
+      },
+      {
+        "heading": "Python example · A fixed 99.9% request target",
+        "body": "# Each full thousand requests permits one failure.\ndef remaining(total_requests, failures):\n    return total_requests // 1000 - failures\n\nassert remaining(200_000, 150) == 50\nassert remaining(160_000, 150) == 10\nassert remaining(159_999, 160) == -1  # over budget"
+      },
+      {
         "heading": "Where to start learning",
         "body": "Measure availability — Log response times and status codes for a local demo service. Calculate the fraction of successful requests.\n\nSet a service objective — Pick a target success rate and calculate how many failures the service can tolerate in 10,000 requests.\n\nPractice recovery — Stop a local dependency, restore it and write a timeline of the incident with a prevention step."
       }
@@ -1039,7 +1183,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "site-reliability-engineer-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-kubernetes"
     ],
@@ -1050,7 +1194,7 @@ export const guides: Guide[] = [
       }
     ],
     "relatedArticleSlugs": [
-      "software-engineer-vs-developer",
+      "sre-vs-devops",
       "cloud-engineer-interview-prep"
     ],
     "reference": "https://sre.google/sre-book/service-level-objectives/",
@@ -1063,8 +1207,8 @@ export const guides: Guide[] = [
     "id": "g-become-database-administrator",
     "slug": "how-to-become-a-database-administrator",
     "title": "Database Administrator guide · Proving that a database can be restored",
-    "summary": "A database administrator needs more evidence than a successful backup message.",
-    "readTime": "2 min read",
+    "summary": "Rehearse a database restore with test records and measure both the data gap and the time until a user can run a complete report.",
+    "readTime": "3 min read",
     "category": "Career Guides",
     "tags": [
       "Database",
@@ -1087,6 +1231,14 @@ export const guides: Guide[] = [
         "body": "Check counts, outstanding balances and one joined query. Record elapsed time. A backup file alone does not demonstrate that the restore works."
       },
       {
+        "heading": "Check what the restored database can answer",
+        "body": "A backup job reports success at 02:00. A tutor needs the marks entered at 02:15. Recover the backup into an isolated practice environment and look for a known test record from before the backup and another from afterward. Without later recovery records, a healthy restore can still be too old."
+      },
+      {
+        "heading": "Time the entire recovery exercise",
+        "body": "Record when the rehearsal begins, when the database accepts connections and when a test user can open a complete grade report. A twelve-minute import followed by twenty minutes of application repair means the useful recovery took at least 32 minutes. Keep a record of the latest confirmed transaction and the remaining gap for the person deciding whether to reopen."
+      },
+      {
         "heading": "Where to start learning",
         "body": "Design a schema — Create tables for books, readers and loans. Use foreign keys to prevent invalid loans.\n\nMeasure query performance — Load sample records, run a query for overdue loans and compare its query plan before and after indexing the due date.\n\nVerify a backup — Restore a backup into a separate test database. Compare row counts and outstanding loans against the original."
       }
@@ -1102,7 +1254,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "database-administrator-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-sql"
     ],
@@ -1126,7 +1278,7 @@ export const guides: Guide[] = [
     "id": "g-become-network-engineer",
     "slug": "how-to-become-a-network-engineer",
     "title": "Network Engineer guide · Planning a network for two classrooms",
-    "summary": "A network engineer has to account for future devices as well as today’s desktops.",
+    "summary": "Count ports, plan for wireless access points and estimate the bandwidth needed when two classrooms download a file together.",
     "readTime": "2 min read",
     "category": "Career Guides",
     "tags": [
@@ -1150,6 +1302,14 @@ export const guides: Guide[] = [
         "body": "Demonstrate a same-room and cross-room connection. Explain why only the second path needs a router in this design."
       },
       {
+        "heading": "Count connected equipment before choosing capacity",
+        "body": "Each classroom has 24 student computers, a teaching station, a printer and a wireless access point. That is 27 wired connections per room before uplinks. A switch advertised with 24 ports cannot serve the whole room. Check whether the proposed uplinks share those ports and whether the access points need power from the switch."
+      },
+      {
+        "heading": "Model the busiest five minutes",
+        "body": "Suppose 48 students each download a 100 MB file in five minutes over one shared link. That is 4,800 MB in 300 seconds, about 128 megabits per second before overhead. Compare that average with available capacity. A synchronized start creates a higher peak, so rehearse with a representative class or stagger distribution."
+      },
+      {
         "heading": "Where to start learning",
         "body": "Map the network — Draw two classrooms and a router. Label each interface and its purpose.\n\nPlan addressing — Assign each room a separate subnet in a simulator. Record host ranges, masks and gateways.\n\nVerify connectivity — Test paths between simulated hosts. Correct a deliberately mistyped gateway and record the symptoms."
       }
@@ -1164,7 +1324,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "network-engineer-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-system-architecture"
     ],
@@ -1187,7 +1347,7 @@ export const guides: Guide[] = [
     "id": "g-become-qa-engineer",
     "slug": "how-to-become-a-qa-engineer",
     "title": "QA engineer · Testing a seat booking limit",
-    "summary": "A QA engineer converts a promise into observable outcomes. How would I write a useful defect report?",
+    "summary": "Test a booking limit with cancellations, retries and competing requests. Turn the first inconsistent result into a reproducible QA report.",
     "readTime": "2 min read",
     "category": "Career Guides",
     "tags": [
@@ -1212,6 +1372,14 @@ export const guides: Guide[] = [
         "body": "Report one discrepancy with reproduction steps and expected behavior. Repeat the boundary cases after the fix to show what stayed correct."
       },
       {
+        "heading": "A cancellation makes the boundary move",
+        "body": "Set a practice room to two seats. Book Ali and June, reject a third booking, cancel June and try again. The third student should now succeed. Repeat June’s cancellation and try to add a fourth student. If the app increments a counter on every cancellation, it may sell a seat that does not exist."
+      },
+      {
+        "heading": "Give the developer a precise failure report",
+        "body": "Record each action beside the expected roster and remaining capacity. Capture the first row where they disagree. If the counter says one place remains while the roster already contains two active names, include both observations. A screenshot of the final error alone loses the sequence that made the bug reproducible."
+      },
+      {
         "heading": "Where to start learning",
         "body": "Manual Testing & Bug Logging — Test cases, reproduction steps, Jira bug reporting.\n\nAutomated E2E Testing (Playwright / Cypress) — Writing automated test suites in JavaScript/Python."
       }
@@ -1227,7 +1395,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "qa-engineer-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "debugging-mindset-and-strategies"
     ],
@@ -1239,7 +1407,7 @@ export const guides: Guide[] = [
     ],
     "relatedArticleSlugs": [
       "qa-engineer-vs-software-developer",
-      "how-to-cold-email-recruiters-effectively"
+      "customer-support-to-qa-engineer"
     ],
     "reference": "https://www.w3.org/WAI/test-evaluate/",
     "checkpoint": {
@@ -1251,7 +1419,7 @@ export const guides: Guide[] = [
     "id": "g-become-ux-designer",
     "slug": "how-to-become-a-ux-designer",
     "title": "UX/UI Designer guide · Observing how students choose a class",
-    "summary": "A UX designer can bias a test by naming the control they hope people will use.",
+    "summary": "Run a course selection usability test, observe when students notice conflicts and evaluate a revised design with a fresh task.",
     "readTime": "2 min read",
     "category": "Career Guides",
     "tags": [
@@ -1275,6 +1443,14 @@ export const guides: Guide[] = [
         "body": "Record the first mistaken click and the label that caused confusion. Change one element and run a second walkthrough before making any claim about usability."
       },
       {
+        "heading": "Give the participant a constraint, not a route",
+        "body": "Prepare two classes with similar names. One fits the student’s timetable but has a prerequisite. The other is open to beginners but overlaps a lab. Ask a new student to find a class they can attend and explain their choice. An accurate answer may be that neither works."
+      },
+      {
+        "heading": "Watch where the decision changes",
+        "body": "Write down when the participant first notices each constraint. If they discover the lab conflict only after choosing a class, move meeting times into the comparison list and test with a fresh pair of courses. Track whether the next participant can rule out a conflict before opening the details. A faster click on an unsuitable class is a poor outcome."
+      },
+      {
         "heading": "Where to start learning",
         "body": "Design Principles & Hierarchy — Typography, grid layouts, color theory.\n\nFigma Mastery — Frames, auto-layout, components, variants.\n\nUser Research & Prototyping — Wireframing, user testing, interactive prototypes."
       }
@@ -1290,7 +1466,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "ux-ui-design-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-ux-ui-design"
     ],
@@ -1301,8 +1477,8 @@ export const guides: Guide[] = [
       }
     ],
     "relatedArticleSlugs": [
-      "how-to-choose-a-tech-career",
-      "high-paying-tech-careers-without-coding"
+      "teacher-to-ux-designer",
+      "ux-ui-design-interview-prep"
     ],
     "reference": "https://www.w3.org/WAI/test-evaluate/involving-users/",
     "checkpoint": {
@@ -1314,7 +1490,7 @@ export const guides: Guide[] = [
     "id": "g-become-product-designer",
     "slug": "how-to-become-a-product-designer",
     "title": "Product Designer guide · Designing reminders that students can undo",
-    "summary": "A product designer considers what happens after someone taps a button. A reminder begins as an idea, becomes scheduled, may be postponed and can expire.",
+    "summary": "Design an undo flow for recurring reminders, including late corrections, expired notifications and a single missed occurrence.",
     "readTime": "2 min read",
     "category": "Career Guides",
     "tags": [
@@ -1338,6 +1514,14 @@ export const guides: Guide[] = [
         "body": "Show the empty, scheduled and overdue states. Explain why a student might dismiss a reminder and what you would measure before adding more notifications."
       },
       {
+        "heading": "Undo needs a deadline the system can honor",
+        "body": "A student dismisses a reminder just as the bus arrives. A temporary Undo button helps for a few seconds. The student may notice the mistake only after sitting down, long after that button disappears. Sketch a second route through reminder history and decide how far back a reminder can be restored."
+      },
+      {
+        "heading": "Restore the right thing",
+        "body": "A weekly lab reminder has one occurrence today and another next Thursday. Dismissing today should leave next Thursday alone. Show the actual date in the confirmation. Restore today’s item after its original time has passed and offer a new time. Reopening a past reminder should never silently schedule a second copy of the entire series."
+      },
+      {
         "heading": "Where to start learning",
         "body": "UX/UI Foundations — Visual design, auto-layout, components.\n\nProduct Strategy & Analytics — User retention metrics, design sprints."
       }
@@ -1353,7 +1537,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "product-designer-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-figma"
     ],
@@ -1377,7 +1561,7 @@ export const guides: Guide[] = [
     "id": "g-become-product-manager",
     "slug": "how-to-become-a-product-manager",
     "title": "Product Manager guide · Deciding whether a tutoring app needs reminders",
-    "summary": "A product manager connects a measurable problem with a plausible cause.",
+    "summary": "Evaluate a tutoring reminder feature using missed-session reasons, recovered appointments and the cost of extra notifications.",
     "readTime": "2 min read",
     "category": "Career Guides",
     "tags": [
@@ -1401,6 +1585,14 @@ export const guides: Guide[] = [
         "body": "Write one assumption behind each feature. Choose the smallest experiment that could change your decision and define a result that would make you stop."
       },
       {
+        "heading": "Find out why appointments are missed",
+        "body": "Of 30 missed sessions in a fictional week, 12 students report forgetting, eight report timetable conflicts and ten give no reason. A reminder directly addresses one explanation. It might also encourage earlier cancellations, which can free a place even when attendance stays flat."
+      },
+      {
+        "heading": "Count the seats another student actually uses",
+        "body": "Track whether a cancelled slot gets booked again and whether the replacement attends. If eight slots are released, five rebooked and three attended, report three recovered sessions. Compare similar tutoring hours with and without the reminder, and monitor opt-outs. Decide in advance whether the improvement is worth the extra interruptions for students who already attend."
+      },
+      {
         "heading": "Where to start learning",
         "body": "Product Discovery & Strategy — Customer interviews, value proposition design.\n\nAgile Prioritization & PRDs — Writing user stories, Jira sprint backlogs.\n\nData-Driven Product Analytics — Tracking DAU/MAU, retention, funnels."
       }
@@ -1415,7 +1607,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "product-manager-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-project-management"
     ],
@@ -1439,7 +1631,7 @@ export const guides: Guide[] = [
     "id": "g-become-project-manager",
     "slug": "how-to-become-a-project-manager",
     "title": "Project Manager guide · Scheduling an event around dependencies",
-    "summary": "A project manager separates effort from elapsed time. Venue approval takes three days and speaker confirmation takes two.",
+    "summary": "Map event dependencies, identify the last possible rehearsal slot and choose when to switch to backup equipment.",
     "readTime": "2 min read",
     "category": "Career Guides",
     "tags": [
@@ -1463,6 +1655,14 @@ export const guides: Guide[] = [
         "body": "Move venue approval back three days. Identify which tasks can continue and explain the updated delivery date to the organizer."
       },
       {
+        "heading": "The last available rehearsal slot",
+        "body": "A Friday showcase needs a two-day equipment setup followed by a one-day rehearsal. The venue opens on Tuesday, leaving Tuesday and Wednesday for setup and Thursday for rehearsal. Posters can be printed on Wednesday by another team. Finishing them early will not recover a lost setup day."
+      },
+      {
+        "heading": "Agree on a decision before the delay",
+        "body": "A supplier now expects to deliver on Wednesday. Ask whether setup can begin off-site or whether a smaller equipment list fits into one day. Set a Tuesday decision time for switching to borrowed equipment. Put the supplier contact, fallback owner and final rehearsal time on the same schedule so everyone knows which answer changes the plan."
+      },
+      {
         "heading": "Where to start learning",
         "body": "Agile & Scrum Principles — Sprint ceremonies, standups, retrospectives.\n\nJira & Resource Scheduling — Managing sprint tickets and Gantt charts."
       }
@@ -1476,7 +1676,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "project-manager-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-project-management"
     ],
@@ -1487,8 +1687,8 @@ export const guides: Guide[] = [
       }
     ],
     "relatedArticleSlugs": [
-      "high-paying-tech-careers-without-coding",
-      "tech-contracting-vs-fulltime-employment"
+      "product-manager-vs-project-manager",
+      "freelancing-as-a-new-developer"
     ],
     "reference": "https://www.atlassian.com/agile/project-management",
     "checkpoint": {
@@ -1500,7 +1700,7 @@ export const guides: Guide[] = [
     "id": "g-become-technical-writer",
     "slug": "how-to-become-a-technical-writer",
     "title": "Technical Writer guide · Writing a first API request for a new reader",
-    "summary": "A technical writer helps readers recognize a correct result. For a fictional timetable service, show the course identifier before describing optional filters.",
+    "summary": "Write a first API request that explains empty results, missing records and the setup steps a new developer needs.",
     "readTime": "2 min read",
     "category": "Career Guides",
     "tags": [
@@ -1524,6 +1724,14 @@ export const guides: Guide[] = [
         "body": "Ask a reader to find the next lecture using only the page. Replace the first unexplained term and document what a missing course returns."
       },
       {
+        "heading": "Make a first request teach the response",
+        "body": "Use an invented library API. A reader asks for GET /books/17 and receives a title plus an empty list of available copies. Explain that the book exists and all copies may be out. A missing catalog record is a different case. Give readers one stable sample identifier for each outcome."
+      },
+      {
+        "heading": "Test the instructions without your own environment",
+        "body": "Start with a clean terminal and follow only the published steps. If the first command assumes a base address, show where to set it. Ask a classmate to find the book title in the response and decide whether a copy is available. A successful status alone cannot show whether the reader understood what to do next."
+      },
+      {
         "heading": "Where to start learning",
         "body": "Technical Writing Fundamentals — Writing clear developer documentation and user guides.\n\nDocs-as-Code & Git — Managing Markdown docs in GitHub repositories."
       }
@@ -1539,7 +1747,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "technical-writer-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-markdown"
     ],
@@ -1550,8 +1758,8 @@ export const guides: Guide[] = [
       }
     ],
     "relatedArticleSlugs": [
-      "remote-work-tech-careers",
-      "high-paying-tech-careers-without-coding"
+      "technical-writer-interview-prep",
+      "how-to-contribute-to-open-source"
     ],
     "reference": "https://developers.google.com/tech-writing",
     "checkpoint": {
@@ -1563,7 +1771,7 @@ export const guides: Guide[] = [
     "id": "g-become-business-analyst",
     "slug": "how-to-become-a-business-analyst",
     "title": "Business Analyst guide · Making an approval delay measurable",
-    "summary": "A business analyst might discover that a three-day delay contains only twelve minutes of staff work.",
+    "summary": "Measure approval delays by separating queue time from applicant waiting time, including a worked example with a returned invoice.",
     "readTime": "2 min read",
     "category": "Career Guides",
     "tags": [
@@ -1587,6 +1795,14 @@ export const guides: Guide[] = [
         "body": "Write a measurable acceptance test for a complete request and a second one for missing paperwork. Explain where the timer starts and stops."
       },
       {
+        "heading": "Stop the clock when the request leaves the queue",
+        "body": "A form arrives Monday at 09:00. At 11:00 an approver requests a missing invoice. The applicant supplies it Tuesday at 10:00 and approval follows at noon. Total elapsed time is 27 hours. The request spent four hours with the approval team and 23 awaiting the applicant, assuming continuous elapsed hours."
+      },
+      {
+        "heading": "Choose a metric both sides recognize",
+        "body": "Keep end-to-end time for the applicant’s experience and queue time for staffing decisions. If working hours matter, agree on a calendar before comparing departments. Reopen the same request twice in a test and check that both waiting intervals are counted once. A single “last updated” field cannot recover that history."
+      },
+      {
         "heading": "Where to start learning",
         "body": "Requirements Gathering & Flowcharts — Writing BRDs and process flow diagrams.\n\nSQL & Data Reporting — Extracting data and auditing operational metrics."
       }
@@ -1602,7 +1818,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "business-analyst-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-excel"
     ],
@@ -1613,8 +1829,8 @@ export const guides: Guide[] = [
       }
     ],
     "relatedArticleSlugs": [
-      "how-to-switch-careers-into-tech",
-      "how-to-transition-from-non-tech-role"
+      "business-analyst-interview-prep",
+      "operations-to-business-analyst"
     ],
     "reference": "https://www.atlassian.com/agile/project-management",
     "checkpoint": {
@@ -1626,7 +1842,7 @@ export const guides: Guide[] = [
     "id": "g-become-systems-analyst",
     "slug": "how-to-become-a-systems-analyst",
     "title": "Systems Analyst guide · Tracing a student status across two systems",
-    "summary": "A systems analyst asks which application can change enrollment and which only displays a copy.",
+    "summary": "Trace student status changes across two systems and design a reconciliation rule for delayed, repeated or missing messages.",
     "readTime": "2 min read",
     "category": "Career Guides",
     "tags": [
@@ -1650,6 +1866,14 @@ export const guides: Guide[] = [
         "body": "Trace a late enrollment through the next synchronization. Identify which system owns enrollment status and how a delayed event should be handled."
       },
       {
+        "heading": "A late message can undo a correction",
+        "body": "The registrar issues status revision 18 for a withdrawal and revision 19 for reinstatement. The learning portal receives 19 first. If it treats the last arrival as the latest decision, the subsequent delivery of 18 removes access from a reinstated student."
+      },
+      {
+        "heading": "Write a reconciliation rule",
+        "body": "Store the last applied revision for each enrollment and record older arrivals without reapplying them. This works for complete status snapshots. If each message describes only a change, a missing earlier event may matter. Ask the registrar for the current authoritative record when a gap appears. Test the same revision twice and confirm it triggers only one notification."
+      },
+      {
         "heading": "Where to start learning",
         "body": "Interview a user — Ask a student to describe course enrollment. Record each decision and delay.\n\nMap information flows — Draw how the course catalog, student records and timetable share data. Identify the owner of each field.\n\nDefine acceptance tests — Write expected outcomes for a full class, a schedule clash and successful enrollment. Review with a student."
       }
@@ -1665,7 +1889,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "systems-analyst-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-system-architecture"
     ],
@@ -1689,7 +1913,7 @@ export const guides: Guide[] = [
     "id": "g-become-digital-marketer",
     "slug": "how-to-become-a-digital-marketer",
     "title": "Digital Marketing Specialist guide · Choosing a campaign metric for a student club",
-    "summary": "A digital marketer must decide where the next hour of effort goes. If the club has an existing mailing list, a reminder may reach a small audience cheaply.",
+    "summary": "Compare email and poster campaigns using visits, registrations and attendance. Decide how to credit people who saw both.",
     "readTime": "2 min read",
     "category": "Career Guides",
     "tags": [
@@ -1713,6 +1937,14 @@ export const guides: Guide[] = [
         "body": "Email converts 10% and social converts 6%. Describe why total signups, conversion rate and acquisition cost could support different decisions."
       },
       {
+        "heading": "Follow the campaign through the door",
+        "body": "A club shares a workshop through email and posters. Email attracts 80 visits, 24 registrations and 12 attendees. Posters attract 40 visits, 16 registrations and 14 attendees. Email wins on visits. Posters bring two more people to the workshop from half the visits. Neither observation tells you what would have happened without promotion."
+      },
+      {
+        "heading": "Account for people who saw both invitations",
+        "body": "A student scans the poster and later follows the email link to register. Decide whether your report credits the first visit or the final registration link. Count the student once in the attendance total. Keep an unknown source category for direct visits and compare how much the conclusion depends on that choice."
+      },
+      {
         "heading": "Where to start learning",
         "body": "SEO & Content Strategy — Keyword research, search intent, on-page SEO.\n\nPaid Acquisition & Analytics — Google Search Ads, conversion funnel analysis."
       }
@@ -1728,7 +1960,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "digital-marketing-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-data-analysis"
     ],
@@ -1752,7 +1984,7 @@ export const guides: Guide[] = [
     "id": "g-become-seo-specialist",
     "slug": "how-to-become-an-seo-specialist",
     "title": "SEO Specialist guide · Matching a SQL lesson to a search question",
-    "summary": "An SEO specialist distinguishes someone looking for a definition from someone trying to produce a result.",
+    "summary": "Match a SQL lesson to a search question and diagnose why clicks can rise while the overall click-through rate falls.",
     "readTime": "2 min read",
     "category": "Career Guides",
     "tags": [
@@ -1776,6 +2008,14 @@ export const guides: Guide[] = [
         "body": "Give a reader the two titles without the pages. Check whether they can pick the practice exercise and identify what they will learn."
       },
       {
+        "heading": "Read the question behind a SQL search",
+        "body": "“Count orders per customer” can mean a list of buyers or a list of everyone, including people who bought nothing. Put a customer with no orders in the opening dataset. A reader who needs the second interpretation can immediately tell whether the lesson addresses it."
+      },
+      {
+        "heading": "Diagnose a misleading improvement",
+        "body": "Suppose the page receives 20 clicks from 400 appearances one week and 24 from 800 the next. Clicks increased, while the click rate fell from 5% to 3%. Check which queries gained visibility before rewriting the title. A broader set of beginner searches can change the average even when the original query continues to perform well."
+      },
+      {
         "heading": "Where to start learning",
         "body": "Keyword Research & Search Intent — Identifying high-converting keyword targets.\n\nTechnical SEO Audits — Resolving crawl errors, canonical tags, speed tuning."
       }
@@ -1791,7 +2031,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "seo-specialist-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-seo"
     ],
@@ -1814,7 +2054,7 @@ export const guides: Guide[] = [
     "id": "g-become-content-strategist",
     "slug": "how-to-become-a-content-strategist",
     "title": "Content Strategist guide · Planning a series that avoids duplicate pages",
-    "summary": "A content strategist can turn a broad topic into a sequence of decisions. A student choosing a language needs tradeoffs.",
+    "summary": "Plan two related SQL lessons, test where their examples overlap and decide whether to combine them or link them together.",
     "readTime": "2 min read",
     "category": "Career Guides",
     "tags": [
@@ -1838,6 +2078,14 @@ export const guides: Guide[] = [
         "body": "Trace a reader from a broad question to one completed action. Merge overlapping outlines and identify where a link would help."
       },
       {
+        "heading": "Give two editors different promises",
+        "body": "One editor proposes “SQL joins for beginners” and another proposes “Why my customer count doubled.” Both use customers and orders. The first lesson should help someone choose a join. The second should help someone diagnose a report after choosing one. Give each a different opening question and expected output."
+      },
+      {
+        "heading": "Use the sample data as an editorial test",
+        "body": "Ask both writers to sketch their smallest dataset. The join lesson needs an unmatched customer. The counting lesson needs one customer with several orders. If both drafts end up explaining the same missing row with the same query, merge them. If their tests differ, link directly from the relevant mistake to the diagnostic lesson."
+      },
+      {
         "heading": "Where to start learning",
         "body": "Audit existing pages — List ten posts with their audience, purpose and date. Flag overlaps and missing topics.\n\nPlan a series — Turn three recurring reader questions into briefs with a headline, evidence and a next action.\n\nEvaluate a draft — Ask two readers to find the next event in your draft. Revise the page based on where they got stuck."
       }
@@ -1853,7 +2101,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "content-strategist-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-communication"
     ],
@@ -1876,7 +2124,7 @@ export const guides: Guide[] = [
     "id": "g-become-it-support-specialist",
     "slug": "how-to-become-an-it-support-specialist",
     "title": "IT Support Specialist guide · Documenting a printer problem another technician can solve",
-    "summary": "An IT support specialist starts by finding out who is affected. A paused local queue can prevent one student from printing while others succeed.",
+    "summary": "Narrow a printing issue with a test document and write a handover that preserves useful details without exposing private files.",
     "readTime": "2 min read",
     "category": "Career Guides",
     "tags": [
@@ -1900,6 +2148,14 @@ export const guides: Guide[] = [
         "body": "Have a classmate follow the note. Verify the test page prints, then document the resolution and when the issue should be escalated."
       },
       {
+        "heading": "Separate the waiting document from the printer",
+        "body": "A student sends a twelve-page report and sees no output. A test page from the same computer prints immediately. That result narrows the investigation, but it does not prove the original document is damaged. The report might request a paper size the printer is waiting for."
+      },
+      {
+        "heading": "Record what changed between attempts",
+        "body": "Use a disposable one-page document with the same paper settings. If the printer asks for a different tray, note the requested size and the size actually loaded. Record the queue name, time and visible message without including the student’s report. Confirm that pending copies have been handled before asking the student to send the report again."
+      },
+      {
         "heading": "Where to start learning",
         "body": "Record a ticket — Document a simulated printing issue. Include expected behavior, device details and impact.\n\nIsolate the issue — Check the selected printer, queue and connection separately. Record the outcome of each check.\n\nWrite a reusable fix — Turn your findings into a short checklist with an escalation point. Ask a classmate to try it."
       }
@@ -1914,7 +2170,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "it-support-specialist-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-communication"
     ],
@@ -1937,8 +2193,8 @@ export const guides: Guide[] = [
     "id": "g-learn-javascript",
     "slug": "how-to-learn-javascript",
     "title": "JavaScript · Filtering a course catalog",
-    "summary": "JavaScript’s filter method builds a new array containing the items that pass a test. A search box needs to run that test against the full catalog each time.",
-    "readTime": "2 min read",
+    "summary": "Filter a JavaScript course catalog by multiple words across title and category, then check spaces, punctuation and empty queries.",
+    "readTime": "3 min read",
     "category": "Skill Guides",
     "tags": [
       "JavaScript",
@@ -1962,6 +2218,18 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Compare the results for “data”, “ DATA ” and an empty query. Clearing the input should restore every course in its original order."
+      },
+      {
+        "heading": "Search across words in different fields",
+        "body": "A catalog lists “Introduction to Drawing” under Design. A student searches for “design drawing.” Testing the entire phrase against the title returns nothing. Decide whether every word must appear somewhere in the record. For that rule, combine the title and category, normalize case, split the trimmed query on whitespace and check every term against the combined string."
+      },
+      {
+        "heading": "Make the edge cases visible",
+        "body": "Try “drawing design,” two spaces between words, a blank query and “redesign.” The first two should agree. A blank query should restore the catalog. Substring matching also finds “design” inside “redesign.” If that surprises students, compare whole words and document how you treat punctuation in course names such as C++."
+      },
+      {
+        "heading": "JavaScript example · Match every term",
+        "body": "const courses = [\n  {title: \"Introduction to Drawing\", category: \"Design\"},\n  {title: \"Drawing Graphs\", category: \"Math\"}\n];\nfunction findCourses(input) {\n  const terms = input.trim().toLowerCase().split(/\\s+/);\n  return courses.filter(course => {\n    const text = (course.title + \" \" + course.category).toLowerCase();\n    return terms.every(term => text.includes(term));\n  });\n}\nconsole.assert(findCourses(\" design  DRAWING \").length === 1);\nconsole.assert(findCourses(\"\").length === 2);"
       }
     ],
     "relatedCareerSlugs": [
@@ -1980,13 +2248,13 @@ export const guides: Guide[] = [
         "answer": "Every string includes the empty string. After trimming whitespace, an empty query therefore matches every entry. Make that behavior deliberate. If your product should show suggestions instead, branch before filtering and test a query made entirely of spaces."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-frontend-developer"
     ],
     "relatedArticleSlugs": [
-      "how-to-choose-your-first-programming-language",
-      "tech-career-roadmap-for-beginners"
+      "frontend-system-design-interview",
+      "how-to-choose-your-first-programming-language"
     ],
     "reference": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter",
     "checkpoint": {
@@ -1998,7 +2266,7 @@ export const guides: Guide[] = [
     "id": "g-learn-typescript",
     "slug": "how-to-learn-typescript",
     "title": "TypeScript · Representing loading, failure and success",
-    "summary": "A loading flag, an error string and a list of rows can describe contradictory states.",
+    "summary": "Represent loading, errors and successful empty responses in TypeScript. Add a refreshing state and find unhandled branches.",
     "readTime": "2 min read",
     "category": "Skill Guides",
     "tags": [
@@ -2023,6 +2291,14 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Try reading rows before checking the state. The compiler should flag that access. Add a branch for each state and explain why the warning disappears."
+      },
+      {
+        "heading": "A successful response can contain zero rows",
+        "body": "Consider a timetable search that returns an empty array on Friday. A screen that treats an empty array as a reason to keep loading will leave the student waiting forever. Give the successful result a tag and a required rows field. Inside that branch, use the length to decide whether to show a timetable or a message about Friday."
+      },
+      {
+        "heading": "Add a state you forgot to design",
+        "body": "Introduce a refreshing state that keeps yesterday’s rows visible while the next request runs. A switch that assigns its unhandled value to never will now expose missing decisions during type checking. Decide whether the old results can still be selected and label them clearly until the refresh succeeds."
       }
     ],
     "relatedCareerSlugs": [
@@ -2041,7 +2317,7 @@ export const guides: Guide[] = [
         "answer": "An empty result tells someone to widen the search. A loading result tells them to wait. If both look like an empty array the interface can flash an incorrect message while a request is still in flight. Test both states independently."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-javascript"
     ],
@@ -2058,8 +2334,8 @@ export const guides: Guide[] = [
     "id": "g-learn-html-css",
     "slug": "how-to-learn-html-css",
     "title": "HTML5 & CSS3 · Creating an accessible timetable",
-    "summary": "A timetable has two axes. A room number becomes useful when its weekday and time remain clear.",
-    "readTime": "1 min read",
+    "summary": "Build an accessible HTML timetable with row and column headers, wrapped room names and keyboard-friendly scrolling.",
+    "readTime": "2 min read",
     "category": "Skill Guides",
     "tags": [
       "HTML5 & CSS3",
@@ -2084,6 +2360,14 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "At 320 pixels the table can scroll within its container while the rest of the page stays in place. Check that each value has an understandable header."
+      },
+      {
+        "heading": "Make a single cell understandable on its own",
+        "body": "A timetable cell reads “Room 4.” Someone navigating cell by cell also needs the day and time. Put weekdays in column headers and times in row headers, with scope values of col and row respectively. A caption can identify the term and section without repeating that information in every cell."
+      },
+      {
+        "heading": "Try a room change on a small screen",
+        "body": "Replace Room 4 with “Engineering Building, second floor, room 214.” Let the text wrap. If the table still needs more space, confine horizontal scrolling to its wrapper and make the region reachable by keyboard. Check that the rest of the page remains readable without sideways movement and that a changed room has a text label alongside its color."
       }
     ],
     "relatedCareerSlugs": [
@@ -2096,7 +2380,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "frontend-developer-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-responsive-design"
     ],
@@ -2119,8 +2403,8 @@ export const guides: Guide[] = [
     "id": "g-learn-react",
     "slug": "how-to-learn-react",
     "title": "React.js · Keeping checkboxes attached to the right book",
-    "summary": "React uses keys to match items between renders. The first row in a sorted reading list can represent a completely different book after a sort.",
-    "readTime": "1 min read",
+    "summary": "Keep React checkboxes attached to the right records after sorting and filtering, even when two books share a title.",
+    "readTime": "2 min read",
     "category": "Skill Guides",
     "tags": [
       "React.js",
@@ -2145,6 +2429,14 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Select a title and reverse the sort. The same title must remain selected. Repeat with duplicate book names to see why names make unreliable keys."
+      },
+      {
+        "heading": "Reproduce an identity bug with two identical titles",
+        "body": "Put two copies of the same novel in a list with inventory numbers 17 and 42. Check 42 and sort by inventory number in reverse. A title cannot identify the checked copy, and a position describes a different copy after sorting. Use the inventory number for both the component key and the selection record."
+      },
+      {
+        "heading": "Decide what filtering means for selection",
+        "body": "Hide the checked book with a filter. If selection survives filtering, a bulk action could affect records the reader cannot see. Display the total selected and the number hidden, or explicitly limit the action to visible records. Restore the filter and verify the chosen policy with both copies present."
       }
     ],
     "relatedCareerSlugs": [
@@ -2157,7 +2449,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "react-developer-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-javascript"
     ],
@@ -2180,8 +2472,8 @@ export const guides: Guide[] = [
     "id": "g-learn-nextjs",
     "slug": "how-to-learn-nextjs",
     "title": "Next.js · Deciding what belongs in a client component",
-    "summary": "In the Next.js App Router, a book page can prepare its title and description on the server.",
-    "readTime": "1 min read",
+    "summary": "Choose a server and client component boundary in Next.js and keep a bookmark usable when browser storage is unavailable.",
+    "readTime": "2 min read",
     "category": "Skill Guides",
     "tags": [
       "Next.js",
@@ -2201,6 +2493,14 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "View the HTML with JavaScript disabled. The description should still be readable. Explain which part needs access to browser storage."
+      },
+      {
+        "heading": "Draw the boundary around the bookmark",
+        "body": "A course page includes a description, an instructor biography and a bookmark that changes immediately when clicked. Only the bookmark needs browser storage and an event handler. Render the description and biography on the server, then pass a small course identifier into the interactive component. Moving the entire page into the client would also bring along its client-side dependencies."
+      },
+      {
+        "heading": "Check the initial render",
+        "body": "Open a bookmarked course in a fresh tab. The server cannot see a value stored only in that browser. Use a consistent initial state and read the saved choice after the component mounts. Check the page with storage unavailable too. The course text should still be readable even if the bookmark cannot persist."
       }
     ],
     "relatedCareerSlugs": [
@@ -2213,7 +2513,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "react-developer-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-full-stack-developer"
     ],
@@ -2236,8 +2536,8 @@ export const guides: Guide[] = [
     "id": "g-learn-python",
     "slug": "how-to-learn-python",
     "title": "Python · Grouping study sessions",
-    "summary": "Group study sessions with a Python dictionary, normalize subject names and test what happens with missing labels and invalid minutes.",
-    "readTime": "3 min read",
+    "summary": "Group study minutes with a Python dictionary, normalize labels and test subject totals against a worked dataset.",
+    "readTime": "4 min read",
     "category": "Skill Guides",
     "tags": [
       "Python",
@@ -2281,6 +2581,14 @@ export const guides: Guide[] = [
       {
         "heading": "Extend the report",
         "body": "Produce a second dictionary that counts sessions per subject. Divide each total by its session count to calculate average duration. SQL has two sessions averaging 15 minutes. Python has one session averaging 15 minutes. The averages match even though the total workload differs. Decide which result would help you plan your next study week."
+      },
+      {
+        "heading": "Totals can be correct while the groups are wrong",
+        "body": "Try a second dataset with three sessions, “SQL” for 20 minutes, “ sql ” for 15 and “Python” for 25. A dictionary keyed by the raw label produces three rows totaling 60 minutes. A grand-total test passes even though the learner expects SQL to show 35 minutes."
+      },
+      {
+        "heading": "Keep a display label and a grouping key",
+        "body": "Trim outside whitespace and use casefold for the grouping key. Preserve a preferred spelling separately so Python still looks natural in the output. Test the exact keys and their individual totals. Add an empty label and a zero-minute session. Decide whether each is an error or a legitimate entry before making the program silently discard it."
       }
     ],
     "relatedCareerSlugs": [
@@ -2300,7 +2608,7 @@ export const guides: Guide[] = [
         "answer": "It cannot know that “DBMS” and “database systems” are aliases. If you want those entries combined, define an explicit mapping and keep the original input available for corrections. Do not silently combine two classes just because their labels look similar."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-data-analyst"
     ],
@@ -2318,8 +2626,8 @@ export const guides: Guide[] = [
     "id": "g-learn-sql",
     "slug": "how-to-learn-sql",
     "title": "SQL · Counting records with a left join",
-    "summary": "Write a left join in SQLite and see how COUNT(*), COUNT(column) and the position of a filter change a report of student loans.",
-    "readTime": "3 min read",
+    "summary": "Count zero-loan students using SQL LEFT JOIN and COUNT. See why filtering dates in WHERE can remove students from the report.",
+    "readTime": "4 min read",
     "category": "Skill Guides",
     "tags": [
       "SQL",
@@ -2363,6 +2671,18 @@ export const guides: Guide[] = [
       {
         "heading": "Check that your totals reconcile",
         "body": "Insert a fourth student who shares Ali’s name but has a different ID. The original student should still have two loans and the new one should have zero. Grouping only by name would mix their activity. As a final check, sum the counts for the unfiltered report. They should equal the number of loans that reference a known student."
+      },
+      {
+        "heading": "A date filter can remove the people you meant to keep",
+        "body": "Give Sara one loan in December, Ali two in January and Noor none. The task asks for January counts for every student. A date condition in WHERE removes Sara’s December row and Noor’s unmatched row. Adding an exception for a null loan ID saves Noor but still loses Sara, because her December loan found a match."
+      },
+      {
+        "heading": "Narrow the matches before counting",
+        "body": "Place the January range alongside the student ID in the join condition. Use January 1 as an inclusive start and February 1 as an exclusive end. Count a non-null loan ID and group by the student’s stable ID. The expected counts are Ali 2, Sara 0 and Noor 0. Move a loan to midnight on February 1 and check the result again."
+      },
+      {
+        "heading": "SQLite example · Run independently of the earlier tables",
+        "body": "WITH roster(id, name) AS (\n  VALUES (1, 'Ali'), (2, 'Sara'), (3, 'Noor')\n), dated_loans(id, student_id, borrowed) AS (\n  VALUES (10, 1, '2026-01-03'), (11, 1, '2026-01-31'),\n         (12, 2, '2025-12-21')\n)\nSELECT s.name, COUNT(l.id) AS january_loans\nFROM roster AS s\nLEFT JOIN dated_loans AS l\n  ON s.id = l.student_id\n AND l.borrowed >= '2026-01-01'\n AND l.borrowed < '2026-02-01'\nGROUP BY s.id, s.name\nORDER BY s.id;"
       }
     ],
     "relatedCareerSlugs": [
@@ -2382,13 +2702,13 @@ export const guides: Guide[] = [
         "answer": "A name may be unique in a small sample by coincidence. Adding another student with the same name could combine their totals. Grouping on an identifier keeps their histories separate even if a report displays identical names."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-data-analyst"
     ],
     "relatedArticleSlugs": [
-      "how-to-switch-careers-into-tech",
-      "how-to-choose-your-first-programming-language"
+      "sql-interview-questions-and-answers",
+      "excel-analyst-to-data-analyst"
     ],
     "reference": "https://www.sqlite.org/lang_select.html",
     "checkpoint": {
@@ -2400,7 +2720,7 @@ export const guides: Guide[] = [
     "id": "g-learn-nodejs",
     "slug": "how-to-learn-nodejs",
     "title": "Node.js · Reading a timetable file with Node.js",
-    "summary": "A command-line program must first find a file, then parse its contents and finally check its meaning.",
+    "summary": "Read a timetable file in Node.js and distinguish a missing file, an empty file and a path resolved from the wrong directory.",
     "readTime": "2 min read",
     "category": "Skill Guides",
     "tags": [
@@ -2425,6 +2745,14 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Give the script an empty list, a missing file and a broken document. Make each result understandable without showing a stack trace."
+      },
+      {
+        "heading": "Explain why a file exists but cannot be found",
+        "body": "A timetable script runs from the project root, then fails when launched from a different folder. A relative filename passed to a file reader can resolve against the process working directory. Print that directory and the intended file location in a local rehearsal. Compare the two launches before changing permissions or copying files."
+      },
+      {
+        "heading": "Choose who supplies the path",
+        "body": "For a bundled example in an ES module, resolve the sample relative to import.meta.url. For a filename typed by a user, document how it resolves from their current folder. Try an existing empty file and a missing file separately. An empty timetable and a file that could not be opened require different messages."
       }
     ],
     "relatedCareerSlugs": [
@@ -2437,7 +2765,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "nodejs-developer-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-backend-developer"
     ],
@@ -2460,8 +2788,8 @@ export const guides: Guide[] = [
     "id": "g-learn-express",
     "slug": "how-to-learn-express",
     "title": "Express.js · Designing a small Express route",
-    "summary": "A route such as GET /books/17 contains text even if your catalog uses numeric IDs. Validate the entire parameter before conversion.",
-    "readTime": "1 min read",
+    "summary": "Validate Express route parameters, reject malformed room numbers and distinguish bad requests from valid IDs with no result.",
+    "readTime": "2 min read",
     "category": "Skill Guides",
     "tags": [
       "Express.js",
@@ -2482,6 +2810,18 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Check a valid ID, a malformed ID and an unknown ID. Explain why the last two deserve different responses."
+      },
+      {
+        "heading": "A number at the beginning is not enough",
+        "body": "A room lookup expects a positive integer such as 12. A permissive conversion can interpret “12west” as 12 and return a real room for a malformed request. Decide whether the whole identifier must consist of decimal digits and whether leading zeroes are meaningful before converting it."
+      },
+      {
+        "heading": "Give each outcome a test",
+        "body": "Use a small in-memory collection containing room 12. Request 12, 12west, 0 and a valid but absent room 13. Under a positive-integer policy the expected statuses are 200, 400, 400 and 404. Check the body as well. A missing room should never be returned as a successful response with an empty object."
+      },
+      {
+        "heading": "JavaScript example · Check a room ID before lookup",
+        "body": "function roomStatus(raw, rooms) {\n  if (!/^[1-9]\\d*$/.test(raw)) return 400;\n  const id = Number(raw);\n  if (!Number.isSafeInteger(id)) return 400;\n  return rooms.has(id) ? 200 : 404;\n}\nconst rooms = new Set([12]);\nconsole.assert(roomStatus(\"12\", rooms) === 200);\nconsole.assert(roomStatus(\"12west\", rooms) === 400);\nconsole.assert(roomStatus(\"0\", rooms) === 400);\nconsole.assert(roomStatus(\"13\", rooms) === 404);"
       }
     ],
     "relatedCareerSlugs": [
@@ -2494,7 +2834,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "nodejs-developer-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-backend-developer"
     ],
@@ -2517,8 +2857,8 @@ export const guides: Guide[] = [
     "id": "g-learn-git",
     "slug": "how-to-learn-git",
     "title": "Git · Reviewing a change before merging",
-    "summary": "Git keeps a committed version, a staged version and the file you are editing. Edit one sentence, stage it, then edit another sentence in the same file.",
-    "readTime": "1 min read",
+    "summary": "Compare staged and unstaged changes in Git, inspect the exact patch for a commit and keep unrelated edits out of a review.",
+    "readTime": "2 min read",
     "category": "Skill Guides",
     "tags": [
       "Git",
@@ -2542,6 +2882,14 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Use the log to identify which commit introduced the test. Explain how a teammate could review the documentation change independently."
+      },
+      {
+        "heading": "Review the version that will actually be committed",
+        "body": "Change a timetable heading, stage the file, then fix a second typo in the same file without staging it. A normal git diff shows the newer change. Run git diff --cached to see the staged heading. Someone reviewing only the first command may think the typo is the entire change."
+      },
+      {
+        "heading": "Keep the review small enough to explain",
+        "body": "Use git status to identify files that have both staged and unstaged edits. If the typo belongs with the heading, stage it deliberately and read the staged diff again. If it belongs elsewhere, leave it for a separate commit. Remember that a local browser preview can include changes missing from the staged version."
       }
     ],
     "relatedCareerSlugs": [
@@ -2555,7 +2903,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "software-developer-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-software-developer"
     ],
@@ -2579,8 +2927,8 @@ export const guides: Guide[] = [
     "id": "g-learn-docker",
     "slug": "how-to-learn-docker",
     "title": "Docker images and runtime settings",
-    "summary": "An image packages application files and their runtime. A container starts a process from that image with a particular configuration.",
-    "readTime": "1 min read",
+    "summary": "Compare Docker build settings with runtime configuration by starting two containers with different display names.",
+    "readTime": "2 min read",
     "category": "Skill Guides",
     "tags": [
       "Docker",
@@ -2600,6 +2948,14 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Both runs should use the same image. Show which setting changes at runtime and why you did not bake it into the build."
+      },
+      {
+        "heading": "One image, two independent settings",
+        "body": "Imagine a timetable server that reads DISPLAY_NAME when it starts. Start two containers from the same image with different display names. If both pages show the name used during the build, the value may have been embedded in a generated file. Replacing an environment variable at startup cannot rewrite text already compiled into that file."
+      },
+      {
+        "heading": "Locate the moment a value is read",
+        "body": "Draw three columns for build, startup and request time. Place the setting in the column where the application reads it. Change the setting and recreate just one container. Confirm the original container stays unchanged. Then open a new browser session to distinguish a cached response from a value embedded in the image."
       }
     ],
     "relatedCareerSlugs": [
@@ -2619,7 +2975,7 @@ export const guides: Guide[] = [
         "answer": "Changes to its writable layer belong to that container. A fresh container from the same image begins with the packaged files. Use a disposable demonstration to compare the two and document which data must survive replacement."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-devops-engineer"
     ],
@@ -2636,8 +2992,8 @@ export const guides: Guide[] = [
     "id": "g-learn-kubernetes",
     "slug": "how-to-learn-kubernetes",
     "title": "Kubernetes · Following traffic during a rollout",
-    "summary": "A Deployment describes a desired workload and manages ReplicaSets. A Service uses a selector to find the intended pods.",
-    "readTime": "1 min read",
+    "summary": "Trace Kubernetes traffic during a rollout and explain how startup time, readiness and service selection affect search results.",
+    "readTime": "2 min read",
     "category": "Skill Guides",
     "tags": [
       "Kubernetes",
@@ -2657,6 +3013,14 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Explain how a readiness check stops a starting replica from receiving traffic. Label the selector that connects a Service to the right pods."
+      },
+      {
+        "heading": "A running process may still be warming up",
+        "body": "A timetable service loads a course catalog into memory. Its process starts in one second and the catalog takes another twenty. If readiness reports success immediately, a student may see an empty catalog during every rollout. Define a small check that confirms the required catalog version is available before the instance serves searches."
+      },
+      {
+        "heading": "Trace a rollout by version",
+        "body": "Draw three old instances and one new instance. Mark which ones are ready, which match the Service selector and which version each response identifies. Simulate the new instance failing its readiness check. Existing healthy instances should keep serving within the rollout limits. Restarting a healthy process merely because a dependency is slow can prolong the disruption."
       }
     ],
     "relatedCareerSlugs": [
@@ -2669,7 +3033,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "devops-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-an-sre"
     ],
@@ -2692,8 +3056,8 @@ export const guides: Guide[] = [
     "id": "g-learn-aws",
     "slug": "how-to-learn-aws",
     "title": "AWS · Estimating storage and transfer for a gallery",
-    "summary": "Object storage holds files while data transfer measures what leaves the service. Repeated views can move far more data than the originals occupy.",
-    "readTime": "1 min read",
+    "summary": "Estimate storage, request counts and data transfer for an AWS photo gallery with thumbnails and full-size images.",
+    "readTime": "2 min read",
     "category": "Skill Guides",
     "tags": [
       "AWS",
@@ -2713,6 +3077,18 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "The originals occupy 200 MB and full views transfer about 10,000 MB before caching. Calculate how smaller previews would change the estimate."
+      },
+      {
+        "heading": "Count the thumbnails separately",
+        "body": "A gallery stores 1,000 original photos at 4 MB each and a preview for each at 100 KB. Using decimal units gives 4 GB of originals and 0.1 GB of previews. A visitor who loads 20 previews and opens two originals requests about 10 MB. Loading all twenty originals immediately would request 80 MB."
+      },
+      {
+        "heading": "Model the change in viewing habits",
+        "body": "At 5,000 visits those designs request roughly 50 GB and 400 GB respectively before caching. Keep stored bytes, delivered bytes and request counts on separate lines. Include preview generation and storage alongside the transfer savings. Apply current rates for the chosen region and delivery path only after the units and assumptions are clear."
+      },
+      {
+        "heading": "Python example · Estimate decimal gigabytes",
+        "body": "def delivered_gb(visits, previews, originals):\n    megabytes = previews * 0.1 + originals * 4\n    return visits * megabytes / 1000\n\nassert delivered_gb(5000, 20, 2) == 50\nassert delivered_gb(5000, 0, 20) == 400"
       }
     ],
     "relatedCareerSlugs": [
@@ -2726,7 +3102,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "aws-cloud-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-devops-engineer"
     ],
@@ -2749,8 +3125,8 @@ export const guides: Guide[] = [
     "id": "g-learn-data-analysis",
     "slug": "how-to-learn-data-analysis",
     "title": "Data Analysis & Visualization · Comparing withdrawal rates fairly",
-    "summary": "A rate needs a numerator and an eligible population covering the same period.",
-    "readTime": "1 min read",
+    "summary": "Compare withdrawal rates across two terms and see how enrollment mix can change an overall rate without changing either course rate.",
+    "readTime": "2 min read",
     "category": "Skill Guides",
     "tags": [
       "Data Analysis & Visualization",
@@ -2771,6 +3147,18 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "The smaller course loses 20% and the larger 10%. Label both denominators on your chart so readers can see why raw counts mislead."
+      },
+      {
+        "heading": "Check whether the class mix changed",
+        "body": "Imagine a department with two courses. In the first term 2 of 20 beginners and 16 of 80 advanced students withdraw. In the second term 8 of 80 beginners and 4 of 20 advanced students withdraw. The overall rate falls from 18% to 12%, yet the beginner rate stays at 10% and the advanced rate stays at 20%."
+      },
+      {
+        "heading": "Choose a chart that explains the apparent improvement",
+        "body": "Show two pairs of bars for the course rates and label each bar with its enrollment. Add the overall rate separately. Recalculate both terms with equal weights for the two courses. Each becomes 15%. The original decline reflects who enrolled, so it cannot establish that a new teaching policy worked."
+      },
+      {
+        "heading": "Python example · Compare weighted and equal rates",
+        "body": "terms = [[(2, 20), (16, 80)], [(8, 80), (4, 20)]]\nfor groups in terms:\n    total = sum(w for w, n in groups) / sum(n for w, n in groups)\n    equal = sum(w / n for w, n in groups) / len(groups)\n    print(f\"{total:.0%} overall, {equal:.0%} equally weighted\")\n# 18% overall, 15% equally weighted\n# 12% overall, 15% equally weighted"
       }
     ],
     "relatedCareerSlugs": [
@@ -2783,7 +3171,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "data-analyst-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-data-analyst"
     ],
@@ -2806,7 +3194,7 @@ export const guides: Guide[] = [
     "id": "g-learn-pandas",
     "slug": "how-to-learn-pandas",
     "title": "Pandas · Investigating an unexpected merge result",
-    "summary": "If each student has several assessments, joining one student row to multiple marks is expected.",
+    "summary": "Diagnose extra rows in a pandas merge, validate key relationships and choose the correct historical price for a sale.",
     "readTime": "2 min read",
     "category": "Skill Guides",
     "tags": [
@@ -2831,6 +3219,14 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Count rows before and after joining. Inspect the repeated ID before deciding whether two marks represent different assessments or a data error."
+      },
+      {
+        "heading": "Predict the row count before merging",
+        "body": "A sales table has two rows for product P. A lookup has three rows for P because it keeps historical prices. Joining on the product alone creates six rows. Each sale appears against all three prices. Summing quantities afterward triples the total even though every individual row looks plausible."
+      },
+      {
+        "heading": "Choose the correct price record",
+        "body": "If the task needs the current price, select one valid current row per product and use a many-to-one validation on the merge. For historical revenue, choose the price in effect on each sale date. Check for overlapping effective dates and preserve the original sale ID. Every sale should have one applicable price or a documented exception."
       }
     ],
     "relatedCareerSlugs": [
@@ -2843,7 +3239,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "data-analyst-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-data-analyst"
     ],
@@ -2854,6 +3250,7 @@ export const guides: Guide[] = [
       }
     ],
     "relatedArticleSlugs": [
+      "accountant-to-data-analyst",
       "excel-analyst-to-data-analyst"
     ],
     "reference": "https://pandas.pydata.org/docs/reference/api/pandas.merge.html",
@@ -2866,8 +3263,8 @@ export const guides: Guide[] = [
     "id": "g-learn-machine-learning",
     "slug": "how-to-learn-machine-learning",
     "title": "Machine Learning & AI · Choosing a baseline for a time series",
-    "summary": "A baseline is a simple prediction whose behavior you understand. For weekly study time, predict the previous week’s total.",
-    "readTime": "1 min read",
+    "summary": "Test a time-series model against daily and weekly baselines using only information available at the forecast deadline.",
+    "readTime": "2 min read",
     "category": "Skill Guides",
     "tags": [
       "Machine Learning & AI",
@@ -2888,6 +3285,14 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Calculate mean absolute error for the baseline and a second model on the same dates. Explain why using future totals would invalidate the comparison."
+      },
+      {
+        "heading": "Give a simple forecast a fair chance",
+        "body": "A canteen sells 100 lunches every Monday and 50 every Sunday. Predicting Monday from Sunday creates a large error even in a perfectly repeating week. Compare yesterday’s value with the value from seven days earlier. A complicated model that beats yesterday but loses to last Monday has yet to earn its extra maintenance."
+      },
+      {
+        "heading": "Simulate the day the prediction was made",
+        "body": "Pick four consecutive Mondays. At each cutoff, use only records available before the order deadline and write down both predictions. If orders close on Saturday, even Sunday’s sales are unavailable. Flag holidays and closures separately. Report the errors for ordinary weeks and unusual weeks so the team knows when a person should review the forecast."
       }
     ],
     "relatedCareerSlugs": [
@@ -2901,7 +3306,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "machine-learning-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-data-scientist"
     ],
@@ -2924,8 +3329,8 @@ export const guides: Guide[] = [
     "id": "g-learn-cybersecurity",
     "slug": "how-to-learn-cybersecurity",
     "title": "Cybersecurity Fundamentals · Deciding what a public timetable can show",
-    "summary": "Data minimization starts with a purpose. Visitors need a course name, room and start time to find a lecture.",
-    "readTime": "1 min read",
+    "summary": "Review public timetable fields for indirect identification and decide what should appear in calendar exports and private views.",
+    "readTime": "2 min read",
     "category": "Skill Guides",
     "tags": [
       "Cybersecurity Fundamentals",
@@ -2946,6 +3351,14 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Create an example public view using only room, course and time. Explain why a private student identifier is unnecessary there."
+      },
+      {
+        "heading": "A label can reveal more than a name",
+        "body": "A public timetable lists a room, a time and “Individual assessment for the only exchange student in Year 3.” Removing the name leaves enough context for classmates to infer who will attend. Read each proposed field alongside the others and ask what a visitor actually needs to decide."
+      },
+      {
+        "heading": "Publish a reduced view",
+        "body": "A public room finder can say “Reserved” with a start and finish time. The participant can receive the appointment details through the private student service. Maintain a list of fields approved for the public view. Check exported calendars and printable versions too. A carefully shortened website heading offers little protection if a downloadable calendar retains the original description."
       }
     ],
     "relatedCareerSlugs": [
@@ -2958,7 +3371,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "cybersecurity-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-cybersecurity-analyst"
     ],
@@ -2981,8 +3394,8 @@ export const guides: Guide[] = [
     "id": "g-learn-ux-ui-design",
     "slug": "how-to-learn-ux-ui-design",
     "title": "UX/UI Design · Making a form error easy to fix",
-    "summary": "A form that says “Invalid submission” forces people to guess. Place an explanation beside the field and give an example of acceptable input.",
-    "readTime": "1 min read",
+    "summary": "Write useful form errors and test how a student can correct two mistakes without losing their other answers.",
+    "readTime": "2 min read",
     "category": "Skill Guides",
     "tags": [
       "UX/UI Design",
@@ -3003,6 +3416,14 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Try submitting without an email using a keyboard. The error must be readable without relying on color and easy to reach."
+      },
+      {
+        "heading": "Explain an error with a repair the user can make",
+        "body": "A student types 03/04 into a date field and sees “Invalid input.” They cannot tell whether the form expects a year, a different order or a later date. Show the required format next to the field before submission. If the date is valid but outside the enrollment period, state the permitted range instead."
+      },
+      {
+        "heading": "Test recovery with several mistakes",
+        "body": "Submit a form with a missing year and an empty course selection. Keep the other answers. Provide an error summary linking to each field and associate the explanation with its control. Fix only the date and resubmit. The summary should now point to the course alone, with the corrected date preserved."
       }
     ],
     "relatedCareerSlugs": [
@@ -3015,7 +3436,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "ux-ui-design-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-ux-designer"
     ],
@@ -3039,8 +3460,8 @@ export const guides: Guide[] = [
     "id": "g-learn-figma",
     "slug": "how-to-learn-figma",
     "title": "Figma · Designing a button that survives translation",
-    "summary": "Build a frame around the label and set its spacing with auto layout. Start with a short label such as Save and replace it with Save a copy to this device.",
-    "readTime": "1 min read",
+    "summary": "Test a Figma button with translated labels, loading states and a narrow parent layout that also contains a price.",
+    "readTime": "2 min read",
     "category": "Skill Guides",
     "tags": [
       "Figma",
@@ -3060,6 +3481,14 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Check the padding at both sizes. Editing the main component should update linked instances while preserving their custom labels."
+      },
+      {
+        "heading": "Test a button inside its real parent",
+        "body": "A short label looks fine on a blank canvas. Put the button beside a price and a secondary action inside a narrow card. Change “Save” to “Save and return to timetable.” If the text overlaps the price, inspect the width rules on both the button and the surrounding row."
+      },
+      {
+        "heading": "Decide where extra space comes from",
+        "body": "Use automatic layout for the label, icon and padding. Try a row that moves the secondary action below the primary one when space runs out. Include a two-line label and a loading state in the component sample. Compare the position of the primary action before and after clicking. A moving target is particularly awkward when someone taps twice."
       }
     ],
     "relatedCareerSlugs": [
@@ -3072,7 +3501,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "ux-ui-design-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-ux-designer"
     ],
@@ -3095,8 +3524,8 @@ export const guides: Guide[] = [
     "id": "g-learn-responsive-design",
     "slug": "how-to-learn-responsive-design",
     "title": "Responsive Web Design · Making a card grid fit narrow screens",
-    "summary": "A grid that fits three short titles can overflow when a single project has an unbroken identifier.",
-    "readTime": "1 min read",
+    "summary": "Calculate a responsive card breakpoint from content width, padding and gaps. Test it with long labels and larger text.",
+    "readTime": "2 min read",
     "category": "Skill Guides",
     "tags": [
       "Responsive Web Design",
@@ -3121,6 +3550,14 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Test at 320, 768 and 1280 pixels. Check the longest title, keyboard focus and the page width at double text size."
+      },
+      {
+        "heading": "Calculate the breakpoint from the content",
+        "body": "A card needs 280 pixels to show its title and two controls comfortably. Two cards with a 20-pixel gap require 580 pixels of usable grid width. With 24 pixels of padding on each side, a full-width page needs at least 628 pixels before the second card fits. A sidebar will change that threshold."
+      },
+      {
+        "heading": "Check widths just below and above the switch",
+        "body": "Try 627, 628 and 629 pixels with the same content. Then repeat with a long unbroken project identifier and larger text. A flexible grid can still overflow if a child refuses to shrink. Allow the child to shrink and wrap the identifier without hiding any characters. Test the grid in its narrowest container too."
       }
     ],
     "relatedCareerSlugs": [
@@ -3133,7 +3570,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "frontend-developer-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-frontend-developer"
     ],
@@ -3156,7 +3593,7 @@ export const guides: Guide[] = [
     "id": "g-learn-java",
     "slug": "how-to-learn-java",
     "title": "Java · Protecting a course enrollment limit",
-    "summary": "A class can keep its enrollment count private and expose an operation that either accepts a student or reports that the class is full.",
+    "summary": "Protect a Java enrollment limit, handle duplicate student IDs and prevent outside code from changing the roster.",
     "readTime": "2 min read",
     "category": "Skill Guides",
     "tags": [
@@ -3181,6 +3618,14 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Enroll up to capacity, then try again. Test that the final call reports failure and leaves the count unchanged."
+      },
+      {
+        "heading": "A duplicate enrollment needs its own decision",
+        "body": "A Java course has two places. Enroll students 11 and 14, then enroll 11 again. If the first check asks only whether the course is full, the existing student receives an alarming rejection. Decide whether a repeat should return the existing enrollment or an explicit already-enrolled result."
+      },
+      {
+        "heading": "Protect the rule from callers",
+        "body": "Keep the collection private and expose a read-only snapshot when callers need the roster. With a set of stable student IDs, check membership before capacity. Test that changing the returned snapshot cannot alter the actual roster. After student 14 withdraws, a new student should be admitted once. Shared access from several workers requires additional coordination beyond this classroom version."
       }
     ],
     "relatedCareerSlugs": [
@@ -3193,7 +3638,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "software-developer-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-backend-developer"
     ],
@@ -3216,8 +3661,8 @@ export const guides: Guide[] = [
     "id": "g-learn-cpp",
     "slug": "how-to-learn-cpp",
     "title": "C++ · Predicting when local objects are destroyed",
-    "summary": "An automatic object in a block is normally destroyed when execution leaves that block. Construct one object outside a pair of braces and a second inside.",
-    "readTime": "1 min read",
+    "summary": "Trace C++ destructors through nested scopes and early returns. Distinguish the lifetime of a pointer from its target.",
+    "readTime": "2 min read",
     "category": "Skill Guides",
     "tags": [
       "C++",
@@ -3241,6 +3686,14 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Predict the order before running. The inner object should be destroyed when its block ends while the outer object remains usable."
+      },
+      {
+        "heading": "Follow lifetime through an early return",
+        "body": "Create a local object named outer at the start of a function. Inside an if block create inner and immediately return. A trace from the destructors should show inner first and outer second. The return skips later statements, but objects that finished construction still leave their scopes."
+      },
+      {
+        "heading": "Compare a local object with a local pointer",
+        "body": "Now let a local pointer refer to an object owned by the caller. Leaving the function ends the pointer variable’s lifetime. The caller’s object remains alive. Draw separate boxes for the pointer and its target. If a function owns a resource, use an object that releases it on destruction and rehearse the same early-return path."
       }
     ],
     "relatedCareerSlugs": [
@@ -3253,7 +3706,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "software-developer-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-software-developer"
     ],
@@ -3276,8 +3729,8 @@ export const guides: Guide[] = [
     "id": "g-learn-csharp",
     "slug": "how-to-learn-csharp",
     "title": "C# · Handling missing marks with nullable numbers",
-    "summary": "A nullable number can represent a recorded value or the absence of a value. With a collection of optional marks, decide which records belong in the denominator.",
-    "readTime": "1 min read",
+    "summary": "Use nullable numbers in C# to separate missing marks from zeros and calculate an average when some grades are pending.",
+    "readTime": "2 min read",
     "category": "Skill Guides",
     "tags": [
       "C#",
@@ -3301,6 +3754,14 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Calculate the mean of zero, ten and one missing result. Excluding only the missing result gives five. Explain why filtering zeros changes it."
+      },
+      {
+        "heading": "A zero mark and an absent mark change different totals",
+        "body": "A student has marks 80, 0 and a missing entry. Among recorded marks the average is 40. Treating the missing entry as zero gives about 26.67. Dropping the recorded zero gives 80. Each result tells a different story, and two of them invent a grading policy."
+      },
+      {
+        "heading": "Define the all-missing case",
+        "body": "Store marks as nullable numbers and count available values before calculating the average. Return a missing result if there are no recorded marks. Use a decimal or floating-point calculation when a fractional average matters. In the interface, show “Awaiting marks” beside the number of pending entries. Reserve an actual zero for an assessed result."
       }
     ],
     "relatedCareerSlugs": [
@@ -3313,7 +3774,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "software-developer-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-backend-developer"
     ],
@@ -3336,7 +3797,7 @@ export const guides: Guide[] = [
     "id": "g-learn-go",
     "slug": "how-to-learn-go",
     "title": "Go · Returning useful errors from a seat counter",
-    "summary": "A seat count can fail because text cannot be converted to an integer or because a valid integer lies outside the allowed range.",
+    "summary": "Return seat availability and errors separately in Go. Test zero capacity, full rooms and inconsistent booking records.",
     "readTime": "2 min read",
     "category": "Skill Guides",
     "tags": [
@@ -3361,6 +3822,14 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Use table-driven tests for an empty string, a word, zero and three. Callers must distinguish a rejected value from a successful result."
+      },
+      {
+        "heading": "A seat count of zero can be a successful answer",
+        "body": "A room with twelve seats and twelve bookings has no space left. A room with twelve seats and thirteen bookings has inconsistent records under a strict capacity policy. Returning zero alone makes the two cases indistinguishable. Use the error result to tell the caller when the calculation cannot be trusted."
+      },
+      {
+        "heading": "Practice the calling code",
+        "body": "Prepare a table with capacity, bookings, expected count and whether an error is expected. Include negative inputs, equal counts and one seat remaining. Check the error before displaying the number. If capacity is invalid, send the record for review. A message saying “Sold out” would conceal the data problem from the organizer."
       }
     ],
     "relatedCareerSlugs": [
@@ -3374,7 +3843,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "backend-developer-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-backend-developer"
     ],
@@ -3397,8 +3866,8 @@ export const guides: Guide[] = [
     "id": "g-learn-php",
     "slug": "how-to-learn-php",
     "title": "PHP · Displaying a submitted title in HTML",
-    "summary": "A title such as Research & Design is valid text. A length check decides whether the title fits the product.",
-    "readTime": "1 min read",
+    "summary": "Display submitted titles in PHP while keeping original text reusable across HTML previews, confirmation pages and exports.",
+    "readTime": "2 min read",
     "category": "Skill Guides",
     "tags": [
       "PHP",
@@ -3422,6 +3891,14 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Test a title containing an ampersand and quotation marks. The page should display those characters correctly and preserve the submitted text."
+      },
+      {
+        "heading": "Trace a title through two displays",
+        "body": "A writer submits “Tea & Coffee <Morning>” as a workshop title. A preview and a confirmation page should both show the literal characters. If one view displays &amp; on screen, it may be encoding text that was already prepared for HTML earlier in the process."
+      },
+      {
+        "heading": "Keep the original value reusable",
+        "body": "Store the intended text and encode it when inserting it into an HTML text node. In PHP, use htmlspecialchars with an explicit UTF-8 encoding and appropriate flags such as ENT_QUOTES and ENT_SUBSTITUTE. Export the original title to a plain text file and compare it with the visible preview. Other output contexts need their own handling."
       }
     ],
     "relatedCareerSlugs": [
@@ -3434,7 +3911,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "backend-developer-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-backend-developer"
     ],
@@ -3457,8 +3934,8 @@ export const guides: Guide[] = [
     "id": "g-learn-excel",
     "slug": "how-to-learn-excel",
     "title": "Excel · Reconciling a pivot table with its source",
-    "summary": "A pivot table summarizes rows according to categories and filters. A total that looks plausible today may be incomplete after someone appends rows tomorrow.",
-    "readTime": "1 min read",
+    "summary": "Reconcile an Excel pivot table with its source by checking ranges, filters, value settings and offsetting monthly discrepancies.",
+    "readTime": "2 min read",
     "category": "Skill Guides",
     "tags": [
       "Excel",
@@ -3478,6 +3955,14 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Append a new expense and refresh. If the totals disagree, inspect the source range and any active filters before changing the formula."
+      },
+      {
+        "heading": "Find the missing amount by subtraction",
+        "body": "Your source sheet totals 12,450 and the pivot reports 11,950. The difference is 500. Before searching for a single 500 transaction, group both views by month. If January is short by 800 and February is high by 300, the original difference hid two separate issues."
+      },
+      {
+        "heading": "Check the range before editing the data",
+        "body": "Compare the last included row with the last actual transaction. Refresh the pivot and note active filters. Check whether the value area is summing numbers or counting entries. Add a temporary row with a distinctive amount to a copy of the workbook. Verify it appears in the intended month after refresh, then remove it and reconcile again."
       }
     ],
     "relatedCareerSlugs": [
@@ -3491,7 +3976,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "data-analyst-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-data-analyst"
     ],
@@ -3502,8 +3987,8 @@ export const guides: Guide[] = [
       }
     ],
     "relatedArticleSlugs": [
-      "how-to-transition-from-non-tech-role",
-      "excel-analyst-to-data-analyst"
+      "excel-analyst-to-data-analyst",
+      "accountant-to-data-analyst"
     ],
     "reference": "https://support.microsoft.com/en-us/excel",
     "checkpoint": {
@@ -3515,8 +4000,8 @@ export const guides: Guide[] = [
     "id": "g-learn-statistics",
     "slug": "how-to-learn-statistics",
     "title": "Statistics · Choosing between a mean and a median",
-    "summary": "The median identifies the middle observation after sorting. The mean shares the total across every observation.",
-    "readTime": "1 min read",
+    "summary": "Calculate mean and median wait times and decide which summary answers a visitor’s question or a service manager’s concern.",
+    "readTime": "2 min read",
     "category": "Skill Guides",
     "tags": [
       "Statistics",
@@ -3540,6 +4025,14 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "The mean is 20 and the median 12. Explain which value you would use for a typical trip and why the longest trip still matters."
+      },
+      {
+        "heading": "One slow request changes the story",
+        "body": "Five students wait 2, 3, 3, 4 and 38 minutes for support. The mean is 10 minutes and the median is 3. The median describes the middle visit well. The mean accounts for all 50 minutes of waiting, including the person who waited longer than the others combined."
+      },
+      {
+        "heading": "Choose the summary for the decision",
+        "body": "If a student asks what a typical visit looks like, show the median and the observed range. If a manager asks whether anyone exceeded a 15-minute target, report one out of five. Check whether 38 was recorded correctly before excluding it. A genuine long wait may reveal a service problem that the median barely notices."
       }
     ],
     "relatedCareerSlugs": [
@@ -3553,7 +4046,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "data-scientist-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-data-analyst"
     ],
@@ -3576,8 +4069,8 @@ export const guides: Guide[] = [
     "id": "g-learn-cloud-computing",
     "slug": "how-to-learn-cloud-computing",
     "title": "Cloud Computing Fundamentals · Designing a useful cloud fallback",
-    "summary": "A cached course description can remain available even when its source is down. A file upload needs an acknowledgment from a durable destination.",
-    "readTime": "1 min read",
+    "summary": "Design a fallback for a cloud transport dashboard that distinguishes cached schedules from stale live predictions.",
+    "readTime": "2 min read",
     "category": "Skill Guides",
     "tags": [
       "Cloud Computing Fundamentals",
@@ -3598,6 +4091,14 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Trace one cached request and one new upload. State what each user sees if storage is temporarily unavailable."
+      },
+      {
+        "heading": "Decide what remains useful when updates stop",
+        "body": "A transport dashboard usually refreshes every minute. At 08:10 the last successful update was 08:02. The regular route map may still help, while a claim that a bus is two minutes away could send someone to the wrong stop. Separate the published schedule from the latest observation."
+      },
+      {
+        "heading": "Rehearse a stale response",
+        "body": "Set the clock forward in a local test and leave the saved response unchanged. Display the time of the last real observation and remove live predictions after an agreed age. Bring the service back with a response older than the cached one. Confirm that the screen does not present that older record as fresh merely because it arrived recently."
       }
     ],
     "relatedCareerSlugs": [
@@ -3611,7 +4112,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "cloud-engineer-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-cloud-engineer"
     ],
@@ -3634,8 +4135,8 @@ export const guides: Guide[] = [
     "id": "g-learn-seo",
     "slug": "how-to-learn-seo",
     "title": "SEO · Matching a page title to search intent",
-    "summary": "A page called SQL Joins promises a broad introduction. A page about counting customers with no orders solves a narrower task.",
-    "readTime": "1 min read",
+    "summary": "Match SEO titles to a reader’s task, test what each title promises and narrow a broad page to the problem it solves.",
+    "readTime": "2 min read",
     "category": "Skill Guides",
     "tags": [
       "SEO",
@@ -3655,6 +4156,14 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Ask a reader what they expect to learn from each title. Remove any promise the lesson does not deliver."
+      },
+      {
+        "heading": "Write a title after looking at the answer",
+        "body": "A page titled “Complete Excel Guide” contains one worked investigation of a pivot table that omits new sales. Someone searching for formulas may leave disappointed. Someone with the exact pivot problem might never recognize the useful result. Try “Why your Excel pivot table misses new rows” and put the range check near the beginning."
+      },
+      {
+        "heading": "Check what a reader would expect next",
+        "body": "Show three candidate titles without their descriptions to a classmate. Ask what they expect to do after reading each page. Compare their answer with the final exercise. If the page explains only one cause, narrow the title further or demonstrate how to distinguish an outdated range from a filter or refresh problem."
       }
     ],
     "relatedCareerSlugs": [
@@ -3667,7 +4176,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "seo-specialist-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-an-seo-specialist"
     ],
@@ -3690,8 +4199,8 @@ export const guides: Guide[] = [
     "id": "g-learn-project-management",
     "slug": "how-to-learn-project-management",
     "title": "Project Management & Agile · Planning around the critical path",
-    "summary": "Suppose a prototype takes two days, testing takes one and revision takes two. Those tasks must follow each other.",
-    "readTime": "1 min read",
+    "summary": "Calculate parallel critical paths for an event and revise the schedule when two tasks need the same person.",
+    "readTime": "2 min read",
     "category": "Skill Guides",
     "tags": [
       "Project Management & Agile",
@@ -3712,6 +4221,14 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Delay the prototype by one day. Recalculate the earliest possible test date and explain which deadline must move."
+      },
+      {
+        "heading": "Two parallel paths can become equally urgent",
+        "body": "An event needs a venue booking taking two days followed by three days of setup. In parallel, approval takes four days and printing takes one. Both paths finish after five days. Saving a day on printing alone leaves the event date unchanged because setup still finishes on day five."
+      },
+      {
+        "heading": "Add a shared person to the plan",
+        "body": "Suppose the same coordinator must supervise printing and the final setup day. The original schedule now asks one person to be in two places. Try assigning a second supervisor or changing the sequence. Draw the revised finish date and record which resource assumption changed. A dependency diagram alone cannot settle a staffing conflict."
       }
     ],
     "relatedCareerSlugs": [
@@ -3724,7 +4241,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "project-manager-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-project-manager"
     ],
@@ -3735,6 +4252,7 @@ export const guides: Guide[] = [
       }
     ],
     "relatedArticleSlugs": [
+      "product-manager-vs-project-manager",
       "business-analyst-interview-prep"
     ],
     "reference": "https://www.atlassian.com/agile/project-management",
@@ -3747,8 +4265,8 @@ export const guides: Guide[] = [
     "id": "g-learn-communication",
     "slug": "how-to-learn-communication",
     "title": "Technical communication · Explaining a release delay",
-    "summary": "A developer needs a reproducible failure and an owner. A student needs to know whether an existing workflow still works.",
-    "readTime": "1 min read",
+    "summary": "Explain a release delay with a clear action, a concrete test result and a next update time that avoids an unsupported promise.",
+    "readTime": "2 min read",
     "category": "Skill Guides",
     "tags": [
       "Technical communication",
@@ -3769,6 +4287,14 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "The developer should know what to investigate and the student should know when to expect an update. Remove unnecessary jargon from both."
+      },
+      {
+        "heading": "Put the reader’s decision in the first line",
+        "body": "A release scheduled for Thursday has failed an import test. An internal note might begin, “Please keep the current registration form open through Friday. The replacement imported 48 of our 50 sample registrations, and we are tracing the two omissions.” The administrator now knows what to keep running and why."
+      },
+      {
+        "heading": "Separate an update time from a delivery promise",
+        "body": "Follow with “I’ll report the result of the next import test by 14:00 on Thursday.” A passing result may permit scheduling the switch. Another failure requires a revised plan. Read the note from the support desk’s perspective. Can they explain which form students should use today without calling the engineering team?"
       }
     ],
     "relatedCareerSlugs": [
@@ -3782,7 +4308,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "software-developer-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-technical-writer"
     ],
@@ -3806,8 +4332,8 @@ export const guides: Guide[] = [
     "id": "g-learn-system-architecture",
     "slug": "how-to-learn-system-architecture",
     "title": "System Architecture & Design · Tracing a request through a system",
-    "summary": "A browser sends a search term, a service validates it and a database returns matching rows.",
-    "readTime": "1 min read",
+    "summary": "Trace request latency across a browser, application and database without double-counting nested or overlapping calls.",
+    "readTime": "2 min read",
     "category": "Skill Guides",
     "tags": [
       "System Architecture & Design",
@@ -3828,6 +4354,14 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Explain how the response differs when no courses match and when the database is unreachable. A user should be able to distinguish the two."
+      },
+      {
+        "heading": "Time the waiting between services",
+        "body": "A page takes 900 milliseconds. The application reports 600 milliseconds, including a 400-millisecond database call. Adding all three gives 1,900 and counts the same time more than once. Draw each span beneath its parent. There are 200 milliseconds inside the application outside the database call and 300 outside the measured application interval."
+      },
+      {
+        "heading": "Follow the same request end to end",
+        "body": "Attach an invented request label to the browser, service and database timings in a rehearsal. Start two requests together and check that the events remain distinguishable. If two independent calls overlap, their durations cannot simply be added. Use the timeline to identify the work that actually delays the response."
       }
     ],
     "relatedCareerSlugs": [
@@ -3840,7 +4374,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "backend-developer-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-solutions-architect"
     ],
@@ -3863,8 +4397,8 @@ export const guides: Guide[] = [
     "id": "g-learn-markdown",
     "slug": "how-to-learn-markdown",
     "title": "Markdown & Docs-as-Code · Writing a README someone else can follow",
-    "summary": "A new contributor should know what success looks like before installing anything. Show the expected result, list prerequisites, then give one command per step.",
-    "readTime": "1 min read",
+    "summary": "Write and test README instructions from a clean checkout, including working folders, expected output and relative links.",
+    "readTime": "2 min read",
     "category": "Skill Guides",
     "tags": [
       "Markdown & Docs-as-Code",
@@ -3885,6 +4419,14 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Preview the document and follow the steps in a fresh folder. Check that the code can be copied without line numbers."
+      },
+      {
+        "heading": "Run the README from the wrong folder",
+        "body": "A contributor clones a repository and runs the first command from its root. The instructions quietly assume a move into a subfolder. Add the folder change beside the command and include a short list of files the contributor should see before continuing. This gives a beginner a way to recover without guessing."
+      },
+      {
+        "heading": "Make a documentation change testable",
+        "body": "Name the file a successful run creates and show one line of expected output. Ask someone using a fresh copy to follow the steps and mark the first sentence where they needed outside knowledge. Correct that sentence in the same change as the code that introduced the requirement. Check relative links from the rendered README as well."
       }
     ],
     "relatedCareerSlugs": [
@@ -3897,7 +4439,7 @@ export const guides: Guide[] = [
     "relatedRoadmapSlugs": [
       "technical-writer-roadmap"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-technical-writer"
     ],
@@ -3908,8 +4450,8 @@ export const guides: Guide[] = [
       }
     ],
     "relatedArticleSlugs": [
-      "github-profile-optimization-guide",
-      "how-to-contribute-to-open-source"
+      "how-to-contribute-to-open-source",
+      "github-profile-optimization-guide"
     ],
     "reference": "https://docs.github.com/en/get-started/writing-on-github",
     "checkpoint": {
@@ -3921,8 +4463,8 @@ export const guides: Guide[] = [
     "id": "art-how-to-build-a-career-learning-plan",
     "slug": "how-to-build-a-career-learning-plan",
     "title": "A five-day study plan with a working demo",
-    "summary": "By Friday a classmate should be able to search five courses and clear the result. On Monday sketch the screen and list example queries.",
-    "readTime": "1 min read",
+    "summary": "Plan five days of coding around a small demo, from hand-calculated answers to a classmate testing unexpected inputs.",
+    "readTime": "2 min read",
     "category": "Career Planning",
     "tags": [
       "Learning Plan",
@@ -3942,9 +4484,17 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Remove tasks that do not change the demonstration. Reserve the last session for testing with another person."
+      },
+      {
+        "heading": "A second five-day plan for a different project",
+        "body": "By Friday a classmate should be able to enter three study sessions and see the total for each subject. On Monday write down the three inputs and calculate the answers by hand. On Tuesday produce those answers from fixed records. Wednesday is for entering new records. Thursday is for a classmate who types something unexpected."
+      },
+      {
+        "heading": "Protect Friday from unfinished features",
+        "body": "If input still breaks on Thursday evening, keep a working sample dataset and show the reliable calculation first. Explain which inputs remain unsupported. Record a short demonstration that begins with a fresh launch and ends with a result someone can check. Move charts and login to a separate list after the demonstration works."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-build-a-consistent-learning-routine"
     ],
@@ -3955,8 +4505,8 @@ export const guides: Guide[] = [
       }
     ],
     "relatedArticleSlugs": [
-      "how-long-does-it-take-to-become-job-ready",
-      "bootcamp-vs-self-taught-vs-cs-degree"
+      "tech-career-roadmap-for-beginners",
+      "best-projects-for-beginners"
     ],
     "reference": "https://www.learningscientists.org/downloadable-materials",
     "checkpoint": {
@@ -3968,7 +4518,7 @@ export const guides: Guide[] = [
     "id": "art-how-to-learn-programming",
     "slug": "how-to-learn-programming",
     "title": "Programming basics · Turning a policy into a function",
-    "summary": "A library allows a book to be returned on the due date. Why does taking the absolute difference fail?",
+    "summary": "Turn an application deadline into a function and test inclusive boundaries, invalid days and changes to the closing rule.",
     "readTime": "2 min read",
     "category": "Learning Strategies",
     "tags": [
@@ -3993,9 +4543,21 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Trace each example on paper. A negative result should become zero rather than a credit."
+      },
+      {
+        "heading": "Translate the word “through” carefully",
+        "body": "A club accepts applications through day 10. One student writes day less than 10 and another writes day less than or equal to 10. Test days 9, 10 and 11 with an organizer. Only the middle case resolves the disagreement. Record the organizer’s expected answer next to that input."
+      },
+      {
+        "heading": "Separate an invalid day from a late one",
+        "body": "Day 0 falls below the deadline but is outside a calendar that starts on day 1. Validate the input range before deciding eligibility. If the club later sets a closing hour, a day number alone cannot answer the question. Change the function inputs before trying to repair the comparison."
+      },
+      {
+        "heading": "Python example · Distinguish invalid and late days",
+        "body": "def application(day, days_in_month):\n    if not 1 <= day <= days_in_month:\n        return \"invalid\"\n    return \"on time\" if day <= 10 else \"late\"\n\nassert application(0, 31) == \"invalid\"\nassert application(10, 31) == \"on time\"\nassert application(11, 31) == \"late\""
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-software-developer"
     ],
@@ -4018,8 +4580,8 @@ export const guides: Guide[] = [
     "id": "art-how-to-practice-coding",
     "slug": "how-to-practice-coding",
     "title": "Learning from a second version of the same problem",
-    "summary": "Count words in the sentence “Go go GO”. The simplest version treats each spelling as a separate key.",
-    "readTime": "1 min read",
+    "summary": "Practice changing a program one requirement at a time by moving from subject counts to grouped study minutes.",
+    "readTime": "2 min read",
     "category": "Learning Strategies",
     "tags": [
       "Coding Practice",
@@ -4038,9 +4600,17 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Write down which assumption changed and whether your original examples still pass. Keep the smallest failing sentence."
+      },
+      {
+        "heading": "Keep the rule and change the representation",
+        "body": "First count how many times each subject appears in a list of names. Then replace the names with records containing subject and minutes. Ask for the number of sessions again. This small change tests whether you can find the grouping key without also changing the arithmetic."
+      },
+      {
+        "heading": "Change one rule on the second attempt",
+        "body": "Now total minutes rather than appearances. Use two SQL sessions of 10 and 35 minutes and one Java session of 20. The SQL result changes from 2 to 45. If the output still reads 2, inspect what you add to each group. A test with only one-minute sessions would have concealed the mistake."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "debugging-mindset-and-strategies"
     ],
@@ -4064,8 +4634,8 @@ export const guides: Guide[] = [
     "id": "art-how-to-learn-from-documentation",
     "slug": "how-to-learn-from-documentation",
     "title": "Reading a function reference with a prediction",
-    "summary": "Suppose you want to look up a missing key in a Python dictionary. Compare square brackets with get.",
-    "readTime": "1 min read",
+    "summary": "Read a Python method reference by predicting what sort and sorted return and what happens to the original list.",
+    "readTime": "2 min read",
     "category": "Learning Strategies",
     "tags": [
       "Documentation",
@@ -4088,9 +4658,21 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Predict what happens on empty input. Run the example and explain any difference using a specific sentence in the documentation."
+      },
+      {
+        "heading": "Predict both the result and the original value",
+        "body": "In Python, start with a list containing 3, 1 and 2. Predict what will be stored in result after result = numbers.sort(). Check the method reference for two separate promises. The list changes in place, and the call returns None. Printing only the list can convince you the assignment also worked."
+      },
+      {
+        "heading": "Make a second prediction with sorted",
+        "body": "Reset the list and use result = sorted(numbers). This time the original keeps its order and the result contains 1, 2 and 3. Write both observations in your notes. When comparing two unfamiliar functions, record what each returns, what it changes and which inputs the documentation says it accepts."
+      },
+      {
+        "heading": "Python example · Check both promises",
+        "body": "numbers = [3, 1, 2]\nresult = sorted(numbers)\nassert result == [1, 2, 3] and numbers == [3, 1, 2]\n\nresult = numbers.sort()\nassert result is None and numbers == [1, 2, 3]"
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-python"
     ],
@@ -4113,8 +4695,8 @@ export const guides: Guide[] = [
     "id": "art-how-to-learn-a-new-technology",
     "slug": "how-to-learn-a-new-technology",
     "title": "Evaluating a new tool with a familiar task",
-    "summary": "Take a monthly expense report you can already produce in a spreadsheet. Recreate it in SQL with the same five rows, date range and category labels.",
-    "readTime": "1 min read",
+    "summary": "Compare software tools using a familiar expense report, a known correct answer and the cost of repeating the task.",
+    "readTime": "2 min read",
     "category": "Learning Strategies",
     "tags": [
       "New Tech",
@@ -4133,9 +4715,17 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Write a two-column comparison of setup, error handling and output. Identify one task where switching tools would cost more than it saves."
+      },
+      {
+        "heading": "Give the new tool a task you can grade",
+        "body": "Take a five-row expense sheet with a duplicate receipt, a missing category and one refund. Calculate the expected total by hand. Import it into the familiar tool and the candidate tool. Time the first correct report and note whether either silently treated the refund as a positive amount."
+      },
+      {
+        "heading": "Try the less impressive second run",
+        "body": "Add one row and regenerate the report without repeating setup. Record which steps were automatic and which depended on remembering a filter. Export the result and open it in a plain viewer. If a teammate cannot reproduce the calculation without a personal account or hidden settings, include that cost alongside the time saved."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-practice-coding"
     ],
@@ -4158,8 +4748,8 @@ export const guides: Guide[] = [
     "id": "art-how-to-build-a-consistent-learning-routine",
     "slug": "how-to-build-a-consistent-learning-routine",
     "title": "Building a study habit around a visible result",
-    "summary": "A short session can start with yesterday’s unanswered question. Use five minutes to recall the last example, ten to change it and five to record the outcome.",
-    "readTime": "1 min read",
+    "summary": "Build a study habit around one runnable test, a clear stopping point and a small next action for a busy day.",
+    "readTime": "2 min read",
     "category": "Learning Strategies",
     "tags": [
       "Habits",
@@ -4179,9 +4769,17 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "After five sessions, count completed exercises and record what interrupted you. Adjust the session length before adding another topic."
+      },
+      {
+        "heading": "Make the first action small enough for a busy day",
+        "body": "Leave a file with one failing check for tomorrow. For a unit converter, that might be an expectation that zero kilometres produces zero metres. Start the next session by running it. The screen tells you what to investigate before you have to decide what to study."
+      },
+      {
+        "heading": "Leave a useful stopping point",
+        "body": "End by recording one result and the next unanswered question. “Zero works. What should a negative distance do?” is more useful than “Continue Python.” After a week, look for days when setup consumed the entire session. If that happens often, keep a smaller practice project ready for days when you have only ten minutes."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-build-a-career-learning-plan"
     ],
@@ -4204,8 +4802,8 @@ export const guides: Guide[] = [
     "id": "art-how-to-overcome-tutorial-hell",
     "slug": "how-to-overcome-tutorial-hell",
     "title": "Escaping tutorial dependence with a small change",
-    "summary": "A tutorial might demonstrate a list with one selected item. Close it and describe the behavior in three sentences.",
-    "readTime": "1 min read",
+    "summary": "Move beyond coding tutorials by changing a task list to support reopening items and testing duplicate labels.",
+    "readTime": "2 min read",
     "category": "Learning Strategies",
     "tags": [
       "Tutorial Hell",
@@ -4224,9 +4822,17 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Change a requirement, such as allowing multiple selections. Document which decision you could make independently and where you needed the reference."
+      },
+      {
+        "heading": "Change a requirement that the video never covers",
+        "body": "A tutorial builds a list that removes a task when the user clicks it. Modify the app so a completed task stays visible and can be reopened. Before looking up code, describe which information disappears in the original design. Removing the row destroys the very item you need to reopen."
+      },
+      {
+        "heading": "Prove you understand the new state",
+        "body": "Create two tasks with identical labels. Complete only the second, switch to a list of unfinished tasks and return to the full list. Reopen the completed task. If the wrong row changes, trace the identifier you stored. This exercise tests state, filtering and identity with a single small feature."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-build-a-career-learning-plan"
     ],
@@ -4249,8 +4855,8 @@ export const guides: Guide[] = [
     "id": "art-active-recall-and-spaced-repetition-for-coding",
     "slug": "active-recall-and-spaced-repetition-for-coding",
     "title": "Spaced practice and active recall for coding",
-    "summary": "After learning a frequency counter, write a prompt that gives inputs and expected output without revealing the algorithm.",
-    "readTime": "1 min read",
+    "summary": "Practice active recall with progressively harder SQL questions and separate syntax gaps from mistakes in your reasoning.",
+    "readTime": "2 min read",
     "category": "Learning Strategies",
     "tags": [
       "Active Recall",
@@ -4270,9 +4876,17 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Compare the mistakes from each attempt. Turn the recurring mistake into one question for your next session."
+      },
+      {
+        "heading": "Recall a decision before recalling syntax",
+        "body": "Close your notes and answer, “Which students should remain in a report when they have no loans?” Draw the expected rows, then write the join. If the query fails, mark whether you forgot the required rows, the join type or the counting expression. Each error calls for a different review."
+      },
+      {
+        "heading": "Vary the next retrieval prompt",
+        "body": "Return later with customers and orders. Include one customer with several orders and another with none. On the following attempt add a date range. Keep a prompt in rotation until you can explain why the zero survives when the date filter moves. Shorten the interval when you need the solution open throughout the attempt."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-practice-coding"
     ],
@@ -4295,8 +4909,8 @@ export const guides: Guide[] = [
     "id": "art-how-to-read-other-peoples-code",
     "slug": "how-to-read-other-peoples-code",
     "title": "Reading unfamiliar code by following one record",
-    "summary": "Ask where the total on an invoice gets rounded. Find the displayed total and trace it back to the calculation.",
-    "readTime": "1 min read",
+    "summary": "Follow one record through unfamiliar code and identify where filtering, conversion or duplicate keys cause records to disappear.",
+    "readTime": "2 min read",
     "category": "Learning Strategies",
     "tags": [
       "Code Reading",
@@ -4316,9 +4930,17 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Draw the functions in execution order. Predict the output for one example, then run it and correct the diagram."
+      },
+      {
+        "heading": "Use a record you can recognize at a glance",
+        "body": "Insert a fictional course with ID 417 and a distinctive title into a local fixture. Follow it from the file reader through validation, filtering and rendering. Record the shape at each point. An ID stored as text at import may be compared with a number in the filter."
+      },
+      {
+        "heading": "Trace a second record that disappears",
+        "body": "Give the second course the same title and a different ID. If only one row reaches the screen, compare the counts immediately before and after each transformation. A dictionary keyed by title can collapse the records before the renderer ever sees them. Save the smallest input that proves where the loss occurred."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-software-developer"
     ],
@@ -4341,8 +4963,8 @@ export const guides: Guide[] = [
     "id": "art-debugging-mindset-and-strategies",
     "slug": "debugging-mindset-and-strategies",
     "title": "Reducing a bug to its smallest useful example",
-    "summary": "A report total looks wrong for a month of transactions. Remove half the records from a copy and check whether the discrepancy survives.",
-    "readTime": "1 min read",
+    "summary": "Reduce a software bug to two inputs that differ in one detail and preserve the smallest failing case as a regression test.",
+    "readTime": "2 min read",
     "category": "Learning Strategies",
     "tags": [
       "Debugging",
@@ -4362,9 +4984,17 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Change one variable at a time. Keep the original failing input as a regression test after the fix."
+      },
+      {
+        "heading": "Remove a detail and predict what should change",
+        "body": "An attendance chart drops a student after sorting. Begin with a copy of the failing input. Remove the chart and print the sorted rows. If a student is already missing, colors and labels can leave the investigation. If all rows remain, the rendering step is still relevant."
+      },
+      {
+        "heading": "Keep a nearby case that works",
+        "body": "Reduce the input to two students with the same surname. Change just one surname and repeat. If that restores both rows, you have a useful contrast. Record the two inputs and expected counts before correcting anything. A fix that disables sorting might hide the symptom while leaving the original requirement unmet."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-read-other-peoples-code"
     ],
@@ -4388,8 +5018,8 @@ export const guides: Guide[] = [
     "id": "art-how-to-use-ai-tools-for-learning-code",
     "slug": "how-to-use-ai-tools-for-learning-code",
     "title": "Checking an AI explanation against a program",
-    "summary": "Imagine an assistant claims that sorting a Python list with sorted changes the original.",
-    "readTime": "1 min read",
+    "summary": "Check an AI explanation of Python list copying with a nested-list counterexample and a second test that isolates the cause.",
+    "readTime": "2 min read",
     "category": "Learning Strategies",
     "tags": [
       "AI Learning",
@@ -4413,9 +5043,21 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Check each claim against a test or official documentation. Rewrite the explanation in your own words and list one missing edge case."
+      },
+      {
+        "heading": "Turn “always” into a testable claim",
+        "body": "Suppose an assistant says Python list slicing creates a completely independent copy. Start with a list containing another list. Copy the outer list with a full slice and append a value to the inner list through the copy. Inspect both originals and copies. The outer lists differ in identity, yet they share the inner object."
+      },
+      {
+        "heading": "Write a narrower explanation",
+        "body": "Replace one whole entry in the copy and compare again. This change affects only the new outer list. The two observations support a more precise statement about shallow copying. Keep the counterexample alongside the explanation and check the language reference before using the rule in a project that edits nested records."
+      },
+      {
+        "heading": "Python example · Observe a shallow copy",
+        "body": "source = [[\"SQL\"]]\ncopy = source[:]\nassert copy is not source\nassert copy[0] is source[0]\ncopy[0].append(\"Python\")\nassert source[0] == [\"SQL\", \"Python\"]\ncopy[0] = [\"Java\"]\nassert source == [[\"SQL\", \"Python\"]]"
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-practice-coding"
     ],
@@ -4438,8 +5080,8 @@ export const guides: Guide[] = [
     "id": "art-building-in-public-for-accelerated-growth",
     "slug": "building-in-public-for-accelerated-growth",
     "title": "Writing a public update that invites useful feedback",
-    "summary": "“I worked on my portfolio” gives a reviewer little to respond to.",
-    "readTime": "1 min read",
+    "summary": "Write a public coding update that invites specific feedback and use the replies to improve a dashboard decision.",
+    "readTime": "2 min read",
     "category": "Learning Strategies",
     "tags": [
       "Build In Public",
@@ -4459,9 +5101,17 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Ask a peer to describe the decision back to you. Remove any personal details or credentials before publishing."
+      },
+      {
+        "heading": "Show the tradeoff in the update itself",
+        "body": "A post that says “Finished my dashboard, thoughts?” gives a busy reader little direction. Try “I moved the attendance count above the chart because club organizers need to book a room. Can you tell how many chairs to arrange for Friday?” Attach an invented dataset with the date visible."
+      },
+      {
+        "heading": "Decide how to interpret the replies",
+        "body": "One reader may prefer a different color while another mistakes registrations for attendance. The second observation directly affects the decision you asked about. Label the two counts more clearly and ask a new reader the same question. In the next post, describe the misunderstanding and the change without publishing anyone’s private comments."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-learn-communication"
     ],
@@ -4485,8 +5135,8 @@ export const guides: Guide[] = [
     "id": "art-time-management-for-self-taught-developers",
     "slug": "time-management-for-self-taught-developers",
     "title": "Finding time lost between study tasks",
-    "summary": "Write down when you start studying, when the example first runs and when the session ends.",
-    "readTime": "1 min read",
+    "summary": "Track time lost restarting study tasks and test whether a short handoff note helps you reach useful work sooner.",
+    "readTime": "2 min read",
     "category": "Learning Strategies",
     "tags": [
       "Time Management",
@@ -4506,9 +5156,17 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Group similar tasks in the next week. Compare completed examples for the same number of study hours."
+      },
+      {
+        "heading": "Measure the cost of restarting",
+        "body": "In a 90-minute session, a student spends 12 minutes finding the right branch, 8 reopening notes and 15 rebuilding sample data. That leaves 55 minutes for the actual exercise. Mark each interruption separately from the time needed to regain your place afterward."
+      },
+      {
+        "heading": "Try one change for three sessions",
+        "body": "End the previous evening with the branch name, a sample input and the exact next command in one short note. Compare time to the first useful output across similar tasks. If sample preparation still dominates, save a small reusable fixture. A shorter startup is valuable only if the fixture still represents the problem you are learning to solve."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-build-a-consistent-learning-routine"
     ],
@@ -4519,6 +5177,7 @@ export const guides: Guide[] = [
       }
     ],
     "relatedArticleSlugs": [
+      "coding-assessment-strategies",
       "remote-work-tech-careers"
     ],
     "reference": "https://www.learningscientists.org/downloadable-materials",
@@ -4531,8 +5190,8 @@ export const guides: Guide[] = [
     "id": "art-how-to-handle-imposter-syndrome-in-tech",
     "slug": "how-to-handle-imposter-syndrome-in-tech",
     "title": "Imposter feelings in tech · Reviewing your own progress",
-    "summary": "Consider an early project where you followed a video to build a form.",
-    "readTime": "1 min read",
+    "summary": "Review your programming progress using comparable attempts, the help you needed and specific questions for a study partner.",
+    "readTime": "2 min read",
     "category": "Learning Strategies",
     "tags": [
       "Imposter Syndrome",
@@ -4552,9 +5211,17 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Compare the attempt with your previous work. Identify one specific question for a peer instead of judging your whole ability from one mistake."
+      },
+      {
+        "heading": "Compare two attempts at the same kind of task",
+        "body": "A classmate finishes a feature quickly, and your first attempt took an evening. You cannot see how many similar features they built before today. Find an earlier exercise of your own instead. Compare the hints you needed, which errors you recognized and whether you could explain the final output."
+      },
+      {
+        "heading": "Ask for feedback on a specific uncertainty",
+        "body": "Bring a short function and one test to a study partner. Ask, “Which input would you add before trusting this?” Write their answer as a new test. A missed case gives you something concrete to practice. Record what you handled independently as well, so your review includes evidence of strengths alongside gaps."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-build-a-career-learning-plan"
     ],
@@ -4577,8 +5244,8 @@ export const guides: Guide[] = [
     "id": "art-note-taking-strategies-for-developers",
     "slug": "note-taking-strategies-for-developers",
     "title": "Taking programming notes you can test",
-    "summary": "“SQL joins” is a hard note to use during a particular bug. “Why did students with no loans disappear?” gives you a reason to open it.",
-    "readTime": "1 min read",
+    "summary": "Write programming notes with a concrete input, a checkable result and a case where a familiar shortcut breaks a requirement.",
+    "readTime": "2 min read",
     "category": "Learning Strategies",
     "tags": [
       "Note Taking",
@@ -4598,9 +5265,21 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Return in two days and solve the problem using only the question. Revise the note where your explanation was incomplete."
+      },
+      {
+        "heading": "Make a note that can prove itself wrong",
+        "body": "Instead of writing “sets remove duplicates,” record an input such as A, B, A and predict that the resulting Python set contains two distinct members. Include the check that both A and B are present. Avoid making a promise about which member prints first."
+      },
+      {
+        "heading": "Add the situation where the shortcut fails",
+        "body": "Suppose a report must preserve the first appearance of each name. A set alone loses that requirement. Sketch a second approach that keeps an output list and a set of names already encountered. Try B, A, B and expect B followed by A. The note now explains both the technique and its boundary."
+      },
+      {
+        "heading": "Python example · Keep the first occurrence",
+        "body": "seen = set()\norder = []\nfor name in [\"B\", \"A\", \"B\"]:\n    if name not in seen:\n        seen.add(name)\n        order.append(name)\nassert order == [\"B\", \"A\"]"
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-technical-writer"
     ],
@@ -4623,8 +5302,8 @@ export const guides: Guide[] = [
     "id": "art-how-to-master-computer-science-fundamentals",
     "slug": "how-to-master-computer-science-fundamentals",
     "title": "Computer science fundamentals through a course search",
-    "summary": "When a student searches for “networks”, a browser sends a request, the operating system schedules server work and an application asks a database for results.",
-    "readTime": "1 min read",
+    "summary": "Compare a linear scan with a dictionary lookup for course search and test what happens when an indexed record changes.",
+    "readTime": "2 min read",
     "category": "Learning Strategies",
     "tags": [
       "CS Fundamentals",
@@ -4644,9 +5323,17 @@ export const guides: Guide[] = [
       {
         "heading": "Check your work",
         "body": "Explain how a cached lookup changes the path. Draw both versions and mark which disk or network operations may be avoided."
+      },
+      {
+        "heading": "Count the work behind a course search",
+        "body": "A catalog contains 1,000 courses. A simple scan can inspect every title for each query. That may be fine for one student. If many students repeatedly request an exact course code, a dictionary built once can avoid scanning all the titles for each lookup."
+      },
+      {
+        "heading": "Keep the operation in view",
+        "body": "An index keyed by CS101 finds that exact code. It cannot automatically answer “show titles containing design.” Compare the memory required to keep the index with the frequency of each query. Rename a course in your practice data and check both the list and the index. A quick answer based on stale data is still wrong."
       }
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "relatedGuideSlugs": [
       "how-to-become-a-software-developer"
     ],

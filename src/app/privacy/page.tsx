@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { adSlot, analytics } from "@/config/publishing";
+import { slots, analytics } from "@/config/publishing";
 export const metadata = {
   title: "Privacy and cookies",
   description:
@@ -10,12 +10,12 @@ export default function Privacy() {
   return (
     <div className="cv-wrap space-y-5">
       <h1>Privacy and cookies</h1>
-      <p>Updated December 31, 2026 · CareerVector</p>
+      <p>Updated January 1, 2027 · CareerVector</p>
       <div className="cv-panel">
         Google Analytics {analytics ? "requires your opt-in" : "is off"}.
         Advertising{" "}
-        {adSlot
-          ? "is configured for selected guides, subject to consent settings"
+        {slots.guides || slots.articles
+          ? "is enabled on selected lessons, subject to consent settings"
           : "is off"}
         .
       </div>
@@ -49,6 +49,11 @@ export default function Privacy() {
         personalize ads using visits to this site and other websites. Where
         applicable, use the consent provider’s privacy controls to change or
         withdraw permission. Analytics permission is separate.
+      </p>
+      <p>
+        A resource marked as an affiliate link may include a referral code.
+        The provider may record a referral when you follow it and CareerVector may earn a commission.
+        No personal information from your study notes is added to those links.
       </p>
       <p>
         Read{" "}

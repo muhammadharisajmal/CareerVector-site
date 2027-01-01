@@ -2,7 +2,7 @@
 import { useEffect, useState, useRef } from "react";
 import Script from "next/script";
 import Link from "next/link";
-import { analytics, publisher, adSlot } from "@/config/publishing";
+import { analytics, publisher, slots } from "@/config/publishing";
 import { usePathname } from "next/navigation";
 
 const key = "cv-analytics-v1";
@@ -85,12 +85,30 @@ type Listener = (
   },
   ok: boolean,
 ) => void;
-export function GuideAd() {
+export function LessonAd({ kind }: { kind: keyof typeof slots }) {
+  const adSlot = slots[kind];
+  const [nearby, reveal] = useState(false);
+  const anchor = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!adSlot || !anchor.current || nearby) return;
+    if (!("IntersectionObserver" in window)) {
+      reveal(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) reveal(true);
+      },
+      { rootMargin: "400px" },
+    );
+    observer.observe(anchor.current);
+    return () => observer.disconnect();
+  }, [adSlot, nearby]);
   const [allowed, set] = useState(false);
   const ref = useRef<HTMLModElement>(null);
   const path = usePathname();
   useEffect(() => {
-    if (!adSlot) return;
+    if (!adSlot || !nearby) return;
     const api = (
       window as Window & {
         __tcfapi?: (
@@ -120,14 +138,15 @@ export function GuideAd() {
     return () => {
       if (id !== undefined) api("removeEventListener", 2, () => {}, id);
     };
-  }, []);
+  }, [adSlot, nearby]);
   useEffect(() => {
     if (!allowed || !ref.current || ref.current.dataset.requested) return;
     ref.current.dataset.requested = "1";
     const w = window as Window & { adsbygoogle?: object[] };
     (w.adsbygoogle = w.adsbygoogle || []).push({});
   }, [allowed, path]);
-  if (!allowed || !adSlot) return null;
+  if (!adSlot) return null;
+  if (!nearby || !allowed) return <div ref={anchor} aria-hidden="true" />;
   return (
     <aside key={path} className="my-10 text-center text-xs text-slate-400">
       Advertisement
